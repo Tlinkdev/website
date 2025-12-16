@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ChevronDown, ChevronRight, Menu, X, Sparkles } from "lucide-react";
 import { navigationConfig, NavItem } from "@/config/navigation";
 import { cn } from "@/lib/utils";
+import logoTlink from "@/assets/logo-tlink.png";
 
 const DropdownItem = ({ item, level = 0 }: { item: NavItem; level?: number }) => {
   const hasChildren = item.children && item.children.length > 0;
@@ -136,19 +137,12 @@ export const Header = () => {
       <div className="container mx-auto px-4">
         <div className="flex h-20 items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-3 group">
-            <div className="relative h-10 w-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg shadow-primary/20 group-hover:shadow-primary/40 transition-shadow duration-300">
-              <span className="text-primary-foreground font-display font-bold text-xl">T</span>
-              <div className="absolute -top-1 -right-1 h-3 w-3 rounded-full bg-accent animate-pulse" />
-            </div>
-            <div className="flex flex-col">
-              <span className="text-foreground font-display font-bold text-xl tracking-tight">
-                T-Link
-              </span>
-              <span className="text-[10px] text-muted-foreground uppercase tracking-widest">
-                Télécom Solutions
-              </span>
-            </div>
+          <Link to="/" className="flex items-center">
+            <img 
+              src={logoTlink} 
+              alt="T-Link Télécom" 
+              className="h-10 md:h-12 w-auto"
+            />
           </Link>
 
           {/* Desktop Navigation */}
