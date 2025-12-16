@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
+import PlaceholderPage from "./pages/PlaceholderPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -16,7 +17,44 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          
+          {/* Offres */}
+          <Route path="/offres" element={<PlaceholderPage />} />
+          <Route path="/offres/telephonie" element={<PlaceholderPage />} />
+          <Route path="/offres/telephonie/voip-sip" element={<PlaceholderPage />} />
+          <Route path="/offres/telephonie/hebergee" element={<PlaceholderPage />} />
+          <Route path="/offres/telephonie/unifiee" element={<PlaceholderPage />} />
+          <Route path="/offres/internet" element={<PlaceholderPage />} />
+          <Route path="/offres/internet/xdsl" element={<PlaceholderPage />} />
+          <Route path="/offres/internet/fibre" element={<PlaceholderPage />} />
+          <Route path="/offres/internet/vpn" element={<PlaceholderPage />} />
+          <Route path="/offres/equipements" element={<PlaceholderPage />} />
+          <Route path="/offres/equipements/pbx-standard" element={<PlaceholderPage />} />
+          <Route path="/offres/equipements/centre-appel" element={<PlaceholderPage />} />
+          <Route path="/offres/equipements/sante" element={<PlaceholderPage />} />
+          <Route path="/offres/equipements/securite" element={<PlaceholderPage />} />
+          <Route path="/offres/mobile" element={<PlaceholderPage />} />
+          
+          {/* Solutions */}
+          <Route path="/solutions" element={<PlaceholderPage />} />
+          <Route path="/solutions/fibre" element={<PlaceholderPage />} />
+          <Route path="/solutions/wifi" element={<PlaceholderPage />} />
+          <Route path="/solutions/studio-musical" element={<PlaceholderPage />} />
+          <Route path="/solutions/supervision" element={<PlaceholderPage />} />
+          
+          {/* Other pages */}
+          <Route path="/audit" element={<PlaceholderPage />} />
+          <Route path="/relation-clients" element={<PlaceholderPage />} />
+          <Route path="/t-link" element={<PlaceholderPage />} />
+          <Route path="/t-link/societe" element={<PlaceholderPage />} />
+          <Route path="/t-link/partenaires" element={<PlaceholderPage />} />
+          <Route path="/t-link/engagements" element={<PlaceholderPage />} />
+          <Route path="/formation" element={<PlaceholderPage />} />
+          <Route path="/support" element={<PlaceholderPage />} />
+          <Route path="/contact" element={<PlaceholderPage />} />
+          <Route path="/mentions-legales" element={<PlaceholderPage />} />
+          <Route path="/politique-confidentialite" element={<PlaceholderPage />} />
+          
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
