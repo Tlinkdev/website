@@ -91,6 +91,13 @@ export default {
         "fade-in": "fade-in 0.3s ease-out",
         "slide-up": "slide-up 0.4s ease-out",
       },
+      shimmer: {
+        '0%': { backgroundPosition: '200% 0' },
+        '100%': { backgroundPosition: '-200% 0' },
+      },
+    },
+    animation: {
+      shimmer: 'shimmer 3s ease-in-out infinite',
     },
   },
   plugins: [require("tailwindcss-animate")],

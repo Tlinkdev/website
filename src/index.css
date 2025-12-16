@@ -106,45 +106,52 @@
 }
 
 @layer components {
-  .nav-link {
-    @apply relative px-4 py-2 text-sm font-medium transition-colors duration-200;
-    color: hsl(var(--nav-foreground));
+  /* Modern nav link with animated underline */
+  .nav-link-modern {
+    @apply relative px-4 py-2.5 text-sm font-medium transition-all duration-300 rounded-lg;
+    color: hsl(var(--foreground));
   }
 
-  .nav-link:hover {
-    color: hsl(var(--nav-hover));
+  .nav-link-modern:hover {
+    color: hsl(var(--primary));
+    background: hsl(var(--primary) / 0.08);
   }
 
-  .nav-link::after {
+  .nav-link-modern::before {
     content: '';
-    @apply absolute bottom-0 left-1/2 h-0.5 w-0 bg-current transition-all duration-300;
+    @apply absolute bottom-1 left-1/2 h-0.5 w-0 rounded-full transition-all duration-300;
+    background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--accent)));
     transform: translateX(-50%);
   }
 
-  .nav-link:hover::after {
-    @apply w-full;
+  .nav-link-modern:hover::before {
+    @apply w-6;
   }
 
-  .dropdown-menu {
-    @apply absolute top-full left-0 min-w-[240px] opacity-0 invisible translate-y-2 transition-all duration-200 z-50;
-    background: hsl(var(--nav-dropdown-bg));
-    border: 1px solid hsl(var(--nav-dropdown-border));
-    border-radius: var(--radius);
-    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+  /* Modern dropdown with glassmorphism */
+  .dropdown-menu-modern {
+    @apply absolute top-full left-0 min-w-[260px] opacity-0 invisible translate-y-3 transition-all duration-300 z-50 rounded-xl;
+    background: hsl(var(--card) / 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--border) / 0.5);
+    box-shadow: 
+      0 25px 50px -12px hsl(var(--primary) / 0.15),
+      0 0 0 1px hsl(var(--border) / 0.1);
   }
 
-  .nav-item:hover .dropdown-menu {
-    @apply opacity-100 visible translate-y-0;
+  .nav-item:hover .dropdown-menu-modern {
+    @apply opacity-100 visible translate-y-1;
   }
 
   .dropdown-item {
-    @apply block px-4 py-3 text-sm transition-colors duration-150;
+    @apply block px-4 py-3 text-sm transition-all duration-200 mx-2 rounded-lg;
     color: hsl(var(--foreground));
   }
 
   .dropdown-item:hover {
-    background: hsl(var(--muted));
+    background: hsl(var(--primary) / 0.1);
     color: hsl(var(--primary));
+    transform: translateX(4px);
   }
 
   .dropdown-category {
@@ -153,15 +160,17 @@
   }
 
   .submenu {
-    @apply absolute left-full top-0 min-w-[220px] opacity-0 invisible translate-x-2 transition-all duration-200;
-    background: hsl(var(--nav-dropdown-bg));
-    border: 1px solid hsl(var(--nav-dropdown-border));
-    border-radius: var(--radius);
-    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+    @apply absolute left-full top-0 min-w-[220px] opacity-0 invisible translate-x-3 transition-all duration-300 rounded-xl;
+    background: hsl(var(--card) / 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--border) / 0.5);
+    box-shadow: 
+      0 25px 50px -12px hsl(var(--primary) / 0.15),
+      0 0 0 1px hsl(var(--border) / 0.1);
   }
 
   .dropdown-item-with-submenu:hover .submenu {
-    @apply opacity-100 visible translate-x-0;
+    @apply opacity-100 visible translate-x-1;
   }
 
   .hero-gradient {

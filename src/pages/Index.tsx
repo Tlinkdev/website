@@ -1,31 +1,43 @@
 import { Layout } from "@/components/layout/Layout";
 import { Link } from "react-router-dom";
 import { ArrowRight, Phone, Globe, Shield, Headphones } from "lucide-react";
+import heroBg from "@/assets/hero-bg.png";
 
 const Index = () => {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="hero-gradient py-24 lg:py-32">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl">
-            <h1 className="text-4xl lg:text-6xl font-display font-bold text-primary-foreground mb-6 animate-slide-up">
-              Votre partenaire télécom B2B
+      <section className="relative min-h-[85vh] flex items-center overflow-hidden">
+        {/* Background Image */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: `url(${heroBg})` }}
+        />
+        {/* Overlay gradient */}
+        <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/70 to-transparent" />
+        
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-2xl">
+            <div className="inline-block px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6 animate-slide-up">
+              <span className="text-sm font-medium text-primary">Solutions Télécom Professionnelles</span>
+            </div>
+            <h1 className="text-4xl lg:text-6xl font-display font-bold text-foreground mb-6 animate-slide-up leading-tight">
+              Votre partenaire <span className="text-gradient">télécom B2B</span>
             </h1>
-            <p className="text-xl text-primary-foreground/80 mb-8 animate-slide-up" style={{ animationDelay: "0.1s" }}>
+            <p className="text-lg lg:text-xl text-muted-foreground mb-8 animate-slide-up" style={{ animationDelay: "0.1s" }}>
               Solutions de téléphonie, internet et équipements professionnels adaptées aux besoins de votre entreprise.
             </p>
             <div className="flex flex-wrap gap-4 animate-slide-up" style={{ animationDelay: "0.2s" }}>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 bg-primary-foreground text-primary px-6 py-3 rounded-lg font-medium hover:bg-primary-foreground/90 transition-colors"
+                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3.5 rounded-xl font-medium hover:bg-primary/90 transition-all shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 hover:-translate-y-0.5"
               >
                 Contactez-nous
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/offres"
-                className="inline-flex items-center gap-2 border border-primary-foreground/30 text-primary-foreground px-6 py-3 rounded-lg font-medium hover:bg-primary-foreground/10 transition-colors"
+                className="inline-flex items-center gap-2 border border-border bg-card/50 backdrop-blur-sm text-foreground px-6 py-3.5 rounded-xl font-medium hover:bg-card hover:border-primary/30 transition-all"
               >
                 Découvrir nos offres
               </Link>
