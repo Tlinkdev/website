@@ -1,7 +1,8 @@
 import { Layout } from "@/components/layout/Layout";
 import { Link } from "react-router-dom";
-import { ArrowRight, Phone, Globe, Shield, Headphones, Wifi, Cloud, Monitor, Smartphone } from "lucide-react";
+import { ArrowRight, Phone, Globe, Shield, Headphones } from "lucide-react";
 import heroBg from "@/assets/hero-bg.png";
+import telecomIllustration from "@/assets/telecom-illustration.png";
 
 const Index = () => {
   return (
@@ -71,45 +72,17 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Solutions Section - Modern interpretation */}
-      <section className="py-24 bg-surface-subtle relative overflow-hidden">
-        {/* Decorative background elements */}
-        <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-primary/20 via-primary to-primary/20" />
-        
+      {/* Solutions Section - Text left, illustration right */}
+      <section className="py-24 bg-surface-subtle">
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
-            {/* Left - Visual representation */}
-            <div className="relative">
-              <div className="grid grid-cols-3 gap-6">
-                {[
-                  { icon: Monitor, label: "VoIP", delay: "0s" },
-                  { icon: Globe, label: "Internet", delay: "0.1s" },
-                  { icon: Cloud, label: "Cloud", delay: "0.2s" },
-                  { icon: Shield, label: "Sécurité", delay: "0.3s" },
-                  { icon: Wifi, label: "WiFi", delay: "0.4s" },
-                  { icon: Smartphone, label: "Mobile", delay: "0.5s" },
-                ].map((item, index) => (
-                  <div 
-                    key={index}
-                    className="group bg-card p-6 rounded-2xl border border-border hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10 transition-all duration-300 animate-fade-in text-center"
-                    style={{ animationDelay: item.delay }}
-                  >
-                    <div className="h-14 w-14 rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
-                      <item.icon className="h-7 w-7 text-primary" />
-                    </div>
-                    <span className="text-sm font-medium text-foreground">{item.label}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Right - Content */}
+            {/* Left - Content */}
             <div>
               <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-6">
                 Nos Solutions de Télécommunications
               </h2>
               <div className="w-20 h-1 bg-primary mb-8 rounded-full" />
-              <p className="text-muted-foreground text-lg leading-relaxed mb-8">
+              <p className="text-muted-foreground text-lg leading-relaxed mb-6">
                 T-linK accompagne tous les professionnels sur l'ensemble de leurs projets de télécommunications : 
                 téléphonie fixe et mobile, VoIP, Fibre optique, Firewall et Matériel Téléphonique. Des solutions 
                 orientées DATA pour vous apporter une connectivité optimale.
@@ -126,6 +99,55 @@ const Index = () => {
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
+
+            {/* Right - Illustration */}
+            <div className="flex justify-center lg:justify-end">
+              <img 
+                src={telecomIllustration} 
+                alt="Solutions de télécommunications T-Link" 
+                className="w-full max-w-lg animate-fade-in"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Expertise Section - Blue background */}
+      <section className="py-20 bg-primary relative overflow-hidden">
+        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-white/0 via-white/30 to-white/0" />
+        <div className="container mx-auto px-4">
+          <div className="max-w-3xl">
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-primary-foreground mb-6">
+              Une Expertise Technique Inégalée
+            </h2>
+            <p className="text-primary-foreground/90 text-lg leading-relaxed mb-8">
+              L'expertise technique est dans l'ADN de T-linK depuis sa création. Nous avons compris très tôt que la qualité 
+              de l'expérience de connexion allait être la clé de notre développement. Les équipes techniques se sont donc 
+              investies au fil des années pour offrir des technologies innovantes en constante évolution.
+            </p>
+            <Link
+              to="/audit"
+              className="inline-flex items-center gap-2 bg-white text-primary px-8 py-4 rounded-lg font-medium hover:bg-white/90 transition-all hover:-translate-y-0.5"
+            >
+              Notre Audit Technique
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Custom Offers Section */}
+      <section className="py-24 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-6">
+              Des Offres Personnalisables et Sur Mesure
+            </h2>
+            <p className="text-muted-foreground text-lg leading-relaxed mb-8">
+              T-linK propose à travers son catalogue un ensemble d'offres assemblables entre elles, 
+              conçues avec et pour nos clients. Elles répondent aux exigences de qualité de service 
+              et de robustesse requises par votre activité.
+            </p>
+            <div className="w-20 h-1 bg-primary mx-auto rounded-full" />
           </div>
         </div>
       </section>
