@@ -1,8 +1,9 @@
 import { Layout } from "@/components/layout/Layout";
 import { Link } from "react-router-dom";
-import { ArrowRight, Phone, Globe, Shield, Headphones } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import heroBg from "@/assets/hero-bg.png";
 import telecomIllustration from "@/assets/telecom-illustration.png";
+import { ServicesGrid } from "@/components/home/ServicesGrid";
 
 const Index = () => {
   return (
@@ -152,65 +153,8 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Services Overview */}
-      <section className="py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-6">
-              Nos Domaines d'Expertise
-            </h2>
-            <div className="w-20 h-1 bg-primary mx-auto mb-6 rounded-full" />
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Des solutions complètes pour répondre à tous vos besoins en télécommunications
-            </p>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              {
-                icon: Phone,
-                title: "Téléphonie",
-                description: "VoIP, téléphonie hébergée et solutions unifiées pour une communication professionnelle",
-                href: "/offres/telephonie",
-              },
-              {
-                icon: Globe,
-                title: "Internet",
-                description: "xDSL, Fibre optique et VPN sécurisé pour une connectivité optimale",
-                href: "/offres/internet",
-              },
-              {
-                icon: Shield,
-                title: "Sécurité",
-                description: "Protection avancée de vos communications et données sensibles",
-                href: "/offres/equipements/securite",
-              },
-              {
-                icon: Headphones,
-                title: "Support",
-                description: "Accompagnement technique dédié disponible 24/7",
-                href: "/support",
-              },
-            ].map((service, index) => (
-              <Link
-                key={service.title}
-                to={service.href}
-                className="group bg-card p-8 rounded-2xl border border-border hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500 hover:-translate-y-2"
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
-                <div className="h-14 w-14 rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                  <service.icon className="h-7 w-7 text-primary" />
-                </div>
-                <h3 className="font-display font-semibold text-xl mb-3 text-foreground group-hover:text-primary transition-colors">
-                  {service.title}
-                </h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">
-                  {service.description}
-                </p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Services Grid */}
+      <ServicesGrid />
 
       {/* CTA Section */}
       <section className="py-24 bg-gradient-to-br from-primary/10 via-background to-primary/5">
