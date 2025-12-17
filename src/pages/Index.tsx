@@ -156,7 +156,36 @@ const Index = () => {
       {/* Services Grid */}
       <ServicesGrid />
 
-      {/* CTA Section */}
+      {/* Gestion Unique Section - Dark background */}
+      <section className="py-20 bg-[hsl(210,40%,20%)]">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl">
+            <h2 className="text-2xl md:text-3xl font-display font-semibold italic text-white mb-6 leading-tight">
+              POUR UN ACCUEIL QUI VOUS RESSEMBLE, VOTRE GESTION DOIT ÊTRE UNIQUE
+            </h2>
+            <p className="text-white/70 text-base leading-relaxed mb-8 max-w-3xl">
+              Nous entendons souvent parler de la manière dont est géré votre dossier télécom. Pour une meilleure gestion 
+              il est nécessaire de vous mettre à disposition des outils collaboratifs qui nous donnerons les clefs pour répondre 
+              de la meilleure manière à vos demandes. Un espace personnel qui vous donne accès à vos services digitalisés 
+              ainsi qu'un accueil professionnel personnalisable.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <Link
+                to="/solutions/studio"
+                className="inline-flex items-center justify-center bg-primary text-primary-foreground px-8 py-3 rounded font-medium hover:bg-primary/90 transition-all uppercase tracking-wider text-sm"
+              >
+                Studio
+              </Link>
+              <Link
+                to="/solutions/supervision"
+                className="inline-flex items-center justify-center border border-white/40 text-white px-8 py-3 rounded font-medium hover:bg-white/10 transition-all uppercase tracking-wider text-sm"
+              >
+                Supervision
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
       <section className="py-24 bg-gradient-to-br from-primary/10 via-background to-primary/5">
         <div className="container mx-auto px-4">
           <div className="bg-card rounded-3xl p-12 lg:p-16 border border-border text-center relative overflow-hidden">
