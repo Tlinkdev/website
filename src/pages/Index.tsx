@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import heroBg from "@/assets/hero-bg.png";
 import telecomIllustration from "@/assets/telecom-illustration.png";
 import { ServicesGrid } from "@/components/home/ServicesGrid";
+import { PartnersCarousel } from "@/components/home/PartnersCarousel";
 
 const Index = () => {
   return (
@@ -155,6 +156,9 @@ const Index = () => {
 
       {/* Services Grid */}
       <ServicesGrid />
+
+      {/* Partners Carousel */}
+      <PartnersCarousel />
 
       {/* Gestion Unique Section - Dark background */}
       <section className="py-20 bg-[hsl(210,40%,20%)]">
