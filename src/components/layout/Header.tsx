@@ -141,7 +141,7 @@ export const Header = () => {
             <img 
               src={logoTlink} 
               alt="T-Link Télécom" 
-              className="h-10 md:h-12 w-auto"
+              className="h-10 md:h-12 w-auto drop-shadow-[0_4px_8px_rgba(0,0,0,0.25)]"
             />
           </Link>
 
