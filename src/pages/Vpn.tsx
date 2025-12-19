@@ -232,7 +232,7 @@ export function Vpn() {
           <div className="bg-primary rounded-[3rem] p-12 md:p-20 relative overflow-hidden shadow-2xl">
             <div className="max-w-3xl relative z-10">
               <h2 className="text-3xl md:text-5xl font-display font-bold text-slate-900 mb-8">
-                Prêt à connecter vos <span className="text-white">Business Units</span> ?
+                Prêt à connecter vos <span className="text-accent">Business Units</span> ?
               </h2>
               <p className="text-slate-900/70 text-lg mb-12 leading-relaxed font-medium">
                 Libérez-vous des contraintes géographiques. Nos experts conçoivent pour vous le réseau privé dont votre organisation a besoin pour croître sereinement.
