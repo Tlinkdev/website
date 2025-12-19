@@ -101,7 +101,7 @@ export const Header = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden xl:flex items-center gap-1">
+            <nav className="hidden lg:flex items-center gap-1">
             {navLinks.map((link, idx) => (
               <div key={idx} className="relative group h-20 flex items-center">
                 {link.submenu ? (
@@ -185,7 +185,7 @@ export const Header = () => {
           </nav>
 
           {/* Mobile Menu Button */}
-          <div className="xl:hidden">
+          <div className="lg:hidden">
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className={cn(
@@ -204,7 +204,7 @@ export const Header = () => {
       {/* Mobile Menu Overlay */}
       <div
         className={cn(
-          "xl:hidden fixed inset-x-0 top-20 bg-white border-b border-slate-100 shadow-2xl transition-all duration-300 ease-out z-40 overflow-hidden",
+          "lg:hidden fixed inset-x-0 top-20 bg-white border-b border-slate-100 shadow-2xl transition-all duration-300 ease-out z-40 overflow-hidden",
           isMobileMenuOpen ? "max-h-[85vh] opacity-100 translate-y-0" : "max-h-0 opacity-0 -translate-y-4 pointer-events-none"
         )}
       >
