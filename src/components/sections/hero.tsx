@@ -3,10 +3,10 @@ import { ArrowRight } from 'lucide-react';
 
 const Hero = () => {
   return (
-    <section className="relative min-h-[100vh] flex items-center justify-center overflow-hidden -mt-20">
-      {/* Background Image */}
+    <section className="relative min-h-[100vh] flex items-center justify-center overflow-hidden -mt-20 bg-black">
+      {/* Background Image - Optional: can be removed or kept with low opacity */}
       <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-20"
         style={{ 
           backgroundImage: `url('https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/hero-bg-Df626vlE-10.png')`,
           backgroundSize: 'cover',
@@ -14,11 +14,11 @@ const Hero = () => {
         }}
       />
       
-      {/* Dark Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#0F172A]/95 via-[#0F172A]/85 to-[#2563EB]/40" />
+      {/* Dark Overlay */}
+      <div className="absolute inset-0 bg-black/60" />
       
-      {/* Radial Glow Effect */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#2563EB]/20 via-transparent to-transparent" />
+      {/* Radial Glow Effect - Adjusted to be more subtle and neutral */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-white/5 via-transparent to-transparent" />
 
       <div className="container mx-auto px-4 relative z-10 pt-32 lg:pt-40">
         <div className="max-w-4xl">
