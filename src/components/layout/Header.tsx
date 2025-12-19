@@ -186,19 +186,7 @@ export const Header = () => {
                 )}
               </div>
             ))}
-            <Link
-              to="/contact"
-              className={cn(
-                "ml-4 px-6 py-2.5 rounded-xl font-bold text-[14px] transition-all duration-300 flex items-center gap-2",
-                isScrolled 
-                  ? "bg-primary text-white hover:bg-primary/90 shadow-md shadow-primary/20" 
-                  : "bg-white/10 backdrop-blur-md text-white border border-white/20 hover:bg-white/20"
-              )}
-            >
-              <Sparkles className="h-4 w-4" />
-              Devis gratuit
-            </Link>
-          </nav>
+            </nav>
 
           {/* Mobile Menu Button */}
           <div className="lg:hidden">
@@ -287,18 +275,8 @@ export const Header = () => {
               )}
             </div>
           ))}
-          <div className="mt-6 mb-4">
-            <Link
-              to="/contact"
-              className="flex items-center justify-center gap-2 w-full bg-primary text-white py-4 rounded-xl font-bold shadow-lg shadow-primary/20"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              <Sparkles className="h-4 w-4" />
-              Devis gratuit
-            </Link>
           </div>
         </div>
-      </div>
-    </header>
+      </header>
   );
 };

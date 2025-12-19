@@ -47,16 +47,10 @@ const Hero = () => {
               href="/offres" 
               className="inline-flex items-center gap-2 bg-[#2563EB] text-white px-8 py-4 rounded-xl font-semibold hover:bg-[#2563EB]/90 transition-all shadow-[0_20px_25px_-5px_rgba(37,99,235,0.3)] hover:-translate-y-1"
             >
-              Nos Offres
-              <ArrowRight className="h-5 w-5" />
-            </a>
-            <a 
-              href="/contact" 
-              className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md text-white border border-white/20 px-8 py-4 rounded-xl font-semibold hover:bg-white/20 transition-all hover:-translate-y-1"
-            >
-              Demander un devis
-            </a>
-          </div>
+                Nos Offres
+                <ArrowRight className="h-5 w-5" />
+              </a>
+            </div>
 
           {/* Statistics Grid */}
           <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-12 pt-10 border-t border-white/10 animate-in slide-in-from-bottom-14 duration-700">
