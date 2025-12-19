@@ -16,6 +16,8 @@ import {
   ArrowUpRight
 } from "lucide-react";
 
+const dedieeNewImg = "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/images-FIBRE-DEDIEE-1766163893091.jpg?width=8000&height=8000&resize=contain";
+
 export function Fibre() {
   const offers = [
     {
@@ -41,7 +43,7 @@ export function Fibre() {
       title: "Fibre Dédiée",
       subtitle: "FTTO",
       description: "Le très haut débit exclusivement dédié à votre entreprise avec des engagements de disponibilité maximaux.",
-      image: dedieeImg,
+        image: dedieeNewImg,
       stats: {
         down: "Jusqu'à 10 Gb/s",
         up: "Symétrique"
@@ -62,13 +64,13 @@ export function Fibre() {
     <Layout>
       {/* Hero Section */}
         <section className="relative pt-32 pb-20 bg-slate-900 overflow-hidden min-h-[70vh] flex items-center -mt-20">
-          <div className="absolute inset-0 z-0">
-            <img 
-              src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/optical-fiber-2077976_1920-0-1766160966840.jpg?width=8000&height=8000&resize=contain" 
-              alt="Fibre Optique Background" 
-              className="w-full h-full object-cover opacity-60"
-            />
-          </div>
+            <div className="absolute inset-0 z-0">
+              <img 
+                src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/images-FIBRE-DEDIEE-1766163893091.jpg?width=8000&height=8000&resize=contain" 
+                alt="Fibre Optique Background" 
+                className="w-full h-full object-cover opacity-60"
+              />
+            </div>
           <div className="absolute inset-0 bg-slate-900/40 z-[1]" />
           <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white to-transparent z-[2]" />
         
@@ -142,9 +144,9 @@ export function Fibre() {
                     <div className="text-3xl font-bold">Trés Haut</div>
                     <div className="text-sm opacity-80 uppercase tracking-widest font-bold">Débit Stable</div>
                   </div>
-                  <div className="h-64 rounded-3xl overflow-hidden shadow-xl">
-                    <img src={dedieeImg} alt="Infrastructure Fibre" className="h-full w-full object-cover" />
-                  </div>
+                    <div className="h-64 rounded-3xl overflow-hidden shadow-xl">
+                      <img src={dedieeNewImg} alt="Infrastructure Fibre" className="h-full w-full object-cover" />
+                    </div>
                 </div>
               </div>
             </div>

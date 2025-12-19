@@ -50,14 +50,14 @@ export function Vpn() {
     <Layout>
       {/* Hero Section */}
       <section className="relative pt-32 pb-20 bg-slate-900 overflow-hidden min-h-[70vh] flex items-center -mt-20">
-        <div className="absolute inset-0 z-0">
-          <img 
-            src="https://images.unsplash.com/photo-1558494949-ef010cbdcc48?q=80&w=2000&auto=format&fit=crop" 
-            alt="VPN Network Background" 
-            className="w-full h-full object-cover opacity-40"
-          />
-        </div>
-        <div className="absolute inset-0 bg-slate-900/40 z-[1]" />
+          <div className="absolute inset-0 z-0">
+            <img 
+              src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/image-1766163722058.png?width=8000&height=8000&resize=contain" 
+              alt="VPN Network Background" 
+              className="w-full h-full object-cover opacity-60"
+            />
+          </div>
+          <div className="absolute inset-0 bg-slate-900/60 z-[1]" />
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white to-transparent z-[2]" />
         
         <div className="container mx-auto px-4 relative z-10">
