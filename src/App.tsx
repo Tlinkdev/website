@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import VoipSip from "./pages/VoipSip";
+import TelephonieHebergee from "./pages/TelephonieHebergee";
 import PlaceholderPage from "./pages/PlaceholderPage";
 import NotFound from "./pages/NotFound";
 
@@ -23,7 +24,7 @@ const App = () => (
           <Route path="/offres" element={<PlaceholderPage />} />
             <Route path="/offres/telephonie" element={<PlaceholderPage />} />
             <Route path="/offres/telephonie/voip-sip" element={<VoipSip />} />
-            <Route path="/offres/telephonie/hebergee" element={<PlaceholderPage />} />
+              <Route path="/offres/telephonie/hebergee" element={<TelephonieHebergee />} />
           <Route path="/offres/telephonie/unifiee" element={<PlaceholderPage />} />
           <Route path="/offres/internet" element={<PlaceholderPage />} />
           <Route path="/offres/internet/xdsl" element={<PlaceholderPage />} />
