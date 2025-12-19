@@ -1,5 +1,6 @@
 import React from 'react';
 import { Globe } from 'lucide-react';
+import evolutionImg from '@/assets/home/internet-evolution.png';
 
 const InternetEvolution = () => {
   return (
@@ -16,7 +17,7 @@ const InternetEvolution = () => {
             
             <div className="relative">
               <img
-                src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/internet-evolution-BIxH7Tbd-3.png"
+                src={evolutionImg}
                 alt="L'Évolution des Usages d'Internet - Graphique de connectivité"
                 className="w-full max-w-[480px] h-auto object-contain transition-transform duration-700 hover:scale-105"
               />

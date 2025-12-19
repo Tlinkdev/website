@@ -1,5 +1,8 @@
 import React from "react";
 import { Layout } from "@/components/layout/Layout";
+import heroImg from "@/assets/pages/telephonie-unifiee/hero.jpg";
+import commImg from "@/assets/pages/telephonie-unifiee/comm.jpg";
+import mobileImg from "@/assets/pages/telephonie-unifiee/mobile.jpg";
 import { 
   Phone, 
   MessageSquare, 
@@ -23,7 +26,7 @@ export function TelephonieUnifiee() {
         <div 
           className="absolute inset-0 z-0"
             style={{
-              backgroundImage: `url('https://images.unsplash.com/photo-1556761175-b413da4baf72?q=80&w=2000&auto=format&fit=crop')`,
+              backgroundImage: `url(${heroImg})`,
               backgroundSize: 'cover',
               backgroundPosition: 'center',
               backgroundRepeat: 'no-repeat'
@@ -84,7 +87,7 @@ export function TelephonieUnifiee() {
               <div className="absolute -inset-4 bg-accent/10 rounded-3xl blur-2xl opacity-50" />
               <div className="relative bg-slate-50 p-6 rounded-3xl border border-slate-100 shadow-xl max-w-lg mx-auto">
                 <img 
-                  src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=800&auto=format&fit=crop" 
+                  src={commImg} 
                   alt="Communications unifiées"
                   className="rounded-2xl w-full h-auto object-cover mb-6"
                 />
@@ -145,7 +148,7 @@ export function TelephonieUnifiee() {
             <div className="lg:order-1 relative">
                 <div className="relative bg-white p-4 rounded-[2.5rem] shadow-2xl border border-slate-100 overflow-hidden">
                   <img 
-                    src="https://images.unsplash.com/photo-1512428559087-560fa5ceab42?q=80&w=1200&auto=format&fit=crop" 
+                    src={mobileImg} 
                     alt="Mobilité entreprise"
                     className="rounded-[2rem] w-full h-auto object-cover"
                   />

@@ -1,6 +1,8 @@
 import React from "react";
 import { Layout } from "@/components/layout/Layout";
 import { Link } from "react-router-dom";
+import heroImg from "@/assets/pages/voip-sip/hero.png";
+import trunkImg from "@/assets/pages/voip-sip/trunk-sip.png";
 import { 
   Phone, 
   Signal, 
@@ -24,7 +26,7 @@ export function VoipSip() {
           <div 
             className="absolute inset-0 z-0"
             style={{
-              backgroundImage: `url('https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/image-1766058104803.png?width=2000&height=1200&resize=cover')`,
+              backgroundImage: `url(${heroImg})`,
               backgroundSize: 'cover',
               backgroundPosition: 'center'
             }}
@@ -117,7 +119,7 @@ export function VoipSip() {
                 <div className="relative">
                   <div className="absolute -inset-4 bg-primary/10 rounded-3xl blur-2xl opacity-50" />
                   <img 
-                    src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/image-1766059054019.png?width=800&height=800&resize=contain" 
+                    src={trunkImg} 
                     alt="Le Trunk SIP"
                     className="relative w-full h-auto rounded-3xl shadow-xl border border-slate-100 object-cover"
                   />

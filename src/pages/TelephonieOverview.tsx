@@ -13,6 +13,8 @@ import {
   Globe,
   MessageSquare
 } from "lucide-react";
+import heroImg from "@/assets/pages/telephonie-overview/hero.jpg";
+import mainImg from "@/assets/pages/telephonie-overview/main.jpg";
 
 export function TelephonieOverview() {
   const services = [
@@ -46,7 +48,7 @@ export function TelephonieOverview() {
         <div 
           className="absolute inset-0 z-0"
             style={{
-                backgroundImage: `url('https://images.unsplash.com/photo-1599305090598-fe179d501227?q=80&w=2000&auto=format&fit=crop')`,
+                backgroundImage: `url(${heroImg})`,
                 backgroundSize: 'cover',
                 backgroundPosition: 'center'
               }}
@@ -122,7 +124,7 @@ export function TelephonieOverview() {
             <div className="relative">
               <div className="absolute -inset-4 bg-primary/10 rounded-3xl blur-3xl opacity-50" />
               <img 
-                src="https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=1200&auto=format&fit=crop" 
+                src={mainImg} 
                 alt="Expertise T-Link"
                 className="relative rounded-[3rem] shadow-2xl border border-white"
               />
@@ -191,3 +193,4 @@ export function TelephonieOverview() {
 }
 
 export default TelephonieOverview;
+

@@ -1,6 +1,8 @@
 import React from "react";
 import { Layout } from "@/components/layout/Layout";
 import { Link } from "react-router-dom";
+import heroImg from "@/assets/pages/xdsl/hero.jpg";
+import infraImg from "@/assets/pages/xdsl/infra.jpg";
 import { 
   Zap, 
   ArrowRight, 
@@ -63,7 +65,7 @@ export function Xdsl() {
         <div 
           className="absolute inset-0 z-0"
           style={{
-            backgroundImage: `url('https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=2000&auto=format&fit=crop')`,
+            backgroundImage: `url(${heroImg})`,
             backgroundSize: 'cover',
             backgroundPosition: 'center'
           }}
@@ -172,7 +174,7 @@ export function Xdsl() {
             <div className="relative">
               <div className="absolute -inset-4 bg-primary/10 rounded-3xl blur-3xl opacity-50" />
                 <img 
-                  src="https://images.unsplash.com/photo-1551703599-6b3e8379aa81?q=80&w=1200&auto=format&fit=crop" 
+                  src={infraImg} 
                   alt="Infrastructure Réseau Professionnelle"
                   className="relative rounded-[3rem] shadow-2xl border border-white"
                 />

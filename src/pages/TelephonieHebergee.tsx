@@ -1,5 +1,6 @@
 import React from "react";
 import hebergeeImg from "@/assets/services/hebergee.png";
+import teamImg from "@/assets/pages/telephonie-hebergee/team.jpg";
 import { Layout } from "@/components/layout/Layout";
 import { 
   Phone, 
@@ -85,7 +86,7 @@ export function TelephonieHebergee() {
                 <div className="absolute -inset-4 bg-accent/10 rounded-3xl blur-2xl opacity-50" />
                 <div className="relative bg-slate-50 p-6 rounded-3xl border border-slate-100 shadow-xl max-w-lg mx-auto">
                   <img 
-                    src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=800&auto=format&fit=crop" 
+                    src={teamImg} 
                     alt="Équipe travaillant avec la téléphonie cloud"
                     className="rounded-2xl w-full h-auto object-cover mb-6"
                   />

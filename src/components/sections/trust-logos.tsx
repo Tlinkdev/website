@@ -1,33 +1,40 @@
 import React from 'react';
+import notairesLogo from '@/assets/partners/notaires.png';
+import avocatsLogo from '@/assets/partners/avocats.png';
+import fleursLogo from '@/assets/partners/fleurs.png';
+import mfrLogo from '@/assets/partners/mfr.png';
+import evidenceLogo from '@/assets/partners/evidence.png';
+import renaultLogo from '@/assets/partners/renault.png';
+import ramsayLogo from '@/assets/partners/ramsay.png';
 
 const partners = [
   {
     name: 'Notaires de France',
-    logo: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/icons/notaires-france-D4am974L-1.png',
+    logo: notairesLogo,
   },
   {
     name: 'Ordre des Avocats',
-    logo: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/ordre-avocats-BU4GZ9I6-5.png',
+    logo: avocatsLogo,
   },
   {
     name: "L'Isle aux Fleurs",
-    logo: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/isle-aux-fleurs-B8YaK9Cb-6.png',
+    logo: fleursLogo,
   },
   {
     name: 'MFR',
-    logo: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/icons/mfr-B9kn3mjR-2.png',
+    logo: mfrLogo,
   },
   {
     name: 'Groupe Evidence',
-    logo: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/groupe-evidence-Cib3iwpJ-7.png',
+    logo: evidenceLogo,
   },
   {
     name: 'Renault',
-    logo: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/renault-C5PKABVT-8.png',
+    logo: renaultLogo,
   },
   {
     name: 'Ramsay Santé',
-    logo: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/icons/ramsay-sante-Bqr_JsuB-3.png',
+    logo: ramsayLogo,
   },
 ];
 
