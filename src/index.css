@@ -2,91 +2,76 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 @layer base {
   :root {
-    --background: 210 20% 98%;
-    --foreground: 220 30% 10%;
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
 
     --card: 0 0% 100%;
-    --card-foreground: 220 30% 10%;
+    --card-foreground: 222.2 84% 4.9%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 30% 10%;
+    --popover-foreground: 222.2 84% 4.9%;
 
-    --primary: 210 100% 45%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
 
-    --secondary: 200 25% 94%;
-    --secondary-foreground: 220 30% 20%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
 
-    --muted: 210 20% 96%;
-    --muted-foreground: 220 15% 45%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
 
-    --accent: 175 80% 40%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 172.4 66% 50%;
+    --accent-foreground: 222.2 47.4% 11.2%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 214.3 25% 88%;
-    --input: 214.3 25% 88%;
-    --ring: 210 100% 45%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
 
-    /* Custom tokens */
-    --nav-bg: 220 30% 8%;
-    --nav-foreground: 210 20% 95%;
-    --nav-hover: 210 100% 50%;
-    --nav-dropdown-bg: 0 0% 100%;
-    --nav-dropdown-border: 214.3 25% 90%;
-    
-    --hero-gradient-start: 210 100% 45%;
-    --hero-gradient-end: 200 100% 35%;
-    
-    --surface-elevated: 0 0% 100%;
-    --surface-subtle: 210 25% 97%;
+    /* Custom Design Tokens */
+    --primary-blue: #2563eb;
+    --deep-navy: #0f172a;
+    --accent-cyan: #2dd4bf;
+    --muted-gray: #64748b;
+    --card-bg: #f8fafc;
   }
 
   .dark {
-    --background: 220 30% 6%;
-    --foreground: 210 20% 95%;
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
 
-    --card: 220 30% 10%;
-    --card-foreground: 210 20% 95%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
 
-    --popover: 220 30% 10%;
-    --popover-foreground: 210 20% 95%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
 
-    --primary: 210 100% 55%;
-    --primary-foreground: 220 30% 6%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 11.2%;
 
-    --secondary: 220 25% 15%;
-    --secondary-foreground: 210 20% 90%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
 
-    --muted: 220 25% 15%;
-    --muted-foreground: 215 15% 60%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
 
-    --accent: 175 80% 45%;
-    --accent-foreground: 220 30% 6%;
+    --accent: 172.4 66% 50%;
+    --accent-foreground: 210 40% 98%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 220 25% 18%;
-    --input: 220 25% 18%;
-    --ring: 210 100% 55%;
-
-    --nav-bg: 220 30% 4%;
-    --nav-foreground: 210 20% 95%;
-    --nav-hover: 210 100% 60%;
-    --nav-dropdown-bg: 220 30% 12%;
-    --nav-dropdown-border: 220 25% 20%;
-    
-    --surface-elevated: 220 30% 12%;
-    --surface-subtle: 220 30% 8%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 48%;
   }
 }
 
@@ -95,18 +80,75 @@
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    @apply font-heading font-bold tracking-tight;
+    color: var(--deep-navy);
+  }
+
+  h1 {
+    font-size: 4.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  p {
+    @apply text-muted-foreground;
+  }
+
+  .container {
+    @apply mx-auto px-4;
+    max-width: 1280px;
+  }
+
+  .text-gradient {
+    background: linear-gradient(to right, #2dd4bf, #2563eb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-gradient {
+    background: linear-gradient(to bottom right, #0f172a, #1e293b, #2563eb);
+  }
+
+  .glass-morphism {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .btn-glow {
+    box-shadow: 0 20px 25px -5px rgba(37, 99, 235, 0.3);
+  }
+
+  .section-padding {
+    @apply py-24;
   }
 }
 
 @layer components {
-  /* Modern nav link with animated underline */
   .nav-link-modern {
     @apply relative px-4 py-2.5 text-sm font-medium transition-all duration-300 rounded-lg;
     color: hsl(var(--foreground));
@@ -126,87 +168,5 @@
 
   .nav-link-modern:hover::before {
     @apply w-6;
-  }
-
-  /* Modern dropdown with glassmorphism */
-  .dropdown-menu-modern {
-    @apply absolute top-full left-0 min-w-[260px] opacity-0 invisible translate-y-3 transition-all duration-300 z-50 rounded-xl;
-    background: hsl(var(--card) / 0.95);
-    backdrop-filter: blur(20px);
-    border: 1px solid hsl(var(--border) / 0.5);
-    box-shadow: 
-      0 25px 50px -12px hsl(var(--primary) / 0.15),
-      0 0 0 1px hsl(var(--border) / 0.1);
-  }
-
-  .nav-item:hover .dropdown-menu-modern {
-    @apply opacity-100 visible translate-y-1;
-  }
-
-  .dropdown-item {
-    @apply block px-4 py-3 text-sm transition-all duration-200 mx-2 rounded-lg;
-    color: hsl(var(--foreground));
-  }
-
-  .dropdown-item:hover {
-    background: hsl(var(--primary) / 0.1);
-    color: hsl(var(--primary));
-    transform: translateX(4px);
-  }
-
-  .dropdown-category {
-    @apply px-4 py-2 text-xs font-semibold uppercase tracking-wider;
-    color: hsl(var(--muted-foreground));
-  }
-
-  .submenu {
-    @apply absolute left-full top-0 min-w-[220px] opacity-0 invisible translate-x-3 transition-all duration-300 rounded-xl;
-    background: hsl(var(--card) / 0.95);
-    backdrop-filter: blur(20px);
-    border: 1px solid hsl(var(--border) / 0.5);
-    box-shadow: 
-      0 25px 50px -12px hsl(var(--primary) / 0.15),
-      0 0 0 1px hsl(var(--border) / 0.1);
-  }
-
-  .dropdown-item-with-submenu:hover .submenu {
-    @apply opacity-100 visible translate-x-1;
-  }
-
-  .hero-gradient {
-    background: linear-gradient(135deg, hsl(var(--hero-gradient-start)) 0%, hsl(var(--hero-gradient-end)) 100%);
-  }
-
-  .text-gradient {
-    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-}
-
-@layer utilities {
-  .animate-fade-in {
-    animation: fadeIn 0.5s ease-out forwards;
-  }
-
-  .animate-slide-up {
-    animation: slideUp 0.6s ease-out forwards;
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
-  @keyframes slideUp {
-    from { 
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to { 
-      opacity: 1;
-      transform: translateY(0);
-    }
   }
 }

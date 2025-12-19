@@ -1,212 +1,281 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ChevronDown, ChevronRight, Menu, X, Sparkles } from "lucide-react";
-import { navigationConfig, NavItem } from "@/config/navigation";
+import { ChevronDown, ChevronRight, Menu, X, Phone, Globe, Laptop, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
-import logoTlink from "@/assets/logo-tlink.png";
-
-const DropdownItem = ({ item, level = 0 }: { item: NavItem; level?: number }) => {
-  const hasChildren = item.children && item.children.length > 0;
-
-  if (!hasChildren) {
-    return (
-      <Link to={item.href} className="dropdown-item">
-        {item.label}
-      </Link>
-    );
-  }
-
-  return (
-    <div className="dropdown-item-with-submenu relative group/sub">
-      <Link
-        to={item.href}
-        className="dropdown-item flex items-center justify-between"
-      >
-        {item.label}
-        <ChevronRight className="h-4 w-4 ml-2 opacity-50" />
-      </Link>
-      <div className="submenu py-2">
-        {item.children.map((child) => (
-          <DropdownItem key={child.href} item={child} level={level + 1} />
-        ))}
-      </div>
-    </div>
-  );
-};
-
-const NavItemComponent = ({ item }: { item: NavItem }) => {
-  const hasChildren = item.children && item.children.length > 0;
-
-  if (!hasChildren) {
-    return (
-      <Link to={item.href} className="nav-link-modern">
-        {item.label}
-      </Link>
-    );
-  }
-
-  return (
-    <div className="nav-item relative group">
-      <Link to={item.href} className="nav-link-modern flex items-center gap-1">
-        {item.label}
-        <ChevronDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-180" />
-      </Link>
-      <div className="dropdown-menu-modern py-2">
-        {item.children.map((child) => (
-          <DropdownItem key={child.href} item={child} />
-        ))}
-      </div>
-    </div>
-  );
-};
-
-const MobileNavItem = ({
-  item,
-  level = 0,
-  onClose,
-}: {
-  item: NavItem;
-  level?: number;
-  onClose: () => void;
-}) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const hasChildren = item.children && item.children.length > 0;
-
-  return (
-    <div className={cn("border-b border-border/30", level > 0 && "border-0")}>
-      <div className="flex items-center justify-between">
-        <Link
-          to={item.href}
-          className={cn(
-            "flex-1 py-3.5 text-foreground transition-colors hover:text-primary",
-            level === 0 && "font-medium",
-            level > 0 && "text-sm text-muted-foreground pl-4"
-          )}
-          onClick={onClose}
-        >
-          {item.label}
-        </Link>
-        {hasChildren && (
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="p-3 text-muted-foreground hover:text-primary transition-colors"
-          >
-            <ChevronDown
-              className={cn("h-4 w-4 transition-transform duration-200", isOpen && "rotate-180")}
-            />
-          </button>
-        )}
-      </div>
-      {hasChildren && isOpen && (
-        <div className="pb-2 animate-fade-in">
-          {item.children!.map((child) => (
-            <MobileNavItem
-              key={child.href}
-              item={child}
-              level={level + 1}
-              onClose={onClose}
-            />
-          ))}
-        </div>
-      )}
-    </div>
-  );
-};
 
 export const Header = () => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeMobileSubmenu, setActiveMobileSubmenu] = useState<string | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 50);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const navLinks = [
+    {
+      title: "Offres",
+      href: "/offres",
+      submenu: [
+        {
+          title: "Téléphonie",
+          icon: <Phone className="h-4 w-4" />,
+          items: [
+            { label: "Fixe VoIP / SIP", href: "/offres/telephonie/voip-sip" },
+            { label: "Téléphonie hébergée", href: "/offres/telephonie/hebergee" },
+            { label: "Téléphonie unifiée", href: "/offres/telephonie/unifiee" },
+          ],
+        },
+        {
+          title: "Internet",
+          icon: <Globe className="h-4 w-4" />,
+          items: [
+            { label: "xDSL", href: "/offres/internet/xdsl" },
+            { label: "Fibre", href: "/offres/internet/fibre" },
+            { label: "VPN", href: "/offres/internet/vpn" },
+          ],
+        },
+        {
+          title: "Équipements",
+          icon: <Laptop className="h-4 w-4" />,
+          items: [
+            { label: "PBX – Standard", href: "/offres/equipements/pbx-standard" },
+            { label: "Centre d'appel", href: "/offres/equipements/centre-appel" },
+            { label: "Santé", href: "/offres/equipements/sante" },
+            { label: "Sécurité", href: "/offres/equipements/securite" },
+          ],
+        },
+        { title: "Mobile", href: "/offres/mobile", icon: <Phone className="h-4 w-4" /> },
+      ],
+    },
+    {
+      title: "Solutions",
+      href: "/solutions",
+      submenu: [
+        { label: "Fibre", href: "/solutions/fibre" },
+        { label: "WiFi", href: "/solutions/wifi" },
+        { label: "Studio musical", href: "/solutions/studio-musical" },
+        { label: "Supervision", href: "/solutions/supervision" },
+      ],
+    },
+    { title: "Audit", href: "/audit" },
+    { title: "Relation Clients", href: "/relation-clients" },
+    {
+      title: "T-Link",
+      href: "/t-link",
+      submenu: [
+        { label: "La société", href: "/t-link/societe" },
+        { label: "Nos partenaires", href: "/t-link/partenaires" },
+        { label: "Engagements et valeurs", href: "/t-link/engagements" },
+      ],
+    },
+    { title: "Formation", href: "/formation" },
+    { title: "Support", href: "/support" },
+  ];
+
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
-        scrolled
-          ? "bg-background/80 backdrop-blur-xl border-b border-border/50 shadow-lg shadow-background/5"
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-500 h-20 flex items-center",
+        isScrolled 
+          ? "bg-white/95 backdrop-blur-md shadow-lg border-b border-slate-100" 
           : "bg-transparent"
       )}
     >
       <div className="container mx-auto px-4">
-        <div className="flex h-20 items-center justify-between">
+        <div className="flex items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center">
-            <img 
-              src={logoTlink} 
-              alt="T-Link Télécom" 
-              className="h-10 md:h-12 w-auto drop-shadow-[0_4px_8px_rgba(0,0,0,0.25)]"
+            <img
+              src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/logo-tlink-D5qTB_pD-1.png"
+              alt="T-Link Télécom"
+              className={cn(
+                "h-10 md:h-12 w-auto transition-all duration-300",
+                !isScrolled && "brightness-0 invert"
+              )}
             />
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1">
-            {navigationConfig.map((item) => (
-              <NavItemComponent key={item.href} item={item} />
-            ))}
-          </nav>
+          <nav className="hidden xl:flex items-center gap-1">
+            {navLinks.map((link, idx) => (
+              <div key={idx} className="relative group h-20 flex items-center">
+                {link.submenu ? (
+                  <>
+                    <button
+                      className={cn(
+                        "flex items-center gap-1 px-4 py-2.5 rounded-xl font-medium text-[14px] transition-all duration-300",
+                        isScrolled ? "text-slate-700 hover:bg-slate-50 hover:text-primary" : "text-white hover:bg-white/10"
+                      )}
+                    >
+                      {link.title}
+                      <ChevronDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-180" />
+                    </button>
 
-          {/* CTA Button */}
-          <div className="hidden lg:flex items-center gap-3">
+                    {/* Dropdown Menu */}
+                    <div className="absolute top-[100%] left-0 w-[260px] opacity-0 invisible group-hover:opacity-100 group-hover:visible translate-y-2 group-hover:translate-y-0 transition-all duration-300 pt-2">
+                      <div className="bg-white rounded-2xl shadow-2xl border border-slate-100 py-3 overflow-hidden">
+                        {link.submenu.map((sub, sIdx) => (
+                          <div key={sIdx} className="relative group/sub">
+                            {"items" in sub ? (
+                              <>
+                                <div className="flex items-center justify-between px-5 py-2.5 text-[14px] text-slate-700 hover:bg-slate-50 hover:text-primary cursor-default transition-colors">
+                                  <span className="flex items-center gap-2">
+                                    {sub.title}
+                                  </span>
+                                  <ChevronRight className="h-4 w-4 opacity-50" />
+                                </div>
+                                {/* Sub-submenu */}
+                                <div className="absolute left-full top-0 w-[240px] opacity-0 invisible group-hover/sub:opacity-100 group-hover/sub:visible -translate-x-2 group-hover/sub:translate-x-0 transition-all duration-300 pl-2">
+                                  <div className="bg-white rounded-xl shadow-xl border border-slate-100 py-2">
+                                    {sub.items.map((item, iIdx) => (
+                                      <Link
+                                        key={iIdx}
+                                        to={item.href}
+                                        className="block px-5 py-2 text-[14px] text-slate-600 hover:text-primary hover:bg-slate-50 transition-colors"
+                                      >
+                                        {item.label}
+                                      </Link>
+                                    ))}
+                                  </div>
+                                </div>
+                              </>
+                            ) : (
+                              <Link
+                                to={sub.href}
+                                className="block px-5 py-2.5 text-[14px] text-slate-700 hover:bg-slate-50 hover:text-primary transition-colors"
+                              >
+                                {sub.label}
+                              </Link>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <Link
+                    to={link.href}
+                    className={cn(
+                      "px-4 py-2.5 rounded-xl font-medium text-[14px] transition-all duration-300",
+                      isScrolled ? "text-slate-700 hover:bg-slate-50 hover:text-primary" : "text-white hover:bg-white/10"
+                    )}
+                  >
+                    {link.title}
+                  </Link>
+                )}
+              </div>
+            ))}
             <Link
               to="/contact"
-              className="group relative inline-flex items-center gap-2 bg-primary text-primary-foreground px-5 py-2.5 rounded-xl font-medium text-sm overflow-hidden transition-all hover:shadow-lg hover:shadow-primary/30"
+              className={cn(
+                "ml-4 px-6 py-2.5 rounded-xl font-bold text-[14px] transition-all duration-300 flex items-center gap-2",
+                isScrolled 
+                  ? "bg-primary text-white hover:bg-primary/90 shadow-md shadow-primary/20" 
+                  : "bg-white/10 backdrop-blur-md text-white border border-white/20 hover:bg-white/20"
+              )}
             >
-              <span className="relative z-10 flex items-center gap-2">
-                <Sparkles className="h-4 w-4" />
-                Devis gratuit
-              </span>
-              <div className="absolute inset-0 bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_100%] group-hover:animate-shimmer" />
+              <Sparkles className="h-4 w-4" />
+              Devis gratuit
             </Link>
-          </div>
+          </nav>
 
           {/* Mobile Menu Button */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className={cn(
-              "lg:hidden p-2.5 rounded-xl transition-all duration-200",
-              mobileMenuOpen
-                ? "bg-primary text-primary-foreground"
-                : "bg-muted text-foreground hover:bg-muted/80"
-            )}
-          >
-            {mobileMenuOpen ? (
-              <X className="h-5 w-5" />
-            ) : (
-              <Menu className="h-5 w-5" />
-            )}
-          </button>
+          <div className="xl:hidden">
+            <button
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className={cn(
+                "p-2.5 rounded-xl transition-all duration-200",
+                isScrolled 
+                  ? "bg-slate-100 text-slate-900" 
+                  : "bg-white/10 text-white hover:bg-white/20"
+              )}
+            >
+              {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Mobile Navigation */}
+      {/* Mobile Menu Overlay */}
       <div
         className={cn(
-          "lg:hidden fixed inset-x-0 top-20 bg-background/95 backdrop-blur-xl border-b border-border shadow-2xl transition-all duration-300 ease-out",
-          mobileMenuOpen
-            ? "opacity-100 translate-y-0 pointer-events-auto"
-            : "opacity-0 -translate-y-4 pointer-events-none"
+          "xl:hidden fixed inset-x-0 top-20 bg-white border-b border-slate-100 shadow-2xl transition-all duration-300 ease-out z-40 overflow-hidden",
+          isMobileMenuOpen ? "max-h-[85vh] opacity-100 translate-y-0" : "max-h-0 opacity-0 -translate-y-4 pointer-events-none"
         )}
       >
         <div className="container mx-auto px-4 py-4 max-h-[calc(100vh-5rem)] overflow-y-auto">
-          {navigationConfig.map((item) => (
-            <MobileNavItem
-              key={item.href}
-              item={item}
-              onClose={() => setMobileMenuOpen(false)}
-            />
+          {navLinks.map((link, idx) => (
+            <div key={idx} className="border-b border-slate-50 last:border-0">
+              <div className="flex items-center justify-between">
+                <Link
+                  to={link.href}
+                  className="flex-1 py-4 text-slate-900 font-semibold text-[15px] hover:text-primary transition-colors"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  {link.title}
+                </Link>
+                {link.submenu && (
+                  <button
+                    onClick={() => setActiveMobileSubmenu(activeMobileSubmenu === link.title ? null : link.title)}
+                    className="p-4 text-slate-400 hover:text-primary transition-colors"
+                  >
+                    <ChevronDown
+                      className={cn(
+                        "h-4 w-4 transition-transform duration-300",
+                        activeMobileSubmenu === link.title && "rotate-180"
+                      )}
+                    />
+                  </button>
+                )}
+              </div>
+              
+              {link.submenu && activeMobileSubmenu === link.title && (
+                <div className="bg-slate-50/50 rounded-xl mb-4 px-4 py-2">
+                  {link.submenu.map((sub, sIdx) => (
+                    <div key={sIdx} className="py-2">
+                      {"items" in sub ? (
+                        <>
+                          <div className="text-[14px] font-semibold text-slate-800 mb-1 flex items-center gap-2">
+                            {sub.title}
+                          </div>
+                          <div className="pl-4 space-y-1">
+                            {sub.items.map((item, iIdx) => (
+                              <Link
+                                key={iIdx}
+                                to={item.href}
+                                className="block py-2 text-[14px] text-slate-500 hover:text-primary transition-colors"
+                                onClick={() => setIsMobileMenuOpen(false)}
+                              >
+                                {item.label}
+                              </Link>
+                            ))}
+                          </div>
+                        </>
+                      ) : (
+                        <Link
+                          to={sub.href}
+                          className="block py-2 text-[14px] text-slate-600 font-medium hover:text-primary transition-colors"
+                          onClick={() => setIsMobileMenuOpen(false)}
+                        >
+                          {sub.label}
+                        </Link>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
           ))}
-          <div className="mt-6 pt-6 border-t border-border/50">
+          <div className="mt-6 mb-4">
             <Link
               to="/contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 py-3.5 rounded-xl font-medium w-full"
+              className="flex items-center justify-center gap-2 w-full bg-primary text-white py-4 rounded-xl font-bold shadow-lg shadow-primary/20"
+              onClick={() => setIsMobileMenuOpen(false)}
             >
               <Sparkles className="h-4 w-4" />
               Devis gratuit

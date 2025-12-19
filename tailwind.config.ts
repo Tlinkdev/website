@@ -12,56 +12,62 @@ export default {
         "2xl": "1400px",
       },
     },
-    extend: {
-        colors: {
-          border: "var(--border)",
-          input: "var(--input)",
-          ring: "var(--ring)",
-          background: "var(--background)",
-          foreground: "var(--foreground)",
-          primary: {
-            DEFAULT: "var(--primary)",
-            foreground: "var(--primary-foreground)",
+      extend: {
+          colors: {
+            border: "var(--border)",
+            input: "var(--input)",
+            ring: "var(--ring)",
+            background: "var(--background)",
+            foreground: "var(--foreground)",
+            primary: {
+              DEFAULT: "var(--primary)",
+              foreground: "var(--primary-foreground)",
+            },
+            secondary: {
+              DEFAULT: "var(--secondary)",
+              foreground: "var(--secondary-foreground)",
+            },
+            destructive: {
+              DEFAULT: "var(--destructive)",
+              foreground: "var(--destructive-foreground)",
+            },
+            muted: {
+              DEFAULT: "var(--muted)",
+              foreground: "var(--muted-foreground)",
+            },
+            accent: {
+              DEFAULT: "var(--accent)",
+              foreground: "var(--accent-foreground)",
+            },
+            popover: {
+              DEFAULT: "var(--popover)",
+              foreground: "var(--popover-foreground)",
+            },
+            card: {
+              DEFAULT: "var(--card)",
+              foreground: "var(--card-foreground)",
+            },
+            "primary-blue": "#2563EB",
+            "deep-navy": "#0F172A",
+            "accent-cyan": "#2DD4BF",
+            "muted-gray": "#64748B",
+            "card-bg": "#F8FAFC",
+            nav: {
+              DEFAULT: "var(--nav-bg)",
+              foreground: "var(--nav-foreground)",
+              hover: "var(--nav-hover)",
+              dropdown: "var(--nav-dropdown-bg)",
+            },
+            surface: {
+              elevated: "var(--surface-elevated)",
+              subtle: "var(--surface-subtle)",
+            },
           },
-          secondary: {
-            DEFAULT: "var(--secondary)",
-            foreground: "var(--secondary-foreground)",
-          },
-          destructive: {
-            DEFAULT: "var(--destructive)",
-            foreground: "var(--destructive-foreground)",
-          },
-          muted: {
-            DEFAULT: "var(--muted)",
-            foreground: "var(--muted-foreground)",
-          },
-          accent: {
-            DEFAULT: "var(--accent)",
-            foreground: "var(--accent-foreground)",
-          },
-          popover: {
-            DEFAULT: "var(--popover)",
-            foreground: "var(--popover-foreground)",
-          },
-          card: {
-            DEFAULT: "var(--card)",
-            foreground: "var(--card-foreground)",
-          },
-          nav: {
-            DEFAULT: "var(--nav-bg)",
-            foreground: "var(--nav-foreground)",
-            hover: "var(--nav-hover)",
-            dropdown: "var(--nav-dropdown-bg)",
-          },
-          surface: {
-            elevated: "var(--surface-elevated)",
-            subtle: "var(--surface-subtle)",
-          },
+        fontFamily: {
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          heading: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          display: ['Space Grotesk', 'system-ui', 'sans-serif'],
         },
-      fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Space Grotesk', 'system-ui', 'sans-serif'],
-      },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",

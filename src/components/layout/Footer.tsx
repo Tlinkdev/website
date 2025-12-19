@@ -1,129 +1,120 @@
-import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin } from "lucide-react";
+import React from 'react';
+import { Phone, Mail, MapPin } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 export const Footer = () => {
+  const currentYear = new Date().getFullYear();
+
   return (
-    <footer className="bg-nav text-nav-foreground">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* Company Info */}
-          <div>
-            <Link to="/" className="flex items-center gap-2 mb-4">
-              <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center">
-                <span className="text-primary-foreground font-display font-bold text-lg">T</span>
-              </div>
-              <span className="font-display font-semibold text-xl">T-Link</span>
-            </Link>
-            <p className="text-sm text-muted-foreground mb-4">
-              Opérateur télécom B2B spécialisé dans les solutions de communication d'entreprise.
+    <footer className="bg-[#0f172a] text-white pt-20 pb-10">
+      <div className="container mx-auto px-4">
+        {/* Main Footer Content */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 mb-16">
+          
+          {/* Company Information & Contact */}
+          <div className="lg:col-span-4 flex flex-col space-y-8">
+            <div className="flex items-center">
+              <img 
+                src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/logo-tlink-D5qTB_pD-1.png"
+                alt="T-Link Network Operateur"
+                className="h-12 w-auto"
+              />
+            </div>
+            
+            <p className="text-[#94a3b8] text-sm leading-relaxed max-w-sm">
+              Opérateur télécom B2B spécialisé dans les solutions de communication d'entreprise. VoIP, Fibre, Cloud et Communication Unifiée.
             </p>
-            <div className="space-y-2">
-              <a href="tel:+33100000000" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors">
-                <Phone className="h-4 w-4" />
-                01 00 00 00 00
+
+            <div className="space-y-4">
+              <a 
+                href="tel:0426787535" 
+                className="flex items-center gap-4 group transition-colors hover:text-[#2dd4bf]"
+              >
+                <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center border border-white/10 group-hover:bg-[#2563eb]/10 group-hover:border-[#2563eb]/30 transition-all">
+                  <Phone className="w-4 h-4 text-[#94a3b8] group-hover:text-[#2563eb]" />
+                </div>
+                <span className="text-sm font-medium">04 26 78 75 35</span>
               </a>
-              <a href="mailto:contact@t-link.fr" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors">
-                <Mail className="h-4 w-4" />
-                contact@t-link.fr
+
+              <a 
+                href="mailto:contact@t-link.fr" 
+                className="flex items-center gap-4 group transition-colors hover:text-[#2dd4bf]"
+              >
+                <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center border border-white/10 group-hover:bg-[#2563eb]/10 group-hover:border-[#2563eb]/30 transition-all">
+                  <Mail className="w-4 h-4 text-[#94a3b8] group-hover:text-[#2563eb]" />
+                </div>
+                <span className="text-sm font-medium">contact@t-link.fr</span>
               </a>
-              <p className="flex items-center gap-2 text-sm text-muted-foreground">
-                <MapPin className="h-4 w-4" />
-                Paris, France
-              </p>
+
+              <div className="flex items-start gap-4 group">
+                <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center border border-white/10 flex-shrink-0">
+                  <MapPin className="w-4 h-4 text-[#94a3b8]" />
+                </div>
+                <span className="text-sm font-medium leading-relaxed pt-2">
+                  6 Bd des Monts d'Or, 69580 Sathonay-Camp
+                </span>
+              </div>
             </div>
           </div>
 
-          {/* Offres */}
-          <div>
-            <h4 className="font-display font-semibold mb-4">Offres</h4>
-            <ul className="space-y-2">
-              <li>
-                <Link to="/offres/telephonie" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Téléphonie
-                </Link>
-              </li>
-              <li>
-                <Link to="/offres/internet" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Internet
-                </Link>
-              </li>
-              <li>
-                <Link to="/offres/equipements" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Équipements
-                </Link>
-              </li>
-              <li>
-                <Link to="/offres/mobile" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Mobile
-                </Link>
-              </li>
+          {/* Links Sections */}
+          <div className="lg:col-span-2">
+            <h3 className="text-white font-bold text-sm uppercase tracking-wider mb-8">Offres</h3>
+            <ul className="space-y-4">
+              {['Téléphonie', 'Internet', 'Équipements', 'Mobile'].map((item) => (
+                <li key={item}>
+                  <Link to={`/offres/${item.toLowerCase()}`} className="text-[#94a3b8] text-sm hover:text-white transition-colors">{item}</Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Solutions */}
-          <div>
-            <h4 className="font-display font-semibold mb-4">Solutions</h4>
-            <ul className="space-y-2">
-              <li>
-                <Link to="/solutions/fibre" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Fibre
-                </Link>
-              </li>
-              <li>
-                <Link to="/solutions/wifi" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  WiFi
-                </Link>
-              </li>
-              <li>
-                <Link to="/solutions/studio-musical" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Studio musical
-                </Link>
-              </li>
-              <li>
-                <Link to="/solutions/supervision" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Supervision
-                </Link>
-              </li>
+          <div className="lg:col-span-2">
+            <h3 className="text-white font-bold text-sm uppercase tracking-wider mb-8">Solutions</h3>
+            <ul className="space-y-4">
+              {['Fibre', 'WiFi', 'Studio musical', 'Supervision'].map((item) => (
+                <li key={item}>
+                  <Link to={`/solutions/${item.toLowerCase().replace(' ', '-')}`} className="text-[#94a3b8] text-sm hover:text-white transition-colors">{item}</Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* T-Link */}
-          <div>
-            <h4 className="font-display font-semibold mb-4">T-Link</h4>
-            <ul className="space-y-2">
-              <li>
-                <Link to="/t-link/societe" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  La société
-                </Link>
-              </li>
-              <li>
-                <Link to="/t-link/partenaires" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Nos partenaires
-                </Link>
-              </li>
-              <li>
-                <Link to="/t-link/engagements" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Engagements et valeurs
-                </Link>
-              </li>
-              <li>
-                <Link to="/support" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Support
-                </Link>
-              </li>
+          <div className="lg:col-span-2">
+            <h3 className="text-white font-bold text-sm uppercase tracking-wider mb-8">T-Link</h3>
+            <ul className="space-y-4">
+              {['La société', 'Nos partenaires', 'Engagements'].map((item) => (
+                <li key={item}>
+                  <Link to={`/t-link/${item.toLowerCase().replace(' ', '-')}`} className="text-[#94a3b8] text-sm hover:text-white transition-colors">{item}</Link>
+                </li>
+              ))}
             </ul>
           </div>
+
+          {/* Opening Hours */}
+          <div className="lg:col-span-2">
+            <h3 className="text-white font-bold text-sm uppercase tracking-wider mb-8">Horaires</h3>
+            <div className="space-y-4">
+              <div>
+                <p className="text-[#94a3b8] text-sm">Lun - Ven : 09:00 - 18:30</p>
+                <p className="text-[#94a3b8] text-sm mt-1">Sam - Dim : Fermé</p>
+              </div>
+            </div>
+          </div>
+
         </div>
 
-        <div className="border-t border-border/20 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} T-Link. Tous droits réservés.
+        {/* Bottom Bar */}
+        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6">
+          <p className="text-[#64748b] text-xs text-center md:text-left">
+            © {currentYear} T-LINK NETWORK OPERATEUR. Tous droits réservés.
           </p>
-          <div className="flex gap-6">
-            <Link to="/mentions-legales" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+          
+          <div className="flex items-center gap-8">
+            <Link to="/mentions-legales" className="text-[#64748b] text-xs hover:text-white transition-colors">
               Mentions légales
             </Link>
-            <Link to="/politique-confidentialite" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+            <Link to="/politique-de-confidentialite" className="text-[#64748b] text-xs hover:text-white transition-colors">
               Politique de confidentialité
             </Link>
           </div>
