@@ -45,11 +45,11 @@ export function TelephonieOverview() {
       <section className="relative pt-32 pb-20 bg-slate-900 overflow-hidden min-h-[50vh] flex items-center -mt-20">
         <div 
           className="absolute inset-0 z-0"
-          style={{
-            backgroundImage: `url('https://images.unsplash.com/photo-1557426272-fc759fbb7a8d?q=80&w=2000&auto=format&fit=crop')`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center'
-          }}
+            style={{
+              backgroundImage: `url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=2000&auto=format&fit=crop')`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center'
+            }}
         />
         <div className="absolute inset-0 bg-slate-900/70 z-[1]" />
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white to-transparent z-[2]" />
