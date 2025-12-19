@@ -30,15 +30,15 @@ const App = () => (
           <Route path="/offres" element={<PlaceholderPage />} />
           <Route path="/offres/telephonie" element={<TelephonieOverview />} />
           <Route path="/offres/telephonie/voip-sip" element={<VoipSip />} />
-              <Route path="/offres/telephonie/hebergee" element={<TelephonieHebergee />} />
-            <Route path="/offres/telephonie/unifiee" element={<TelephonieUnifiee />} />
+          <Route path="/offres/telephonie/hebergee" element={<TelephonieHebergee />} />
+          <Route path="/offres/telephonie/unifiee" element={<TelephonieUnifiee />} />
           <Route path="/offres/internet" element={<PlaceholderPage />} />
-            <Route path="/offres/internet/xdsl" element={<Xdsl />} />
-              <Route path="/offres/internet/fibre" element={<Fibre />} />
-              <Route path="/offres/internet/vpn" element={<Vpn />} />
-            <Route path="/offres/equipements" element={<PlaceholderPage />} />
-            <Route path="/offres/equipements/pbx-standard" element={<PbxStandard />} />
-            <Route path="/offres/equipements/centre-appel" element={<PlaceholderPage />} />
+          <Route path="/offres/internet/xdsl" element={<Xdsl />} />
+          <Route path="/offres/internet/fibre" element={<Fibre />} />
+          <Route path="/offres/internet/vpn" element={<Vpn />} />
+          <Route path="/offres/equipements" element={<PlaceholderPage />} />
+          <Route path="/offres/equipements/pbx-standard" element={<PbxStandard />} />
+          <Route path="/offres/equipements/centre-appel" element={<PlaceholderPage />} />
           <Route path="/offres/equipements/sante" element={<PlaceholderPage />} />
           <Route path="/offres/equipements/securite" element={<PlaceholderPage />} />
           <Route path="/offres/mobile" element={<PlaceholderPage />} />
