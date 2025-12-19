@@ -4,5 +4,6 @@
   "version": "1.0",
   "startupCommands": [
     "bun install; bun run dev"
-  ]
+  ],
+  "vercelProjectId": "prj_m4j5FcNT4TDqJ1rU60rXqtxAdUsQ"
 }
