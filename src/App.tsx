@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "@/pages/Index";
 import VoipSip from "@/pages/VoipSip";
 import TelephonieHebergee from "@/pages/TelephonieHebergee";
+import TelephonieUnifiee from "@/pages/TelephonieUnifiee";
 import PlaceholderPage from "./pages/PlaceholderPage";
 import NotFound from "./pages/NotFound";
 
@@ -25,7 +26,7 @@ const App = () => (
             <Route path="/offres/telephonie" element={<PlaceholderPage />} />
             <Route path="/offres/telephonie/voip-sip" element={<VoipSip />} />
               <Route path="/offres/telephonie/hebergee" element={<TelephonieHebergee />} />
-          <Route path="/offres/telephonie/unifiee" element={<PlaceholderPage />} />
+            <Route path="/offres/telephonie/unifiee" element={<TelephonieUnifiee />} />
           <Route path="/offres/internet" element={<PlaceholderPage />} />
           <Route path="/offres/internet/xdsl" element={<PlaceholderPage />} />
           <Route path="/offres/internet/fibre" element={<PlaceholderPage />} />
