@@ -72,20 +72,7 @@ export const Header = () => {
         { label: "Engagements et valeurs", href: "/t-link/engagements" },
       ],
     },
-    {
-      title: "Collaborateurs",
-      href: "/collaborateurs",
-      submenu: [
-        { label: "Billionaire Call", href: "/t-link/partenaires" },
-        { label: "Notaires de France", href: "/t-link/partenaires" },
-        { label: "Ordre des Avocats", href: "/t-link/partenaires" },
-        { label: "L'Isle aux Fleurs EHPAD", href: "/t-link/partenaires" },
-        { label: "MFR", href: "/t-link/partenaires" },
-        { label: "Groupe Evidence", href: "/t-link/partenaires" },
-        { label: "Renault", href: "/t-link/partenaires" },
-        { label: "Ramsay Santé", href: "/t-link/partenaires" },
-      ],
-    },
+    { title: "Contactez-nous", href: "/contact" },
     { title: "Formation", href: "/formation" },
     { title: "Support", href: "/support" },
   ];
