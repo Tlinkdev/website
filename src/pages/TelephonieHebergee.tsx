@@ -1,4 +1,5 @@
 import React from "react";
+import hebergeeImg from "@/assets/services/hebergee.png";
 import { Layout } from "@/components/layout/Layout";
 import { 
   Phone, 
@@ -19,18 +20,19 @@ export function TelephonieHebergee() {
     <Layout>
       {/* Hero Section */}
         <section className="relative pt-32 pb-16 bg-slate-900 overflow-hidden min-h-[60vh] flex items-center -mt-20">
-          <div 
-            className="absolute inset-0 z-0"
-            style={{
-              backgroundImage: `url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2000&auto=format&fit=crop')`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center'
-            }}
-          />
-          <div className="absolute inset-0 bg-slate-900/85 z-[1] bg-gradient-to-b from-slate-900/40 via-slate-900/80 to-slate-900" />
-          
-          <div className="container mx-auto px-4 relative z-10">
-            <nav className="flex mb-8 text-xs text-white/60">
+        <div 
+          className="absolute inset-0 z-0"
+          style={{
+            backgroundImage: `url(${hebergeeImg})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat'
+          }}
+        />
+        <div className="absolute inset-0 bg-slate-900/70 z-[1] bg-gradient-to-b from-slate-900/40 via-slate-900/80 to-slate-900" />
+        
+        <div className="container mx-auto px-4 relative z-10">
+          <nav className="flex mb-8 text-xs text-white/60">
             <span>Accueil</span>
             <span className="mx-2">/</span>
             <span>Offres</span>
@@ -40,35 +42,22 @@ export function TelephonieHebergee() {
             <span className="text-accent font-medium">Téléphonie Hébergée</span>
           </nav>
           
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <div className="max-w-4xl">
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white mb-6 leading-tight">
-                  Téléphonie Hébergée <span className="text-accent">Centrex IP</span>
-                </h1>
-                <p className="text-lg md:text-xl text-white/80 leading-relaxed max-w-2xl mb-8">
-                  Toutes les fonctionnalités d'un vrai standard, entièrement externalisées dans le cloud. Une solution flexible, évolutive et sans investissement lourd.
-                </p>
-                <div className="flex flex-wrap gap-4">
-                  <div className="px-6 py-3 bg-accent text-slate-900 font-bold rounded-full hover:bg-accent/90 transition-colors cursor-pointer">
-                    Demander un devis
-                  </div>
-                  <div className="px-6 py-3 bg-white/10 text-white font-bold rounded-full border border-white/20 hover:bg-white/20 transition-colors cursor-pointer backdrop-blur-sm">
-                    Voir les tarifs
-                  </div>
-                </div>
+          <div className="max-w-4xl">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white mb-6 leading-tight">
+              Téléphonie Hébergée <span className="text-accent">Centrex IP</span>
+            </h1>
+            <p className="text-lg md:text-xl text-white/80 leading-relaxed max-w-2xl mb-8">
+              Toutes les fonctionnalités d'un vrai standard, entièrement externalisées dans le cloud. Une solution flexible, évolutive et sans investissement lourd.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <div className="px-8 py-4 bg-accent text-slate-900 font-bold rounded-full hover:bg-accent/90 transition-all hover:scale-105 shadow-lg shadow-accent/20 cursor-pointer">
+                Demander un devis
               </div>
-              <div className="hidden lg:block relative">
-                <div className="absolute -inset-10 bg-accent/20 rounded-full blur-3xl animate-pulse" />
-                <img 
-                  src="/src/assets/services/hebergee.png" 
-                  alt="Illustration Téléphonie Hébergée"
-                  className="relative z-10 w-full max-w-md mx-auto drop-shadow-2xl animate-float"
-                  onError={(e) => {
-                    e.currentTarget.src = "https://images.unsplash.com/photo-1516387933901-8266440c95e1?q=80&w=800&auto=format&fit=crop";
-                  }}
-                />
+              <div className="px-8 py-4 bg-white/10 text-white font-bold rounded-full border border-white/20 hover:bg-white/20 transition-all backdrop-blur-md cursor-pointer">
+                Voir les tarifs
               </div>
             </div>
+          </div>
         </div>
       </section>
 
