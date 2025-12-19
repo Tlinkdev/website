@@ -149,7 +149,7 @@ export function Fibre() {
                   <div className="h-64 rounded-3xl overflow-hidden shadow-xl">
                     <img src={mutualiseeNewImg} alt="Technologie Fibre" className="h-full w-full object-cover" />
                   </div>
-                  <div className="bg-primary p-8 rounded-3xl text-white shadow-xl">
+                  <div className="bg-primary p-8 rounded-3xl text-slate-900 shadow-xl">
                     <Globe className="h-8 w-8 mb-4 opacity-50" />
                     <div className="text-3xl font-bold">100%</div>
                     <div className="text-sm opacity-80 uppercase tracking-widest font-bold">Fibre Pro</div>
