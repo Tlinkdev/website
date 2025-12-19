@@ -59,11 +59,11 @@ const TrustLogos = () => {
                 key={`${partner.name}-${index}`}
                 className="flex h-24 w-48 shrink-0 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white px-8 py-4 shadow-sm transition-all duration-300 hover:border-[#2563EB] hover:shadow-md"
               >
-                <img
-                  src={partner.logo}
-                  alt={partner.name}
-                  className="h-full w-full object-contain opacity-60 grayscale transition-all duration-500 hover:opacity-100 hover:grayscale-0"
-                />
+                  <img
+                    src={partner.logo}
+                    alt={partner.name}
+                    className="h-full w-full object-contain opacity-80 transition-all duration-500 hover:opacity-100"
+                  />
               </div>
             ))}
           </div>
