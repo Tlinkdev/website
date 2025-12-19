@@ -22,12 +22,12 @@ export function TelephonieUnifiee() {
       <section className="relative pt-32 pb-16 bg-slate-900 overflow-hidden min-h-[60vh] flex items-center -mt-20">
         <div 
           className="absolute inset-0 z-0"
-          style={{
-            backgroundImage: `url(https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2000&auto=format&fit=crop)`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            backgroundRepeat: 'no-repeat'
-          }}
+            style={{
+              backgroundImage: `url('https://images.unsplash.com/photo-1556761175-b413da4baf72?q=80&w=2000&auto=format&fit=crop')`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+              backgroundRepeat: 'no-repeat'
+            }}
         />
         <div className="absolute inset-0 bg-slate-900/70 z-[1] bg-gradient-to-b from-slate-900/40 via-slate-900/60 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-white to-transparent z-[2]" />
