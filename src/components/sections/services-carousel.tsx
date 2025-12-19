@@ -131,28 +131,35 @@ const ServicesCarousel = () => {
   }, [emblaApi, onSelect]);
 
   return (
-    <section className="py-24 bg-muted/30 overflow-hidden">
-      <div className="container mx-auto px-4">
+    <section className="relative py-32 bg-[#0F172A] overflow-hidden">
+      {/* Decorative Background Elements */}
+      <div className="absolute top-0 right-0 w-1/3 h-1/3 bg-[#2563EB]/10 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2" />
+      <div className="absolute bottom-0 left-0 w-1/4 h-1/4 bg-[#2DD4BF]/5 blur-[100px] rounded-full translate-y-1/2 -translate-x-1/2" />
+      
+      <div className="container mx-auto px-4 relative z-10">
         {/* Header Section */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8">
           <div className="max-w-2xl">
-            <h2 className="text-[2.5rem] font-bold text-[#0F172A] mb-4 leading-tight">
-              Nos <span className="text-[#2563EB]">Services</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2563EB]/10 border border-[#2563EB]/20 text-[#2563EB] text-xs font-bold uppercase tracking-wider mb-6">
+              Solutions B2B
+            </div>
+            <h2 className="text-[2.75rem] md:text-[3.5rem] font-heading font-extrabold text-white mb-6 leading-tight">
+              Nos <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#2DD4BF]">Services</span>
             </h2>
-            <p className="text-[1.125rem] text-[#64748B] leading-relaxed">
-              Des solutions professionnelles adaptées à chaque besoin de votre entreprise
+            <p className="text-[1.125rem] text-slate-400 leading-relaxed max-w-xl">
+              Propulsez votre entreprise avec des solutions télécom innovantes et une infrastructure réseau de pointe.
             </p>
           </div>
           
           {/* Navigation Controls */}
-          <div className="flex gap-3">
+          <div className="flex gap-4">
             <button
               onClick={scrollPrev}
               disabled={!canScrollPrev}
-              className={`w-12 h-12 rounded-xl border border-border bg-white flex items-center justify-center text-[#0F172A] transition-all duration-300 shadow-sm ${
+              className={`w-14 h-14 rounded-full border border-white/10 bg-white/5 backdrop-blur-md flex items-center justify-center text-white transition-all duration-300 ${
                 canScrollPrev 
-                  ? "hover:bg-[#2563EB] hover:text-white hover:border-[#2563EB] cursor-pointer" 
-                  : "opacity-50 cursor-not-allowed"
+                  ? "hover:bg-[#2563EB] hover:border-[#2563EB] hover:scale-110 cursor-pointer shadow-[0_0_20px_rgba(37,99,235,0.3)]" 
+                  : "opacity-30 cursor-not-allowed"
               }`}
               aria-label="Précédent"
             >
@@ -161,10 +168,10 @@ const ServicesCarousel = () => {
             <button
               onClick={scrollNext}
               disabled={!canScrollNext}
-              className={`w-12 h-12 rounded-xl border border-border bg-white flex items-center justify-center text-[#0F172A] transition-all duration-300 shadow-sm ${
+              className={`w-14 h-14 rounded-full border border-white/10 bg-white/5 backdrop-blur-md flex items-center justify-center text-white transition-all duration-300 ${
                 canScrollNext 
-                  ? "hover:bg-[#2563EB] hover:text-white hover:border-[#2563EB] cursor-pointer" 
-                  : "opacity-50 cursor-not-allowed"
+                  ? "hover:bg-[#2563EB] hover:border-[#2563EB] hover:scale-110 cursor-pointer shadow-[0_0_20px_rgba(37,99,235,0.3)]" 
+                  : "opacity-30 cursor-not-allowed"
               }`}
               aria-label="Suivant"
             >
@@ -175,7 +182,7 @@ const ServicesCarousel = () => {
 
         {/* Carousel Viewport */}
         <div className="overflow-visible" ref={emblaRef}>
-          <div className="flex gap-6">
+          <div className="flex gap-8">
             {services.map((service, index) => (
               <div 
                 key={index} 
@@ -183,39 +190,44 @@ const ServicesCarousel = () => {
               >
                 <a 
                   href={service.href}
-                  className="group block relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-border/50 hover:border-[#2563EB]/30 h-full flex flex-col"
+                  className="group block relative bg-white/5 backdrop-blur-sm rounded-[2rem] overflow-hidden border border-white/10 hover:border-[#2563EB]/50 transition-all duration-500 h-full flex flex-col hover:-translate-y-2 hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.5)]"
                 >
                   {/* Top Image Part */}
-                  <div className="relative h-48 overflow-hidden">
+                  <div className="relative h-64 overflow-hidden">
                     <img
                       src={service.image}
                       alt={service.title}
-                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 group-hover:rotate-1"
                     />
                     {/* Gradient Overlay */}
-                    <div className={`absolute inset-0 bg-gradient-to-t ${service.overlayColor} opacity-70 group-hover:opacity-85 transition-opacity duration-500`}></div>
+                    <div className={`absolute inset-0 bg-gradient-to-t ${service.overlayColor} opacity-40 group-hover:opacity-60 transition-opacity duration-500`}></div>
                     
-                    {/* Floating Icon */}
+                    {/* Floating Icon Wrapper */}
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30 group-hover:scale-110 group-hover:bg-white/30 transition-all duration-300">
-                        <service.icon className="h-8 w-8 text-white" strokeWidth={1.75} />
+                      <div className="w-20 h-20 rounded-3xl bg-[#0F172A]/80 backdrop-blur-xl flex items-center justify-center border border-white/20 group-hover:scale-110 group-hover:bg-[#2563EB] group-hover:border-[#2563EB] transition-all duration-500 shadow-2xl">
+                        <service.icon className="h-10 w-10 text-white" strokeWidth={1.5} />
                       </div>
                     </div>
                   </div>
 
                   {/* Content Part */}
-                  <div className="p-8 flex flex-col flex-1">
-                    <h3 className="font-heading font-bold text-xl text-[#0F172A] mb-2 group-hover:text-[#2563EB] transition-colors">
+                  <div className="p-10 flex flex-col flex-1">
+                    <h3 className="font-heading font-bold text-2xl text-white mb-4 group-hover:text-[#2563EB] transition-colors">
                       {service.title}
                     </h3>
-                    <p className="text-[#64748B] text-sm leading-relaxed mb-6 flex-1">
+                    <p className="text-slate-400 text-[15px] leading-relaxed mb-8 flex-1">
                       {service.description}
                     </p>
                     
-                    {/* Interactive Footer */}
-                    <div className="flex items-center text-[#2563EB] text-sm font-semibold opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
-                      En savoir plus
-                      <ArrowRight className="ml-2 h-4 w-4" />
+                    {/* Interactive Link */}
+                    <div className="flex items-center text-white text-sm font-bold group/link">
+                      <span className="relative overflow-hidden inline-flex">
+                        <span className="transition-transform duration-300 group-hover:translate-y-[-120%]">Découvrir l'offre</span>
+                        <span className="absolute inset-0 transition-transform duration-300 translate-y-[120%] group-hover:translate-y-0 text-[#2563EB]">Découvrir l'offre</span>
+                      </span>
+                      <div className="ml-3 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-[#2563EB] transition-colors duration-300">
+                        <ArrowRight className="h-4 w-4" />
+                      </div>
                     </div>
                   </div>
                 </a>
