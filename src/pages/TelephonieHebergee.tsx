@@ -29,9 +29,10 @@ export function TelephonieHebergee() {
             backgroundRepeat: 'no-repeat'
           }}
         />
-        <div className="absolute inset-0 bg-slate-900/70 z-[1] bg-gradient-to-b from-slate-900/40 via-slate-900/80 to-slate-900" />
-        
-        <div className="container mx-auto px-4 relative z-10">
+          <div className="absolute inset-0 bg-slate-900/70 z-[1] bg-gradient-to-b from-slate-900/40 via-slate-900/60 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-white to-transparent z-[2]" />
+          
+          <div className="container mx-auto px-4 relative z-10">
           <nav className="flex mb-8 text-xs text-white/60">
             <span>Accueil</span>
             <span className="mx-2">/</span>
