@@ -135,41 +135,43 @@ export const Header = () => {
                     {/* Dropdown Menu */}
                     <div className="absolute top-[100%] left-0 w-[260px] opacity-0 invisible group-hover:opacity-100 group-hover:visible translate-y-2 group-hover:translate-y-0 transition-all duration-300 pt-2">
                       <div className="bg-white rounded-2xl shadow-2xl border border-slate-100 py-3 overflow-hidden">
-                        {link.submenu.map((sub, sIdx) => (
-                          <div key={sIdx} className="relative group/sub">
-                            {"items" in sub ? (
-                              <>
-                                <div className="flex items-center justify-between px-5 py-2.5 text-[14px] text-slate-700 hover:bg-slate-50 hover:text-primary cursor-default transition-colors">
-                                  <span className="flex items-center gap-2">
-                                    {sub.title}
-                                  </span>
-                                  <ChevronRight className="h-4 w-4 opacity-50" />
-                                </div>
-                                {/* Sub-submenu */}
-                                <div className="absolute left-full top-0 w-[240px] opacity-0 invisible group-hover/sub:opacity-100 group-hover/sub:visible -translate-x-2 group-hover/sub:translate-x-0 transition-all duration-300 pl-2">
-                                  <div className="bg-white rounded-xl shadow-xl border border-slate-100 py-2">
-                                    {sub.items.map((item, iIdx) => (
-                                      <Link
-                                        key={iIdx}
-                                        to={item.href}
-                                        className="block px-5 py-2 text-[14px] text-slate-600 hover:text-primary hover:bg-slate-50 transition-colors"
-                                      >
-                                        {item.label}
-                                      </Link>
-                                    ))}
+                          {link.submenu.map((sub, sIdx) => (
+                            <div key={sIdx} className="relative group/sub">
+                              {"items" in sub ? (
+                                <>
+                                  <div className="flex items-center justify-between px-5 py-3 text-[14px] text-slate-700 hover:bg-slate-50 hover:text-primary cursor-default transition-colors">
+                                    <span className="flex items-center gap-3">
+                                      {sub.icon && <span className="text-slate-400 group-hover/sub:text-primary transition-colors">{sub.icon}</span>}
+                                      {sub.title}
+                                    </span>
+                                    <ChevronRight className="h-4 w-4 opacity-30 group-hover/sub:opacity-100 transition-opacity" />
                                   </div>
-                                </div>
-                              </>
-                            ) : (
-                              <Link
-                                to={sub.href}
-                                className="block px-5 py-2.5 text-[14px] text-slate-700 hover:bg-slate-50 hover:text-primary transition-colors"
-                              >
-                                {sub.label}
-                              </Link>
-                            )}
-                          </div>
-                        ))}
+                                  {/* Sub-submenu */}
+                                  <div className="absolute left-full top-0 w-[240px] opacity-0 invisible group-hover/sub:opacity-100 group-hover/sub:visible -translate-x-2 group-hover/sub:translate-x-0 transition-all duration-300 pl-2">
+                                    <div className="bg-white rounded-xl shadow-xl border border-slate-100 py-2 overflow-hidden">
+                                      {sub.items.map((item, iIdx) => (
+                                        <Link
+                                          key={iIdx}
+                                          to={item.href}
+                                          className="block px-5 py-2.5 text-[14px] text-slate-600 hover:text-primary hover:bg-slate-50 transition-colors"
+                                        >
+                                          {item.label}
+                                        </Link>
+                                      ))}
+                                    </div>
+                                  </div>
+                                </>
+                              ) : (
+                                <Link
+                                  to={sub.href}
+                                  className="flex items-center gap-3 px-5 py-3 text-[14px] text-slate-700 hover:bg-slate-50 hover:text-primary transition-colors"
+                                >
+                                  {sub.icon && <span className="text-slate-400 hover:text-primary transition-colors">{sub.icon}</span>}
+                                  {sub.title || sub.label}
+                                </Link>
+                              )}
+                            </div>
+                          ))}
                       </div>
                     </div>
                   </>
@@ -261,13 +263,13 @@ export const Header = () => {
                           </div>
                         </>
                       ) : (
-                        <Link
-                          to={sub.href}
-                          className="block py-2 text-[14px] text-slate-600 font-medium hover:text-primary transition-colors"
-                          onClick={() => setIsMobileMenuOpen(false)}
-                        >
-                          {sub.label}
-                        </Link>
+                          <Link
+                            to={sub.href}
+                            className="block py-2 text-[14px] text-slate-600 font-medium hover:text-primary transition-colors"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                          >
+                            {sub.title || sub.label}
+                          </Link>
                       )}
                     </div>
                   ))}
