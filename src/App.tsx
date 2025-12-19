@@ -8,6 +8,7 @@ import TelephonieOverview from "./pages/TelephonieOverview";
 import VoipSip from "./pages/VoipSip";
 import TelephonieHebergee from "./pages/TelephonieHebergee";
 import TelephonieUnifiee from "./pages/TelephonieUnifiee";
+import Xdsl from "./pages/Xdsl";
 import PlaceholderPage from "./pages/PlaceholderPage";
 import NotFound from "./pages/NotFound";
 
