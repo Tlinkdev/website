@@ -81,28 +81,28 @@ export function TelephonieHebergee() {
                 </div>
               </div>
             </div>
-            <div className="relative">
-              <div className="absolute -inset-4 bg-accent/10 rounded-3xl blur-2xl opacity-50" />
-              <div className="relative bg-slate-50 p-8 rounded-3xl border border-slate-100 shadow-xl">
-                <img 
-                  src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=800&auto=format&fit=crop" 
-                  alt="Équipe travaillant avec la téléphonie cloud"
-                  className="rounded-2xl w-full h-auto object-cover mb-8"
-                />
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="p-4 bg-white rounded-xl shadow-sm border border-slate-100">
-                    <CheckCircle2 className="h-6 w-6 text-accent mb-2" />
-                    <span className="block font-bold text-slate-900 text-sm">Zéro PABX</span>
-                    <span className="text-xs text-slate-500">Pas de matériel à acquérir</span>
-                  </div>
-                  <div className="p-4 bg-white rounded-xl shadow-sm border border-slate-100">
-                    <CheckCircle2 className="h-6 w-6 text-accent mb-2" />
-                    <span className="block font-bold text-slate-900 text-sm">Zéro Maintenance</span>
-                    <span className="text-xs text-slate-500">Géré par nos experts</span>
+              <div className="relative">
+                <div className="absolute -inset-4 bg-accent/10 rounded-3xl blur-2xl opacity-50" />
+                <div className="relative bg-slate-50 p-6 rounded-3xl border border-slate-100 shadow-xl max-w-lg mx-auto">
+                  <img 
+                    src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=800&auto=format&fit=crop" 
+                    alt="Équipe travaillant avec la téléphonie cloud"
+                    className="rounded-2xl w-full h-auto object-cover mb-6"
+                  />
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="p-4 bg-white rounded-xl shadow-sm border border-slate-100">
+                      <CheckCircle2 className="h-6 w-6 text-accent mb-2" />
+                      <span className="block font-bold text-slate-900 text-sm">Zéro PABX</span>
+                      <span className="text-xs text-slate-500">Pas de matériel à acquérir</span>
+                    </div>
+                    <div className="p-4 bg-white rounded-xl shadow-sm border border-slate-100">
+                      <CheckCircle2 className="h-6 w-6 text-accent mb-2" />
+                      <span className="block font-bold text-slate-900 text-sm">Zéro Maintenance</span>
+                      <span className="text-xs text-slate-500">Géré par nos experts</span>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
           </div>
         </div>
       </section>
