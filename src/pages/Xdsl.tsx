@@ -2,7 +2,6 @@ import React from "react";
 import { Layout } from "@/components/layout/Layout";
 import { Link } from "react-router-dom";
 import heroImg from "../assets/pages/xdsl/hero.jpg";
-// import infraImg from "@/assets/pages/xdsl/infra.jpg";
 const infraImg = "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=1200";
 import { 
   Zap, 
