@@ -10,6 +10,7 @@ import TelephonieHebergee from "./pages/TelephonieHebergee";
 import TelephonieUnifiee from "./pages/TelephonieUnifiee";
 import Xdsl from "./pages/Xdsl";
 import Fibre from "./pages/Fibre";
+import Vpn from "./pages/Vpn";
 import PlaceholderPage from "./pages/PlaceholderPage";
 import NotFound from "./pages/NotFound";
 
@@ -32,8 +33,8 @@ const App = () => (
             <Route path="/offres/telephonie/unifiee" element={<TelephonieUnifiee />} />
           <Route path="/offres/internet" element={<PlaceholderPage />} />
             <Route path="/offres/internet/xdsl" element={<Xdsl />} />
-            <Route path="/offres/internet/fibre" element={<Fibre />} />
-            <Route path="/offres/internet/vpn" element={<PlaceholderPage />} />
+              <Route path="/offres/internet/fibre" element={<Fibre />} />
+              <Route path="/offres/internet/vpn" element={<Vpn />} />
           <Route path="/offres/equipements" element={<PlaceholderPage />} />
           <Route path="/offres/equipements/pbx-standard" element={<PlaceholderPage />} />
           <Route path="/offres/equipements/centre-appel" element={<PlaceholderPage />} />
