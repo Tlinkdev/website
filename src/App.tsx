@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "@/pages/Index";
+import TelephonieOverview from "@/pages/TelephonieOverview";
 import VoipSip from "@/pages/VoipSip";
 import TelephonieHebergee from "@/pages/TelephonieHebergee";
 import TelephonieUnifiee from "@/pages/TelephonieUnifiee";
@@ -23,8 +24,8 @@ const App = () => (
           
           {/* Offres */}
           <Route path="/offres" element={<PlaceholderPage />} />
-            <Route path="/offres/telephonie" element={<PlaceholderPage />} />
-            <Route path="/offres/telephonie/voip-sip" element={<VoipSip />} />
+          <Route path="/offres/telephonie" element={<TelephonieOverview />} />
+          <Route path="/offres/telephonie/voip-sip" element={<VoipSip />} />
               <Route path="/offres/telephonie/hebergee" element={<TelephonieHebergee />} />
             <Route path="/offres/telephonie/unifiee" element={<TelephonieUnifiee />} />
           <Route path="/offres/internet" element={<PlaceholderPage />} />

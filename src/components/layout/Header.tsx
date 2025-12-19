@@ -125,13 +125,17 @@ export const Header = () => {
                             <div key={sIdx} className="relative group/sub">
                               {"items" in sub ? (
                                 <>
-                                  <div className="flex items-center justify-between px-5 py-3 text-[14px] text-slate-700 hover:bg-slate-50 hover:text-primary cursor-default transition-colors">
-                                    <span className="flex items-center gap-3">
-                                      {sub.icon && <span className="text-slate-400 group-hover/sub:text-primary transition-colors">{sub.icon}</span>}
-                                      {sub.title}
-                                    </span>
-                                    <ChevronRight className="h-4 w-4 opacity-30 group-hover/sub:opacity-100 transition-opacity" />
-                                  </div>
+                                    <Link 
+                                      to="/offres/telephonie"
+                                      className="flex items-center justify-between px-5 py-3 text-[14px] text-slate-700 hover:bg-slate-50 hover:text-primary transition-colors"
+                                      onClick={() => setIsMobileMenuOpen(false)}
+                                    >
+                                      <span className="flex items-center gap-3">
+                                        {sub.icon && <span className="text-slate-400 group-hover/sub:text-primary transition-colors">{sub.icon}</span>}
+                                        {sub.title}
+                                      </span>
+                                      <ChevronRight className="h-4 w-4 opacity-30 group-hover/sub:opacity-100 transition-opacity" />
+                                    </Link>
                                   {/* Sub-submenu */}
                                   <div className="absolute left-full top-0 w-[240px] opacity-0 invisible group-hover/sub:opacity-100 group-hover/sub:visible -translate-x-2 group-hover/sub:translate-x-0 transition-all duration-300 pl-2">
                                     <div className="bg-white rounded-xl shadow-xl border border-slate-100 py-2 overflow-hidden">

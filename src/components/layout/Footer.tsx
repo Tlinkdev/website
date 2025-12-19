@@ -58,16 +58,21 @@ export const Footer = () => {
           </div>
 
           {/* Links Sections */}
-          <div className="lg:col-span-2">
-            <h3 className="text-white font-bold text-sm uppercase tracking-wider mb-8">Offres</h3>
-            <ul className="space-y-4">
-              {['Téléphonie', 'Internet', 'Équipements', 'Mobile'].map((item) => (
-                <li key={item}>
-                  <Link to={`/offres/${item.toLowerCase()}`} className="text-[#94a3b8] text-sm hover:text-white transition-colors">{item}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+            <div className="lg:col-span-2">
+              <h3 className="text-white font-bold text-sm uppercase tracking-wider mb-8">Offres</h3>
+              <ul className="space-y-4">
+                {[
+                  { label: 'Téléphonie', href: '/offres/telephonie' },
+                  { label: 'Internet', href: '/offres/internet' },
+                  { label: 'Équipements', href: '/offres/equipements' },
+                  { label: 'Mobile', href: '/offres/mobile' }
+                ].map((item) => (
+                  <li key={item.label}>
+                    <Link to={item.href} className="text-[#94a3b8] text-sm hover:text-white transition-colors">{item.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
           <div className="lg:col-span-2">
             <h3 className="text-white font-bold text-sm uppercase tracking-wider mb-8">Solutions</h3>
