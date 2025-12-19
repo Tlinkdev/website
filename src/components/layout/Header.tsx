@@ -63,7 +63,6 @@ export const Header = () => {
       ],
     },
     { title: "Audit", href: "/audit" },
-    { title: "Relation Clients", href: "/relation-clients" },
     {
       title: "T-Link",
       href: "/t-link",
@@ -72,9 +71,9 @@ export const Header = () => {
         { label: "Engagements et valeurs", href: "/t-link/engagements" },
       ],
     },
-    { title: "Contactez-nous", href: "/contact" },
     { title: "Formation", href: "/formation" },
     { title: "Support", href: "/support" },
+    { title: "Contactez-nous", href: "/contact" },
   ];
 
   return (
