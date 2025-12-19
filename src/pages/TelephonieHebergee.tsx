@@ -1,6 +1,6 @@
 import React from "react";
-import hebergeeImg from "@/assets/services/hebergee.png";
-import teamImg from "@/assets/pages/telephonie-hebergee/team.jpg";
+import hebergeeImg from "../assets/services/hebergee.png";
+import teamImg from "../assets/pages/telephonie-hebergee/team.jpg";
 import { Layout } from "@/components/layout/Layout";
 import { 
   Phone, 

@@ -13,8 +13,8 @@ import {
   Globe,
   MessageSquare
 } from "lucide-react";
-import heroImg from "@/assets/pages/telephonie-overview/hero.jpg";
-import mainImg from "@/assets/pages/telephonie-overview/main.jpg";
+import heroImg from "../assets/pages/telephonie-overview/hero.jpg";
+import mainImg from "../assets/pages/telephonie-overview/main.jpg";
 
 export function TelephonieOverview() {
   const services = [

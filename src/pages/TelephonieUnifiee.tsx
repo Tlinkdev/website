@@ -1,8 +1,8 @@
 import React from "react";
 import { Layout } from "@/components/layout/Layout";
-import heroImg from "@/assets/pages/telephonie-unifiee/hero.jpg";
-import commImg from "@/assets/pages/telephonie-unifiee/comm.jpg";
-import mobileImg from "@/assets/pages/telephonie-unifiee/mobile.jpg";
+import heroImg from "../assets/pages/telephonie-unifiee/hero.jpg";
+import commImg from "../assets/pages/telephonie-unifiee/comm.jpg";
+import mobileImg from "../assets/pages/telephonie-unifiee/mobile.jpg";
 import { 
   Phone, 
   MessageSquare, 
