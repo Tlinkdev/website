@@ -119,9 +119,9 @@ export const Header = () => {
                     </button>
 
                     {/* Dropdown Menu */}
-                    <div className="absolute top-[100%] left-0 w-[260px] opacity-0 invisible group-hover:opacity-100 group-hover:visible translate-y-2 group-hover:translate-y-0 transition-all duration-300 pt-2">
-                      <div className="bg-white rounded-2xl shadow-2xl border border-slate-100 py-3 overflow-hidden">
-                          {link.submenu.map((sub, sIdx) => (
+                      <div className="absolute top-[100%] left-0 w-[260px] opacity-0 invisible group-hover:opacity-100 group-hover:visible translate-y-2 group-hover:translate-y-0 transition-all duration-300 pt-2">
+                        <div className="bg-white rounded-2xl shadow-2xl border border-slate-100 py-3">
+                            {link.submenu.map((sub, sIdx) => (
                             <div key={sIdx} className="relative group/sub">
                               {"items" in sub ? (
                                 <>
@@ -233,6 +233,7 @@ export const Header = () => {
                       {"items" in sub ? (
                         <>
                           <div className="text-[14px] font-semibold text-slate-800 mb-1 flex items-center gap-2">
+                            {sub.icon && <span className="text-slate-400">{sub.icon}</span>}
                             {sub.title}
                           </div>
                           <div className="pl-4 space-y-1">
