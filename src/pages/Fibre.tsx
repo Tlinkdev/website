@@ -2,7 +2,9 @@ import React from "react";
 import { Layout } from "@/components/layout/Layout";
 import { Link } from "react-router-dom";
 import heroImg from "../assets/pages/fibre/hero.jpg";
+import earthBgImg from "../assets/pages/fibre/earth_bg.jpg";
 import mutualiseeImg from "../assets/pages/fibre/mutualisee.jpg";
+import mutualiseeNewImg from "../assets/pages/fibre/mutualisee_new.jpg";
 import dedieeImg from "../assets/pages/fibre/dediee.jpg";
 import { 
   Zap, 
@@ -22,7 +24,7 @@ export function Fibre() {
       title: "Fibre Mutualisée",
       subtitle: "FTTH / FTTB",
       description: "L'offre de connectivité haut-débit conçue pour répondre aux besoins de performance tout en maîtrisant votre budget.",
-      image: mutualiseeImg,
+      image: mutualiseeNewImg,
       stats: {
         down: "500 Mb/s",
         up: "50 Mb/s"
@@ -61,16 +63,20 @@ export function Fibre() {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 bg-slate-900 overflow-hidden min-h-[60vh] flex items-center -mt-20">
-        <div 
-          className="absolute inset-0 z-0"
-          style={{
-            backgroundImage: `url(${heroImg})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center'
-          }}
-        />
-        <div className="absolute inset-0 bg-slate-900/80 z-[1]" />
+      <section className="relative pt-32 pb-20 bg-slate-900 overflow-hidden min-h-[70vh] flex items-center -mt-20">
+        <div className="absolute inset-0 z-0">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-cover opacity-60"
+          >
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-earth-from-space-at-night-11-large.mp4" type="video/mp4" />
+            <img src={earthBgImg} alt="Earth background" className="w-full h-full object-cover" />
+          </video>
+        </div>
+        <div className="absolute inset-0 bg-slate-900/40 z-[1]" />
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white to-transparent z-[2]" />
         
         <div className="container mx-auto px-4 relative z-10">
@@ -82,14 +88,32 @@ export function Fibre() {
             <span className="text-accent font-medium uppercase tracking-wider">Fibre Optique</span>
           </nav>
           
-          <div className="max-w-4xl">
-            <h1 className="text-4xl md:text-5xl lg:text-7xl font-display font-bold text-white mb-6 leading-tight">
-              Fibre <span className="text-accent">Optique</span>
-            </h1>
-            <p className="text-xl text-white/80 leading-relaxed max-w-2xl">
-              Le très haut débit doit rimer avec très haute fiabilité. 
-              Faites le choix d'une architecture exclusivement dédiée à votre sérénité numérique.
-            </p>
+          <div className="flex flex-col lg:flex-row gap-12 items-end justify-between">
+            <div className="max-w-3xl">
+              <h1 className="text-4xl md:text-5xl lg:text-7xl font-display font-bold text-white mb-6 leading-tight">
+                Fibre <span className="text-accent">Optique</span>
+              </h1>
+              <p className="text-xl text-white/80 leading-relaxed max-w-2xl">
+                Le très haut débit doit rimer avec très haute fiabilité. 
+                Faites le choix d'une architecture exclusivement dédiée à votre sérénité numérique.
+              </p>
+            </div>
+
+            <div className="p-8 rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 shadow-2xl max-w-sm group hover:bg-white/20 transition-all duration-500">
+              <div className="flex items-center gap-4 mb-4">
+                <div className="w-12 h-12 bg-accent/20 rounded-2xl flex items-center justify-center">
+                  <Lock className="h-6 w-6 text-accent" />
+                </div>
+                <h4 className="font-display font-bold text-white text-xl">Sécurité</h4>
+              </div>
+              <p className="text-white/70 leading-relaxed">
+                Accès sécurisé et disponible pour vous prémunir contre les coupures de service.
+              </p>
+              <div className="mt-6 pt-6 border-t border-white/10 flex items-center gap-2 text-accent text-sm font-bold">
+                <ShieldCheck className="h-4 w-4" />
+                PROTECTION ACTIVE
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -116,12 +140,6 @@ export function Fibre() {
                   </h4>
                   <p className="text-sm text-slate-600">Anticipez vos usages futurs avec un service flexible et scalable.</p>
                 </div>
-                <div className="p-6 rounded-2xl bg-slate-50 border border-slate-100">
-                  <h4 className="font-bold text-slate-900 mb-2 flex items-center gap-2">
-                    <Lock className="h-4 w-4 text-accent" /> Sécurité
-                  </h4>
-                  <p className="text-sm text-slate-600">Accès sécurisé et disponible pour vous prémunir contre les coupures.</p>
-                </div>
               </div>
             </div>
             <div className="relative">
@@ -129,7 +147,7 @@ export function Fibre() {
               <div className="relative grid grid-cols-2 gap-4">
                 <div className="space-y-4">
                   <div className="h-64 rounded-3xl overflow-hidden shadow-xl">
-                    <img src={mutualiseeImg} alt="Technologie Fibre" className="h-full w-full object-cover" />
+                    <img src={mutualiseeNewImg} alt="Technologie Fibre" className="h-full w-full object-cover" />
                   </div>
                   <div className="bg-primary p-8 rounded-3xl text-white shadow-xl">
                     <Globe className="h-8 w-8 mb-4 opacity-50" />
