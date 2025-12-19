@@ -30,7 +30,7 @@ const App = () => (
               <Route path="/offres/telephonie/hebergee" element={<TelephonieHebergee />} />
             <Route path="/offres/telephonie/unifiee" element={<TelephonieUnifiee />} />
           <Route path="/offres/internet" element={<PlaceholderPage />} />
-          <Route path="/offres/internet/xdsl" element={<PlaceholderPage />} />
+            <Route path="/offres/internet/xdsl" element={<Xdsl />} />
           <Route path="/offres/internet/fibre" element={<PlaceholderPage />} />
           <Route path="/offres/internet/vpn" element={<PlaceholderPage />} />
           <Route path="/offres/equipements" element={<PlaceholderPage />} />
