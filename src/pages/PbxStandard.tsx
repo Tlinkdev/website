@@ -44,14 +44,14 @@ export function PbxStandard() {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 bg-slate-900 overflow-hidden min-h-[70vh] flex items-center -mt-20">
-        <div className="absolute inset-0 z-0">
-          <img 
-            src="https://images.unsplash.com/photo-1516387933901-8266440cda54?q=80&w=2070&auto=format&fit=crop" 
-            alt="PBX System Background" 
-            className="w-full h-full object-cover opacity-40"
-          />
-        </div>
+        <section className="relative pt-32 pb-20 bg-slate-900 overflow-hidden min-h-[70vh] flex items-center -mt-20">
+            <div className="absolute inset-0 z-0">
+              <img 
+                src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=2070&auto=format&fit=crop" 
+                alt="PBX System Background" 
+                className="w-full h-full object-cover opacity-50"
+              />
+            </div>
         <div className="absolute inset-0 bg-slate-900/60 z-[1]" />
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white to-transparent z-[2]" />
         
@@ -121,10 +121,10 @@ export function PbxStandard() {
                     <div className="text-2xl font-bold text-white mb-1">Simple</div>
                     <div className="text-xs text-slate-500 uppercase tracking-widest font-bold">Installation</div>
                   </div>
-                  <div className="p-4 bg-slate-800/50 rounded-2xl border border-slate-700">
-                    <div className="text-2xl font-bold text-accent mb-1">Puissant</div>
-                    <div className="text-xs text-slate-500 uppercase tracking-widest font-bold">Fonctionnalités</div>
-                  </div>
+                    <div className="p-4 bg-slate-800/50 rounded-2xl border border-slate-700">
+                      <div className="text-2xl font-bold text-white mb-1">Puissant</div>
+                      <div className="text-xs text-slate-500 uppercase tracking-widest font-bold">Fonctionnalités</div>
+                    </div>
                 </div>
               </div>
             </div>
