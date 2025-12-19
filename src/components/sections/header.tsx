@@ -90,19 +90,22 @@ const Header = () => {
     >
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between">
-          {/* Logo */}
-          <a href="/" className="flex items-center">
-            <Image
-              src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/logo-tlink-D5qTB_pD-1.png"
-              alt="T-Link Télécom"
-              width={170}
-              height={48}
-              className={cn(
-                "h-10 md:h-12 w-auto transition-all duration-300",
-                !isScrolled && "brightness-0 invert"
-              )}
-            />
-          </a>
+            {/* Logo */}
+            <a href="/" className="flex items-center gap-3 group">
+              <Image
+                src="/logo-tlink.png"
+                alt="TLINK NETWORK OPERATEUR"
+                width={48}
+                height={48}
+                className="h-10 md:h-12 w-auto transition-all duration-300 group-hover:scale-105"
+              />
+              <span className={cn(
+                "font-bold text-lg md:text-xl tracking-tight transition-colors duration-300",
+                isScrolled ? "text-slate-900" : "text-white"
+              )}>
+                TLINK <span className="text-primary">NETWORK</span> OPERATEUR
+              </span>
+            </a>
 
           {/* Desktop Navigation */}
           <nav className="hidden xl:flex items-center gap-1">
