@@ -1,6 +1,7 @@
 import React from "react";
 import { Layout } from "@/components/layout/Layout";
 import { Link } from "react-router-dom";
+import heroImg from "../assets/pages/telephonie-overview/hero.jpg";
 import { 
   Phone, 
   Server, 
@@ -44,31 +45,33 @@ export function PbxStandard() {
   return (
     <Layout>
       {/* Hero Section */}
-        <section className="relative pt-32 pb-20 bg-slate-900 overflow-hidden min-h-[70vh] flex items-center -mt-20">
-            <div className="absolute inset-0 z-0">
-              <img 
-                src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=2070&auto=format&fit=crop" 
-                alt="PBX System Background" 
-                className="w-full h-full object-cover opacity-50"
-              />
-            </div>
+          <section className="relative pt-32 pb-20 bg-slate-900 overflow-hidden min-h-[70vh] flex items-center -mt-20">
+              <div className="absolute inset-0 z-0">
+                <img 
+                  src={heroImg} 
+                  alt="PBX System Background" 
+                  className="w-full h-full object-cover opacity-50"
+                />
+              </div>
+
         <div className="absolute inset-0 bg-slate-900/60 z-[1]" />
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white to-transparent z-[2]" />
         
-        <div className="container mx-auto px-4 relative z-10">
-          <nav className="flex mb-8 text-xs text-white/60">
-            <Link to="/" className="hover:text-white transition-colors">Accueil</Link>
-            <span className="mx-2">/</span>
-            <Link to="/offres/equipements" className="hover:text-white transition-colors">Équipements</Link>
-            <span className="mx-2">/</span>
-            <span className="text-accent font-medium uppercase tracking-wider">PBX Standard</span>
-          </nav>
-          
-          <div className="max-w-4xl">
-            <h1 className="text-4xl md:text-5xl lg:text-7xl font-display font-bold text-white mb-6 leading-tight">
-              Standard <span className="text-accent">PBX</span> Studio
-            </h1>
-            <p className="text-xl text-white/80 leading-relaxed max-w-2xl">
+          <div className="container mx-auto px-4 relative z-10">
+            <nav className="flex mb-8 text-xs text-white/60">
+              <Link to="/" className="hover:text-white transition-colors">Accueil</Link>
+              <span className="mx-2">/</span>
+              <Link to="/offres/equipements" className="hover:text-white transition-colors">Équipements</Link>
+              <span className="mx-2">/</span>
+              <span className="text-white font-medium uppercase tracking-wider">PBX Standard</span>
+            </nav>
+            
+            <div className="max-w-4xl">
+              <h1 className="text-4xl md:text-5xl lg:text-7xl font-display font-bold text-white mb-6 leading-tight">
+                Standard <span className="text-white">PBX</span> Studio
+              </h1>
+              <p className="text-xl text-white/80 leading-relaxed max-w-2xl">
+
               Le cœur de votre communication d'entreprise. Une solution puissante, évolutive et simplifiée pour une gestion optimale de vos flux.
             </p>
           </div>
