@@ -131,7 +131,7 @@ const ServicesCarousel = () => {
   }, [emblaApi, onSelect]);
 
   return (
-    <section className="relative py-32 bg-gradient-to-b from-background to-[#0F172A] overflow-hidden">
+    <section className="relative py-32 bg-gradient-to-b from-white to-[#0F172A] overflow-hidden">
       {/* Decorative Background Elements */}
       <div className="absolute top-0 right-0 w-1/3 h-1/3 bg-[#2563EB]/10 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2" />
       <div className="absolute bottom-0 left-0 w-1/4 h-1/4 bg-[#2DD4BF]/5 blur-[100px] rounded-full translate-y-1/2 -translate-x-1/2" />
