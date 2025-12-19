@@ -88,8 +88,7 @@ export function Fibre() {
             <span className="text-accent font-medium uppercase tracking-wider">Fibre Optique</span>
           </nav>
           
-          <div className="flex flex-col lg:flex-row gap-12 items-end justify-between">
-            <div className="max-w-3xl">
+            <div className="max-w-4xl">
               <h1 className="text-4xl md:text-5xl lg:text-7xl font-display font-bold text-white mb-6 leading-tight">
                 Fibre <span className="text-accent">Optique</span>
               </h1>
@@ -98,23 +97,6 @@ export function Fibre() {
                 Faites le choix d'une architecture exclusivement dédiée à votre sérénité numérique.
               </p>
             </div>
-
-            <div className="p-8 rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 shadow-2xl max-w-sm group hover:bg-white/20 transition-all duration-500">
-              <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 bg-accent/20 rounded-2xl flex items-center justify-center">
-                  <Lock className="h-6 w-6 text-accent" />
-                </div>
-                <h4 className="font-display font-bold text-white text-xl">Sécurité</h4>
-              </div>
-              <p className="text-white/70 leading-relaxed">
-                Accès sécurisé et disponible pour vous prémunir contre les coupures de service.
-              </p>
-              <div className="mt-6 pt-6 border-t border-white/10 flex items-center gap-2 text-accent text-sm font-bold">
-                <ShieldCheck className="h-4 w-4" />
-                PROTECTION ACTIVE
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -133,14 +115,20 @@ export function Fibre() {
               <p className="text-slate-600 text-lg mb-8 leading-relaxed">
                 Parce que votre accès Internet est vital pour votre activité, nous proposons des solutions performantes et économiques capables de répondre à l'évolution de vos usages : travail collaboratif, cloud computing, visioconférence, téléphonie sur IP et PRA.
               </p>
-              <div className="grid sm:grid-cols-2 gap-6">
-                <div className="p-6 rounded-2xl bg-slate-50 border border-slate-100">
-                  <h4 className="font-bold text-slate-900 mb-2 flex items-center gap-2">
-                    <Zap className="h-4 w-4 text-accent" /> Évolutivité
-                  </h4>
-                  <p className="text-sm text-slate-600">Anticipez vos usages futurs avec un service flexible et scalable.</p>
+                <div className="grid sm:grid-cols-2 gap-6">
+                  <div className="p-6 rounded-2xl bg-slate-50 border border-slate-100">
+                    <h4 className="font-bold text-slate-900 mb-2 flex items-center gap-2">
+                      <Zap className="h-4 w-4 text-accent" /> Évolutivité
+                    </h4>
+                    <p className="text-sm text-slate-600">Anticipez vos usages futurs avec un service flexible et scalable.</p>
+                  </div>
+                  <div className="p-6 rounded-2xl bg-slate-50 border border-slate-100">
+                    <h4 className="font-bold text-slate-900 mb-2 flex items-center gap-2">
+                      <Lock className="h-4 w-4 text-accent" /> Sécurité
+                    </h4>
+                    <p className="text-sm text-slate-600">Accès sécurisé et disponible pour vous prémunir contre les coupures de service.</p>
+                  </div>
                 </div>
-              </div>
             </div>
             <div className="relative">
               <div className="absolute -inset-4 bg-primary/10 rounded-3xl blur-3xl opacity-50" />
