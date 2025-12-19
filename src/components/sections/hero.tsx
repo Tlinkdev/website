@@ -1,12 +1,12 @@
 import React from 'react';
-import { ArrowRight, ShieldCheck, Zap, Globe } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 const Hero = () => {
   return (
     <section className="relative min-h-[100vh] flex items-center justify-center overflow-hidden -mt-20">
-      {/* Background Image with Parallax-like overlay */}
+      {/* Background Image */}
       <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105"
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ 
           backgroundImage: `url('https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/hero-bg-Df626vlE-10.png')`,
           backgroundSize: 'cover',
@@ -14,91 +14,70 @@ const Hero = () => {
         }}
       />
       
-      {/* Advanced Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-br from-background/95 via-background/80 to-primary/20" />
+      {/* Dark Gradient Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-br from-[#0F172A]/95 via-[#0F172A]/85 to-[#2563EB]/40" />
       
-      {/* Decorative Elements */}
-      <div className="absolute top-1/4 -right-20 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] animate-pulse" />
-      <div className="absolute bottom-1/4 -left-20 w-[400px] h-[400px] bg-accent/10 rounded-full blur-[100px] animate-pulse delay-700" />
+      {/* Radial Glow Effect */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#2563EB]/20 via-transparent to-transparent" />
 
-      <div className="container relative z-10 pt-32 lg:pt-40">
-        <div className="max-w-5xl mx-auto text-center lg:text-left">
-          {/* Innovation Badge */}
-          <div className="inline-flex items-center gap-3 bg-white/5 backdrop-blur-xl border border-white/10 rounded-full px-5 py-2 mb-10 animate-fade-in">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
-            </span>
-            <span className="text-foreground/80 text-sm font-medium tracking-wider uppercase">
-              Innovation & Infrastructure Network B2B
-            </span>
+      <div className="container mx-auto px-4 relative z-10 pt-32 lg:pt-40">
+        <div className="max-w-4xl">
+          {/* Badge */}
+          <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 mb-8 animate-in fade-in duration-700">
+            <span className="w-2 h-2 bg-[#2DD4BF] rounded-full animate-pulse shadow-[0_0_8px_rgba(45,212,191,0.8)]"></span>
+            <span className="text-white/90 text-[14px] font-semibold tracking-wide">Opérateur Télécom B2B</span>
           </div>
 
-          {/* Dynamic Headline */}
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-display font-extrabold text-foreground mb-8 leading-[1.05] tracking-tighter animate-slide-up">
-            Architecturer le
-            <span className="block text-glow text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-primary animate-shimmer bg-[length:200%_auto]">
-              Futur du Réseau
+          {/* Main Headline */}
+          <h1 className="text-[2.5rem] md:text-[3.5rem] lg:text-[4rem] xl:text-[4.5rem] font-heading font-extrabold text-white mb-6 leading-[1.1] tracking-tight animate-in slide-in-from-bottom-8 duration-700">
+            VoIP, Fibre, Cloud &amp;
+            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#2DD4BF] to-[#2563EB]">
+              Communication Unifiée
             </span>
           </h1>
 
-          {/* Subheadline with improved typography */}
-          <p className="text-lg md:text-xl text-muted-foreground mb-12 max-w-2xl mx-auto lg:mx-0 leading-relaxed animate-slide-up delay-100">
-            Expertise en solutions VoIP, Fibre optique et Cloud hybride. Nous concevons des infrastructures réseau résilientes, sécurisées et prêtes pour l'échelle mondiale.
+          {/* Subheadline */}
+          <p className="text-[1.125rem] lg:text-[1.25rem] text-white/70 mb-10 max-w-2xl leading-relaxed animate-in slide-in-from-bottom-10 duration-700">
+            Accompagnez votre entreprise dans sa transition digitale avec un partenaire télécom expert et dédié aux professionnels.
           </p>
 
-          {/* Tech-driven CTA Section */}
-          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-6 mb-20 animate-slide-up delay-200">
+          {/* CTA Buttons */}
+          <div className="flex flex-wrap gap-4 mb-16 animate-in slide-in-from-bottom-12 duration-700">
             <a 
               href="/offres" 
-              className="group relative inline-flex items-center gap-3 bg-primary text-primary-foreground px-10 py-5 rounded-2xl font-bold transition-all hover:scale-105 hover:shadow-[0_0_30px_rgba(56,189,248,0.4)]"
+              className="inline-flex items-center gap-2 bg-[#2563EB] text-white px-8 py-4 rounded-xl font-semibold hover:bg-[#2563EB]/90 transition-all shadow-[0_20px_25px_-5px_rgba(37,99,235,0.3)] hover:-translate-y-1"
             >
-              Explorer nos Offres
-              <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+              Nos Offres
+              <ArrowRight className="h-5 w-5" />
             </a>
             <a 
               href="/contact" 
-              className="inline-flex items-center gap-3 bg-white/5 backdrop-blur-md text-foreground border border-white/10 px-10 py-5 rounded-2xl font-bold hover:bg-white/10 transition-all hover:scale-105"
+              className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md text-white border border-white/20 px-8 py-4 rounded-xl font-semibold hover:bg-white/20 transition-all hover:-translate-y-1"
             >
-              Audit Réseau Gratuit
+              Demander un devis
             </a>
           </div>
 
-          {/* Feature highlights */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 pt-12 border-t border-white/5 animate-fade-in delay-300">
-            <div className="flex items-center gap-4 group">
-              <div className="p-3 rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all">
-                <ShieldCheck className="h-6 w-6" />
-              </div>
-              <div className="text-left">
-                <div className="text-2xl font-bold">Sécurité Native</div>
-                <div className="text-sm text-muted-foreground">Chiffrement de bout en bout</div>
-              </div>
+          {/* Statistics Grid */}
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-12 pt-10 border-t border-white/10 animate-in slide-in-from-bottom-14 duration-700">
+            <div className="text-center md:text-left">
+              <div className="text-3xl md:text-[40px] font-heading font-bold text-white mb-1">15+</div>
+              <div className="text-white/60 text-[14px] font-medium uppercase tracking-wider">Années d'expertise</div>
             </div>
-            <div className="flex items-center gap-4 group">
-              <div className="p-3 rounded-xl bg-accent/10 text-accent group-hover:bg-accent group-hover:text-accent-foreground transition-all">
-                <Zap className="h-6 w-6" />
-              </div>
-              <div className="text-left">
-                <div className="text-2xl font-bold">99.99% Uptime</div>
-                <div className="text-sm text-muted-foreground">Haute disponibilité garantie</div>
-              </div>
+            <div className="text-center md:text-left">
+              <div className="text-3xl md:text-[40px] font-heading font-bold text-white mb-1">500+</div>
+              <div className="text-white/60 text-[14px] font-medium uppercase tracking-wider">Entreprises connectées</div>
             </div>
-            <div className="flex items-center gap-4 group">
-              <div className="p-3 rounded-xl bg-white/5 text-foreground group-hover:bg-foreground group-hover:text-background transition-all">
-                <Globe className="h-6 w-6" />
-              </div>
-              <div className="text-left">
-                <div className="text-2xl font-bold">Cloud Ready</div>
-                <div className="text-sm text-muted-foreground">Déploiement multi-région</div>
-              </div>
+            <div className="text-center md:text-left">
+              <div className="text-3xl md:text-[40px] font-heading font-bold text-white mb-1">99.9%</div>
+              <div className="text-white/60 text-[14px] font-medium uppercase tracking-wider">Disponibilité réseau</div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Decorative Bottom Wave/Glow */}
-      <div className="absolute bottom-0 left-0 right-0 h-64 bg-gradient-to-t from-background via-background/80 to-transparent pointer-events-none" />
+      {/* Bottom Gradient Transition */}
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-white to-transparent" />
     </section>
   );
 };
