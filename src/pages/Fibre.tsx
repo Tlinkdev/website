@@ -1,7 +1,7 @@
 import React from "react";
 import { Layout } from "@/components/layout/Layout";
 import { Link } from "react-router-dom";
-import heroImg from "../assets/pages/fibre/dediee.jpg";
+import heroImg from "../assets/pages/fibre/hero.jpg";
 import mutualiseeImg from "../assets/pages/fibre/mutualisee.jpg";
 import dedieeImg from "../assets/pages/fibre/dediee.jpg";
 import { 
