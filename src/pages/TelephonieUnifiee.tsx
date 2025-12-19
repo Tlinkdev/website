@@ -1,7 +1,7 @@
 import React from "react";
 import { Layout } from "@/components/layout/Layout";
 import heroImg from "../assets/pages/telephonie-unifiee/hero.jpg";
-import commImg from "../assets/pages/telephonie-unifiee/hero.jpg";
+import commImg from "../assets/pages/telephonie-unifiee/comm.jpg";
 import mobileImg from "../assets/services/connectivity.jpg";
 import { 
   Phone, 
