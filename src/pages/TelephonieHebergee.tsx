@@ -50,14 +50,7 @@ export function TelephonieHebergee() {
             <p className="text-lg md:text-xl text-white/80 leading-relaxed max-w-2xl mb-8">
               Toutes les fonctionnalités d'un vrai standard, entièrement externalisées dans le cloud. Une solution flexible, évolutive et sans investissement lourd.
             </p>
-            <div className="flex flex-wrap gap-4">
-              <div className="px-8 py-4 bg-accent text-slate-900 font-bold rounded-full hover:bg-accent/90 transition-all hover:scale-105 shadow-lg shadow-accent/20 cursor-pointer">
-                Demander un devis
-              </div>
-              <div className="px-8 py-4 bg-white/10 text-white font-bold rounded-full border border-white/20 hover:bg-white/20 transition-all backdrop-blur-md cursor-pointer">
-                Voir les tarifs
-              </div>
-            </div>
+
           </div>
         </div>
       </section>
