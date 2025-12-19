@@ -55,16 +55,16 @@ const Hero = () => {
           {/* Statistics Grid */}
           <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-12 pt-10 border-t border-white/10 animate-in slide-in-from-bottom-14 duration-700">
             <div className="text-center md:text-left">
-              <div className="text-3xl md:text-[40px] font-heading font-bold text-white mb-1">15+</div>
-              <div className="text-white/60 text-[14px] font-medium uppercase tracking-wider">Années d'expertise</div>
+              <div className="text-3xl md:text-[40px] font-heading font-bold text-black mb-1">15+</div>
+              <div className="text-black/60 text-[14px] font-medium uppercase tracking-wider">Années d'expertise</div>
             </div>
             <div className="text-center md:text-left">
-              <div className="text-3xl md:text-[40px] font-heading font-bold text-white mb-1">500+</div>
-              <div className="text-white/60 text-[14px] font-medium uppercase tracking-wider">Entreprises connectées</div>
+              <div className="text-3xl md:text-[40px] font-heading font-bold text-black mb-1">500+</div>
+              <div className="text-black/60 text-[14px] font-medium uppercase tracking-wider">Entreprises connectées</div>
             </div>
             <div className="text-center md:text-left">
-              <div className="text-3xl md:text-[40px] font-heading font-bold text-white mb-1">99.9%</div>
-              <div className="text-white/60 text-[14px] font-medium uppercase tracking-wider">Disponibilité réseau</div>
+              <div className="text-3xl md:text-[40px] font-heading font-bold text-black mb-1">99.9%</div>
+              <div className="text-black/60 text-[14px] font-medium uppercase tracking-wider">Disponibilité réseau</div>
             </div>
           </div>
         </div>
