@@ -1,8 +1,6 @@
 import React from "react";
 import { Layout } from "@/components/layout/Layout";
 import { Link } from "react-router-dom";
-import heroImg from "../assets/pages/fibre/hero.jpg";
-import earthBgImg from "../assets/pages/fibre/earth_bg.jpg";
 import mutualiseeImg from "../assets/pages/fibre/mutualisee.jpg";
 import mutualiseeNewImg from "../assets/pages/fibre/mutualisee_new.jpg";
 import dedieeImg from "../assets/pages/fibre/dediee.jpg";
@@ -63,21 +61,16 @@ export function Fibre() {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 bg-slate-900 overflow-hidden min-h-[70vh] flex items-center -mt-20">
-        <div className="absolute inset-0 z-0">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full h-full object-cover opacity-60"
-          >
-            <source src="https://assets.mixkit.co/videos/preview/mixkit-earth-from-space-at-night-11-large.mp4" type="video/mp4" />
-            <img src={earthBgImg} alt="Earth background" className="w-full h-full object-cover" />
-          </video>
-        </div>
-        <div className="absolute inset-0 bg-slate-900/40 z-[1]" />
-        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white to-transparent z-[2]" />
+        <section className="relative pt-32 pb-20 bg-slate-900 overflow-hidden min-h-[70vh] flex items-center -mt-20">
+          <div className="absolute inset-0 z-0">
+            <img 
+              src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/optical-fiber-2077976_1920-0-1766160966840.jpg?width=8000&height=8000&resize=contain" 
+              alt="Fibre Optique Background" 
+              className="w-full h-full object-cover opacity-60"
+            />
+          </div>
+          <div className="absolute inset-0 bg-slate-900/40 z-[1]" />
+          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white to-transparent z-[2]" />
         
         <div className="container mx-auto px-4 relative z-10">
           <nav className="flex mb-8 text-xs text-white/60">
