@@ -131,7 +131,7 @@ const ServicesCarousel = () => {
   }, [emblaApi, onSelect]);
 
   return (
-    <section className="relative py-32 bg-[#0F172A] overflow-hidden">
+    <section className="relative py-32 bg-gradient-to-b from-background to-[#0F172A] overflow-hidden">
       {/* Decorative Background Elements */}
       <div className="absolute top-0 right-0 w-1/3 h-1/3 bg-[#2563EB]/10 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2" />
       <div className="absolute bottom-0 left-0 w-1/4 h-1/4 bg-[#2DD4BF]/5 blur-[100px] rounded-full translate-y-1/2 -translate-x-1/2" />
@@ -143,10 +143,10 @@ const ServicesCarousel = () => {
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2563EB]/10 border border-[#2563EB]/20 text-[#2563EB] text-xs font-bold uppercase tracking-wider mb-6">
               Solutions B2B
             </div>
-            <h2 className="text-[2.75rem] md:text-[3.5rem] font-heading font-extrabold text-white mb-6 leading-tight">
+            <h2 className="text-[2.75rem] md:text-[3.5rem] font-heading font-extrabold text-[#0F172A] mb-6 leading-tight">
               Nos <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#2DD4BF]">Services</span>
             </h2>
-            <p className="text-[1.125rem] text-slate-400 leading-relaxed max-w-xl">
+            <p className="text-[1.125rem] text-[#64748B] leading-relaxed max-w-xl">
               Propulsez votre entreprise avec des solutions télécom innovantes et une infrastructure réseau de pointe.
             </p>
           </div>
@@ -156,9 +156,9 @@ const ServicesCarousel = () => {
             <button
               onClick={scrollPrev}
               disabled={!canScrollPrev}
-              className={`w-14 h-14 rounded-full border border-white/10 bg-white/5 backdrop-blur-md flex items-center justify-center text-white transition-all duration-300 ${
+              className={`w-14 h-14 rounded-full border border-[#0F172A]/10 bg-white/50 backdrop-blur-md flex items-center justify-center text-[#0F172A] transition-all duration-300 ${
                 canScrollPrev 
-                  ? "hover:bg-[#2563EB] hover:border-[#2563EB] hover:scale-110 cursor-pointer shadow-[0_0_20px_rgba(37,99,235,0.3)]" 
+                  ? "hover:bg-[#2563EB] hover:border-[#2563EB] hover:text-white hover:scale-110 cursor-pointer shadow-[0_0_20px_rgba(37,99,235,0.3)]" 
                   : "opacity-30 cursor-not-allowed"
               }`}
               aria-label="Précédent"
@@ -168,9 +168,9 @@ const ServicesCarousel = () => {
             <button
               onClick={scrollNext}
               disabled={!canScrollNext}
-              className={`w-14 h-14 rounded-full border border-white/10 bg-white/5 backdrop-blur-md flex items-center justify-center text-white transition-all duration-300 ${
+              className={`w-14 h-14 rounded-full border border-[#0F172A]/10 bg-white/50 backdrop-blur-md flex items-center justify-center text-[#0F172A] transition-all duration-300 ${
                 canScrollNext 
-                  ? "hover:bg-[#2563EB] hover:border-[#2563EB] hover:scale-110 cursor-pointer shadow-[0_0_20px_rgba(37,99,235,0.3)]" 
+                  ? "hover:bg-[#2563EB] hover:border-[#2563EB] hover:text-white hover:scale-110 cursor-pointer shadow-[0_0_20px_rgba(37,99,235,0.3)]" 
                   : "opacity-30 cursor-not-allowed"
               }`}
               aria-label="Suivant"
