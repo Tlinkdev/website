@@ -90,32 +90,19 @@ const Header = () => {
     >
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between">
-            {/* Logo */}
-              <a href="/" className="flex items-center gap-3 group">
-                <Image
-                  src="/logo-tlink.png"
-                  alt="Logo"
-                  width={170}
-                  height={48}
-                  className={cn(
-                    "h-10 md:h-12 w-auto transition-all duration-300",
-                    !isScrolled && "brightness-0 invert"
-                  )}
-                />
-                <div className="flex items-center gap-2">
-                  <span className={cn(
-                    "font-bold text-lg tracking-tight transition-colors duration-300",
-                    isScrolled ? "text-slate-900" : "text-white"
-                  )}>
-                    TLINK NETWORK OPERATEUR
-                  </span>
-                  <img
-                    src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/logo-tlink-1766147839831.png?width=8000&height=8000&resize=contain"
-                    alt="Icon"
-                    className="h-6 w-auto animate-pulse"
-                  />
-                </div>
-              </a>
+          {/* Logo */}
+          <a href="/" className="flex items-center">
+            <Image
+              src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/logo-tlink-D5qTB_pD-1.png"
+              alt="T-Link Télécom"
+              width={170}
+              height={48}
+              className={cn(
+                "h-10 md:h-12 w-auto transition-all duration-300",
+                !isScrolled && "brightness-0 invert"
+              )}
+            />
+          </a>
 
           {/* Desktop Navigation */}
           <nav className="hidden xl:flex items-center gap-1">

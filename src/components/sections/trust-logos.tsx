@@ -47,26 +47,27 @@ const TrustLogos = () => {
           </p>
         </div>
 
-        <div className="relative mt-12 overflow-hidden">
-          {/* Gradient Masks */}
-          <div className="absolute left-0 top-0 z-10 h-full w-32 bg-gradient-to-r from-white to-transparent" />
-          <div className="absolute right-0 top-0 z-10 h-full w-32 bg-gradient-to-l from-white to-transparent" />
-
-          {/* Marquee Content */}
-          <div className="flex w-fit animate-scroll gap-8 py-4 hover:[animation-play-state:paused]">
+        <div className="relative mt-8">
+          <div className="flex animate-scroll whitespace-nowrap gap-12 w-max">
             {[...partners, ...partners].map((partner, index) => (
               <div 
-                key={`${partner.name}-${index}`}
-                className="flex h-24 w-48 shrink-0 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white px-8 py-4 shadow-sm transition-all duration-300 hover:border-[#2563EB] hover:shadow-md"
+                key={partner.name + index}
+                className="inline-flex items-center justify-center bg-white border border-[#E2E8F0] rounded-xl px-10 py-6 h-28 w-52 shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 shrink-0"
               >
+                <div className="relative w-full h-full flex items-center justify-center">
                   <img
                     src={partner.logo}
                     alt={partner.name}
-                    className="h-full w-full object-contain opacity-80 transition-all duration-500 hover:opacity-100"
+                    className="transition-all duration-500 object-contain w-full h-full"
                   />
+                </div>
               </div>
             ))}
           </div>
+
+          {/* Masking gradients for smooth entry/exit */}
+          <div className="absolute top-0 left-0 w-32 h-full bg-gradient-to-r from-white to-transparent z-10" />
+          <div className="absolute top-0 right-0 w-32 h-full bg-gradient-to-l from-white to-transparent z-10" />
         </div>
       </div>
 

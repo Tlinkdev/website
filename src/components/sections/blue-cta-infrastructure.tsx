@@ -11,7 +11,7 @@ const BlueCTAInfrastructure = () => {
           </h2>
           
           <p className="font-sans text-white/90 text-lg md:text-xl mb-10 max-w-2xl mx-auto leading-relaxed">
-            TLINK NETWORK OPERATEUR optimise vos communications avec des solutions sur mesure et un accompagnement dédié.
+            T-Link optimise vos communications avec des solutions sur mesure et un accompagnement dédié.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

@@ -58,15 +58,15 @@ export const navigationConfig: NavItem[] = [
     label: "Relation Clients",
     href: "/relation-clients",
   },
-    {
-      label: "TLINK NETWORK",
-      href: "/t-link",
-      children: [
-        { label: "La société", href: "/t-link/societe" },
-        { label: "Nos partenaires", href: "/t-link/partenaires" },
-        { label: "Engagements et valeurs", href: "/t-link/engagements" },
-      ],
-    },
+  {
+    label: "T-Link",
+    href: "/t-link",
+    children: [
+      { label: "La société", href: "/t-link/societe" },
+      { label: "Nos partenaires", href: "/t-link/partenaires" },
+      { label: "Engagements et valeurs", href: "/t-link/engagements" },
+    ],
+  },
   {
     label: "Formation",
     href: "/formation",

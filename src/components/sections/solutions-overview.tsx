@@ -24,7 +24,7 @@ const SolutionsOverview = () => {
               
               <img 
                 src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/telecom-illustration-CwsPpRHn-2.png" 
-                alt="Solutions de télécommunications TLINK NETWORK OPERATEUR" 
+                alt="Solutions de télécommunications T-Link" 
                 className="w-full max-w-lg mx-auto animate-float relative z-10 drop-shadow-2xl"
               />
             </div>
