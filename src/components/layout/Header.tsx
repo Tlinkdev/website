@@ -101,17 +101,30 @@ export const Header = () => {
     >
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between">
-          {/* Logo */}
-            <Link to="/" className="flex items-center">
-                <img
-                  src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/logo-tlink-1766147839831.png?width=8000&height=8000&resize=contain"
-                  alt="TLINK NETWORK OPERATEUR"
-                  className={cn(
-                    "h-10 md:h-12 w-auto transition-all duration-300",
-                    !isScrolled && "brightness-0 invert"
-                  )}
-                />
-            </Link>
+            {/* Logo */}
+              <Link to="/" className="flex items-center gap-3 group">
+                  <img
+                    src="/logo-tlink.png"
+                    alt="Logo"
+                    className={cn(
+                      "h-10 md:h-12 w-auto transition-all duration-300",
+                      !isScrolled && "brightness-0 invert"
+                    )}
+                  />
+                  <div className="flex items-center gap-2">
+                    <span className={cn(
+                      "font-bold text-lg tracking-tight transition-colors duration-300",
+                      isScrolled ? "text-slate-900" : "text-white"
+                    )}>
+                      TLINK NETWORK OPERATEUR
+                    </span>
+                    <img
+                      src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/logo-tlink-1766147839831.png?width=8000&height=8000&resize=contain"
+                      alt="Icon"
+                      className="h-6 w-auto animate-pulse"
+                    />
+                  </div>
+              </Link>
 
           {/* Desktop Navigation */}
             <nav className="hidden lg:flex items-center gap-1">

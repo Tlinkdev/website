@@ -11,15 +11,25 @@ export const Footer = () => {
         {/* Main Footer Content */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 mb-16">
           
-          {/* Company Information & Contact */}
-          <div className="lg:col-span-4 flex flex-col space-y-8">
-              <div className="flex items-center">
-                <img 
-                  src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/logo-tlink-1766147839831.png?width=8000&height=8000&resize=contain"
-                  alt="TLINK NETWORK OPERATEUR"
-                  className="h-12 w-auto"
-                />
-              </div>
+            {/* Company Information & Contact */}
+            <div className="lg:col-span-4 flex flex-col space-y-8">
+                <div className="flex items-center gap-3">
+                  <img 
+                    src="/logo-tlink.png"
+                    alt="Logo"
+                    className="h-12 w-auto"
+                  />
+                  <div className="flex items-center gap-2">
+                    <span className="font-bold text-white tracking-tight">
+                      TLINK NETWORK OPERATEUR
+                    </span>
+                    <img
+                      src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/logo-tlink-1766147839831.png?width=8000&height=8000&resize=contain"
+                      alt="Icon"
+                      className="h-6 w-auto"
+                    />
+                  </div>
+                </div>
             
             <p className="text-[#94a3b8] text-sm leading-relaxed max-w-sm">
               Opérateur télécom B2B spécialisé dans les solutions de communication d'entreprise. VoIP, Fibre, Cloud et Communication Unifiée.
