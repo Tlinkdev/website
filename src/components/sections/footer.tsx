@@ -13,15 +13,15 @@ const Footer = () => {
           
           {/* Company Information & Contact */}
           <div className="lg:col-span-4 flex flex-col space-y-8">
-            <div className="flex items-center">
-              <Image 
-                src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/logo-tlink-D5qTB_pD-1.png"
-                alt="T-Link Network Operateur"
-                width={170}
-                height={48}
-                className="h-12 w-auto"
-              />
-            </div>
+              <div className="flex items-center">
+                <Image 
+                  src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/logo-tlink-1766147839831.png?width=8000&height=8000&resize=contain"
+                  alt="TLINK NETWORK OPERATEUR"
+                  width={170}
+                  height={48}
+                  className="h-12 w-auto"
+                />
+              </div>
             
             <p className="text-[#94a3b8] text-sm leading-relaxed max-w-sm">
               Opérateur télécom B2B spécialisé dans les solutions de communication d'entreprise. VoIP, Fibre, Cloud et Communication Unifiée.

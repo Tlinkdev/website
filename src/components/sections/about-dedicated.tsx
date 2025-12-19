@@ -13,7 +13,7 @@ const AboutDedicated = () => {
           <div className="flex flex-col">
             <div className="inline-flex items-center gap-2 text-[#2563eb] text-sm font-semibold mb-4 uppercase tracking-wider">
               <Building2 className="h-4 w-4" />
-              À propos de T-Link
+              À propos de TLINK NETWORK OPERATEUR
             </div>
             
             <h2 className="text-[2.5rem] font-bold leading-[1.2] text-[#0f172a] font-heading mb-6">

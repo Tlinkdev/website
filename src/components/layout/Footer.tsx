@@ -13,13 +13,13 @@ export const Footer = () => {
           
           {/* Company Information & Contact */}
           <div className="lg:col-span-4 flex flex-col space-y-8">
-            <div className="flex items-center">
-              <img 
-                src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/logo-tlink-D5qTB_pD-1.png"
-                alt="T-Link Network Operateur"
-                className="h-12 w-auto"
-              />
-            </div>
+              <div className="flex items-center">
+                <img 
+                  src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/logo-tlink-1766147839831.png?width=8000&height=8000&resize=contain"
+                  alt="TLINK NETWORK OPERATEUR"
+                  className="h-12 w-auto"
+                />
+              </div>
             
             <p className="text-[#94a3b8] text-sm leading-relaxed max-w-sm">
               Opérateur télécom B2B spécialisé dans les solutions de communication d'entreprise. VoIP, Fibre, Cloud et Communication Unifiée.
@@ -81,7 +81,7 @@ export const Footer = () => {
           </div>
 
           <div className="lg:col-span-2">
-            <h3 className="text-white font-bold text-sm uppercase tracking-wider mb-8">T-Link</h3>
+            <h3 className="text-white font-bold text-sm uppercase tracking-wider mb-8">TLINK NETWORK</h3>
             <ul className="space-y-4">
               {['La société', 'Nos partenaires', 'Engagements'].map((item) => (
                 <li key={item}>
@@ -107,7 +107,7 @@ export const Footer = () => {
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6">
           <p className="text-[#64748b] text-xs text-center md:text-left">
-            © {currentYear} T-LINK NETWORK OPERATEUR. Tous droits réservés.
+            © {currentYear} TLINK NETWORK OPERATEUR. Tous droits réservés.
           </p>
           
           <div className="flex items-center gap-8">

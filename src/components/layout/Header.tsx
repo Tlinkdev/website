@@ -64,14 +64,14 @@ export const Header = () => {
     },
     { title: "Audit", href: "/audit" },
     { title: "Relation Clients", href: "/relation-clients" },
-    {
-      title: "T-Link",
-      href: "/t-link",
-      submenu: [
-        { label: "La société", href: "/t-link/societe" },
-        { label: "Engagements et valeurs", href: "/t-link/engagements" },
-      ],
-    },
+      {
+        title: "TLINK NETWORK",
+        href: "/t-link",
+        submenu: [
+          { label: "La société", href: "/t-link/societe" },
+          { label: "Engagements et valeurs", href: "/t-link/engagements" },
+        ],
+      },
     {
       title: "Collaborateurs",
       href: "/collaborateurs",
@@ -103,17 +103,14 @@ export const Header = () => {
         <div className="flex items-center justify-between">
           {/* Logo */}
             <Link to="/" className="flex items-center">
-              <img
-                src={isScrolled 
-                  ? "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/tlink-network-operateur-1766144646278.png?width=8000&height=8000&resize=contain"
-                  : "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/logo-tlink-D5qTB_pD-1.png"
-                }
-                alt="T-Link Télécom"
-                className={cn(
-                  "h-10 md:h-12 w-auto transition-all duration-300",
-                  !isScrolled && "brightness-0 invert"
-                )}
-              />
+                <img
+                  src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/logo-tlink-1766147839831.png?width=8000&height=8000&resize=contain"
+                  alt="TLINK NETWORK OPERATEUR"
+                  className={cn(
+                    "h-10 md:h-12 w-auto transition-all duration-300",
+                    !isScrolled && "brightness-0 invert"
+                  )}
+                />
             </Link>
 
           {/* Desktop Navigation */}
