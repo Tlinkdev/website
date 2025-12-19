@@ -1,5 +1,4 @@
 import React from "react";
-import unifieeImg from "@/assets/services/unifiee.png";
 import { Layout } from "@/components/layout/Layout";
 import { 
   Phone, 
@@ -24,7 +23,7 @@ export function TelephonieUnifiee() {
         <div 
           className="absolute inset-0 z-0"
           style={{
-            backgroundImage: `url(${unifieeImg})`,
+            backgroundImage: `url(https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2000&auto=format&fit=crop)`,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
             backgroundRepeat: 'no-repeat'
@@ -144,13 +143,13 @@ export function TelephonieUnifiee() {
               </div>
             </div>
             <div className="lg:order-1 relative">
-              <div className="relative bg-white p-4 rounded-[2.5rem] shadow-2xl border border-slate-100 overflow-hidden">
-                <img 
-                  src="https://images.unsplash.com/photo-1551288049-bbbda546697a?q=80&w=800&auto=format&fit=crop" 
-                  alt="Mobilité entreprise"
-                  className="rounded-[2rem] w-full h-auto object-cover"
-                />
-              </div>
+                <div className="relative bg-white p-4 rounded-[2.5rem] shadow-2xl border border-slate-100 overflow-hidden">
+                  <img 
+                    src="https://images.unsplash.com/photo-1512428559087-560fa5ceab42?q=80&w=1200&auto=format&fit=crop" 
+                    alt="Mobilité entreprise"
+                    className="rounded-[2rem] w-full h-auto object-cover"
+                  />
+                </div>
             </div>
           </div>
         </div>
