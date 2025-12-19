@@ -47,21 +47,26 @@ const TrustLogos = () => {
           </p>
         </div>
 
-        <div className="flex flex-wrap justify-center items-center gap-6 md:gap-8">
-          {partners.map((partner, index) => (
-            <div 
-              key={partner.name + index}
-              className="group relative flex items-center justify-center bg-white border border-[#E2E8F0] rounded-xl px-8 py-6 h-28 w-44 shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1"
-            >
-              <div className="relative w-full h-full flex items-center justify-center">
+        <div className="relative mt-12 overflow-hidden">
+          {/* Gradient Masks */}
+          <div className="absolute left-0 top-0 z-10 h-full w-32 bg-gradient-to-r from-white to-transparent" />
+          <div className="absolute right-0 top-0 z-10 h-full w-32 bg-gradient-to-l from-white to-transparent" />
+
+          {/* Marquee Content */}
+          <div className="flex w-fit animate-scroll gap-8 py-4 hover:[animation-play-state:paused]">
+            {[...partners, ...partners].map((partner, index) => (
+              <div 
+                key={`${partner.name}-${index}`}
+                className="flex h-24 w-48 shrink-0 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white px-8 py-4 shadow-sm transition-all duration-300 hover:border-[#2563EB] hover:shadow-md"
+              >
                 <img
                   src={partner.logo}
                   alt={partner.name}
-                  className="grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500 object-contain w-full h-full"
+                  className="h-full w-full object-contain opacity-60 grayscale transition-all duration-500 hover:opacity-100 hover:grayscale-0"
                 />
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
 
