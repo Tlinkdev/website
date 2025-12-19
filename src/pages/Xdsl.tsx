@@ -171,11 +171,11 @@ export function Xdsl() {
 
             <div className="relative">
               <div className="absolute -inset-4 bg-primary/10 rounded-3xl blur-3xl opacity-50" />
-              <img 
-                src="https://images.unsplash.com/photo-1558494949-ef010cbdcc48?q=80&w=1200&auto=format&fit=crop" 
-                alt="Infrastructure Réseau"
-                className="relative rounded-[3rem] shadow-2xl border border-white"
-              />
+                <img 
+                  src="https://images.unsplash.com/photo-1551703599-6b3e8379aa81?q=80&w=1200&auto=format&fit=crop" 
+                  alt="Infrastructure Réseau Professionnelle"
+                  className="relative rounded-[3rem] shadow-2xl border border-white"
+                />
               <div className="absolute -bottom-8 -right-8 bg-white p-8 rounded-3xl shadow-xl border border-slate-100 hidden md:block">
                 <div className="flex items-center gap-4 mb-2">
                   <div className="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center">
