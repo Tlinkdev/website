@@ -106,17 +106,18 @@ export const Header = () => {
             <nav className="hidden lg:flex items-center gap-1">
             {navLinks.map((link, idx) => (
               <div key={idx} className="relative group h-20 flex items-center">
-                {link.submenu ? (
-                  <>
-                    <button
-                      className={cn(
-                        "flex items-center gap-1 px-4 py-2.5 rounded-xl font-medium text-[14px] transition-all duration-300",
-                        isScrolled ? "text-slate-700 hover:bg-slate-50 hover:text-primary" : "text-white hover:bg-white/10"
-                      )}
-                    >
-                      {link.title}
-                      <ChevronDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-180" />
-                    </button>
+                  {link.submenu ? (
+                    <>
+                      <Link
+                        to={link.href}
+                        className={cn(
+                          "flex items-center gap-1 px-4 py-2.5 rounded-xl font-medium text-[14px] transition-all duration-300",
+                          isScrolled ? "text-slate-700 hover:bg-slate-50 hover:text-primary" : "text-white hover:bg-white/10"
+                        )}
+                      >
+                        {link.title}
+                        <ChevronDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-180" />
+                      </Link>
 
                     {/* Dropdown Menu */}
                       <div className="absolute top-[100%] left-0 w-[260px] opacity-0 invisible group-hover:opacity-100 group-hover:visible translate-y-2 group-hover:translate-y-0 transition-all duration-300 pt-2">

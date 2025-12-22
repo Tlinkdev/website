@@ -8,6 +8,7 @@ import { Sante } from "./pages/Sante";
 import { Mobile } from "./pages/Mobile";
 import { Contact } from "./pages/Contact";
 import Index from "./pages/Index";
+import Offres from "./pages/Offres";
 import TelephonieOverview from "./pages/TelephonieOverview";
 import VoipSip from "./pages/VoipSip";
 import CentreAppel from "./pages/CentreAppel";
@@ -31,8 +32,8 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           
-          {/* Offres */}
-          <Route path="/offres" element={<PlaceholderPage />} />
+            {/* Offres */}
+            <Route path="/offres" element={<Offres />} />
           <Route path="/offres/telephonie" element={<TelephonieOverview />} />
           <Route path="/offres/telephonie/voip-sip" element={<VoipSip />} />
           <Route path="/offres/telephonie/hebergee" element={<TelephonieHebergee />} />
