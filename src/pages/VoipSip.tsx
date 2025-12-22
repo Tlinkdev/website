@@ -34,18 +34,9 @@ export function VoipSip() {
             <div className="absolute inset-0 bg-slate-900/75 z-[1]" />
             <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white to-transparent z-[2]" />
           
-            <div className="container mx-auto px-4 relative z-10">
-              <nav className="flex mb-4 text-xs text-white/60">
-                <span>Accueil</span>
-                <span className="mx-2">/</span>
-                <span>Offres</span>
-                <span className="mx-2">/</span>
-                <span>Téléphonie</span>
-                <span className="mx-2">/</span>
-                <span className="text-accent font-medium">Fixe VoIP / SIP</span>
-              </nav>
-              
-              <div className="max-w-4xl">
+              <div className="container mx-auto px-4 relative z-10">
+                
+                <div className="max-w-4xl">
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white mb-4 leading-tight">
                 Offre VoIP <span className="text-accent">SIP Classic</span>
               </h1>

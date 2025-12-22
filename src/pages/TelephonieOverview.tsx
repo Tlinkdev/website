@@ -56,14 +56,9 @@ export function TelephonieOverview() {
         <div className="absolute inset-0 bg-slate-900/70 z-[1]" />
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white to-transparent z-[2]" />
         
-        <div className="container mx-auto px-4 relative z-10">
-          <nav className="flex mb-8 text-xs text-white/60">
-            <Link to="/" className="hover:text-white transition-colors">Accueil</Link>
-            <span className="mx-2">/</span>
-            <span className="text-accent font-medium">Téléphonie</span>
-          </nav>
-          
-          <div className="max-w-4xl">
+          <div className="container mx-auto px-4 relative z-10">
+            
+            <div className="max-w-4xl">
             <h1 className="text-4xl md:text-5xl lg:text-7xl font-display font-bold text-white mb-6 leading-tight">
               La Téléphonie <span className="text-accent">D'Entreprise</span>
             </h1>
