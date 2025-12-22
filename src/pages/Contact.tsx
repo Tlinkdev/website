@@ -15,10 +15,11 @@ import {
   ShieldCheck,
   CheckCircle2,
   Clock,
-  Sparkles,
-  MapPin,
-  LifeBuoy
-} from "lucide-react";
+    Sparkles,
+    MapPin,
+    LifeBuoy,
+    Zap
+  } from "lucide-react";
 
 export function Contact() {
   return (
