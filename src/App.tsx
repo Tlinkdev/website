@@ -12,6 +12,7 @@ import Xdsl from "./pages/Xdsl";
 import Fibre from "./pages/Fibre";
 import Vpn from "./pages/Vpn";
 import PbxStandard from "./pages/PbxStandard";
+import CentreAppel from "./pages/CentreAppel";
 import PlaceholderPage from "./pages/PlaceholderPage";
 import NotFound from "./pages/NotFound";
 
@@ -37,9 +38,9 @@ const App = () => (
           <Route path="/offres/internet/fibre" element={<Fibre />} />
           <Route path="/offres/internet/vpn" element={<Vpn />} />
           <Route path="/offres/equipements" element={<PlaceholderPage />} />
-          <Route path="/offres/equipements/pbx-standard" element={<PbxStandard />} />
-          <Route path="/offres/equipements/centre-appel" element={<PlaceholderPage />} />
-          <Route path="/offres/equipements/sante" element={<PlaceholderPage />} />
+            <Route path="/offres/equipements/pbx-standard" element={<PbxStandard />} />
+            <Route path="/offres/equipements/centre-appel" element={<CentreAppel />} />
+            <Route path="/offres/equipements/sante" element={<PlaceholderPage />} />
           <Route path="/offres/equipements/securite" element={<PlaceholderPage />} />
           <Route path="/offres/mobile" element={<PlaceholderPage />} />
           

@@ -71,10 +71,10 @@ export const navigationConfig: NavItem[] = [
     label: "Formation",
     href: "/formation",
   },
-  {
-    label: "Support",
-    href: "/support",
-  },
+    {
+      label: "Support",
+      href: "https://support.tlinkoperateur.com/support/",
+    },
   {
     label: "Contactez-nous",
     href: "/contact",
