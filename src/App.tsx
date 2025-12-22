@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Security } from "./pages/Security";
 import { Sante } from "./pages/Sante";
 import { Mobile } from "./pages/Mobile";
+import { Contact } from "./pages/Contact";
 import Index from "./pages/Index";
 import TelephonieOverview from "./pages/TelephonieOverview";
 import VoipSip from "./pages/VoipSip";
@@ -63,7 +64,8 @@ const App = () => (
           <Route path="/t-link/engagements" element={<PlaceholderPage />} />
           <Route path="/formation" element={<PlaceholderPage />} />
           <Route path="/support" element={<PlaceholderPage />} />
-          <Route path="/contact" element={<PlaceholderPage />} />
+            <Route path="/contact" element={<Contact />} />
+
           <Route path="/mentions-legales" element={<PlaceholderPage />} />
           <Route path="/politique-confidentialite" element={<PlaceholderPage />} />
           
