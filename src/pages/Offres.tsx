@@ -4,7 +4,7 @@ import { Phone, Globe, Laptop, Smartphone, ArrowRight, Shield, HeartPulse, Headp
 import { Link } from "react-router-dom";
 import heroBg from '@/assets/home/hero-bg.png';
 
-export const Offres = () => {
+export function Offres() {
   const offerSections = [
     {
       title: "Téléphonie",
@@ -148,6 +148,6 @@ export const Offres = () => {
       </div>
     </Layout>
   );
-};
+}
 
 export default Offres;
