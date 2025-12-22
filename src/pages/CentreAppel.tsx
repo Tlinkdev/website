@@ -1,7 +1,6 @@
 import React from "react";
 import { Layout } from "@/components/layout/Layout";
 import { Link } from "react-router-dom";
-import heroImg from "../assets/pages/telephonie-overview/hero.jpg";
 import { 
   BarChart3, 
   Headset, 
@@ -20,6 +19,52 @@ import {
   Cloud,
   LayoutGrid
 } from "lucide-react";
+
+function StatCard({ icon, value, label }: { icon: React.ReactNode, value: string, label: string }) {
+  return (
+    <div className="bg-white/5 border border-white/5 p-6 rounded-3xl hover:bg-white/10 transition-colors">
+      <div className="text-primary mb-3">
+        {React.cloneElement(icon as React.ReactElement, { size: 24 })}
+      </div>
+      <div className="text-3xl font-black text-white mb-1">{value}</div>
+      <div className="text-xs font-bold text-white/40 uppercase tracking-widest">{label}</div>
+    </div>
+  );
+}
+
+const feature = {
+  CyberCard: ({ icon, title, description, tag }: { icon: React.ReactNode, title: string, description: string, tag: string }) => (
+    <div className="group relative p-10 bg-white/5 border border-white/10 rounded-[2.5rem] hover:bg-white/[0.08] transition-all duration-500 overflow-hidden">
+      <div className="absolute top-0 right-0 p-6 text-[10px] font-black text-primary uppercase tracking-[0.2em] opacity-40 group-hover:opacity-100 transition-opacity">
+        {tag}
+      </div>
+      <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center text-primary mb-10 group-hover:scale-110 transition-transform duration-500">
+        {React.cloneElement(icon as React.ReactElement, { size: 32 })}
+      </div>
+      <h3 className="text-2xl font-black text-white mb-4 tracking-tight">{title}</h3>
+      <p className="text-slate-400 leading-relaxed text-sm">{description}</p>
+      
+      <div className="mt-10 flex items-center text-white/40 group-hover:text-primary transition-colors text-xs font-black uppercase tracking-widest gap-2">
+        En savoir plus <ArrowUpRight size={14} />
+      </div>
+      
+      {/* Glow Effect */}
+      <div className="absolute -bottom-20 -right-20 w-40 h-40 bg-primary/10 blur-[60px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
+    </div>
+  )
+};
+
+function FeatureRow({ number, title, desc }: { number: string, title: string, desc: string }) {
+  return (
+    <div className="group flex items-start gap-8 py-8 border-b border-slate-100 hover:border-primary transition-colors cursor-default">
+      <span className="text-slate-200 font-display font-black text-4xl group-hover:text-primary transition-colors leading-none">{number}</span>
+      <div>
+        <h4 className="text-xl font-black text-slate-900 mb-1">{title}</h4>
+        <p className="text-slate-500 text-sm">{desc}</p>
+      </div>
+    </div>
+  );
+}
 
 export function CentreAppel() {
   return (
@@ -93,114 +138,136 @@ export function CentreAppel() {
         </div>
       </section>
 
-      {/* Section Services - Design en Cartes Modernes */}
-      <section className="py-32 bg-white relative">
+      {/* Section Services - Design Futuriste & Interactif */}
+      <section className="py-32 bg-[#0A0F1D] relative overflow-hidden border-t border-white/5">
         <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-20">
-            <div className="max-w-2xl">
-              <h2 className="text-4xl md:text-6xl font-display font-black text-slate-900 mb-6 leading-tight">
-                Une infrastructure <br />
-                <span className="text-primary">sans limites.</span>
-              </h2>
-              <p className="text-lg text-slate-500">
-                Oubliez les contraintes techniques. T-LINK CALL s'adapte à votre croissance et à vos besoins spécifiques.
-              </p>
-            </div>
-            <div className="hidden md:block pb-2">
-              <div className="w-20 h-20 rounded-full border border-slate-200 flex items-center justify-center animate-spin-slow">
-                <LayoutGrid className="text-primary h-8 w-8" />
-              </div>
-            </div>
+          <div className="flex flex-col items-center text-center mb-24">
+            <div className="text-primary font-black uppercase tracking-[0.3em] text-sm mb-4">Infrastructure Mondiale</div>
+            <h2 className="text-4xl md:text-6xl font-display font-black text-white mb-8">
+              Une technologie <span className="text-primary tracking-tighter">sans compromis</span>
+            </h2>
+            <p className="text-slate-400 max-w-2xl text-lg">
+              Une architecture hybride qui fusionne la puissance du hardware et la flexibilité du cloud pour une fiabilité infaillible.
+            </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            <ServiceBox 
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <feature.CyberCard 
               icon={<Server />}
               title="CTI Avancé"
-              description="Couplage Informatique-Téléphonie pour une synchronisation parfaite avec vos outils métiers."
-              color="bg-blue-500"
+              description="Couplage Informatique-Téléphonie pour une synchronisation parfaite avec vos outils métiers (Salesforce, Zendesk, Hubspot)."
+              tag="Synchronisation"
             />
-            <ServiceBox 
+            <feature.CyberCard 
               icon={<Cloud />}
-              title="Cloud Native"
-              description="Une infrastructure hébergée ultra-sécurisée accessible partout dans le monde."
-              color="bg-primary"
+              title="Full Cloud"
+              description="Déployez vos agents en quelques minutes, n'importe où dans le monde, sans infrastructure physique locale."
+              tag="Mobilité"
             />
-            <ServiceBox 
+            <feature.CyberCard 
               icon={<Headset />}
-              title="Télé-secrétariat"
-              description="Externalisez votre accueil avec élégance et professionnalisme via nos services partenaires."
-              color="bg-accent"
+              title="Conciergerie"
+              description="Externalisez votre accueil avec élégance via nos pôles de télé-secrétariat haut de gamme basés en France."
+              tag="Premium"
             />
           </div>
         </div>
       </section>
 
-      {/* Section Fonctionnalités - Bento Grid Style */}
-      <section className="py-32 bg-slate-900 text-white overflow-hidden">
+      {/* Section Fonctionnalités - High-Tech Flow */}
+      <section className="py-40 bg-white group">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-24">
-            <h2 className="text-4xl md:text-5xl font-display font-black mb-6">Fonctionnalités Clés</h2>
-            <div className="h-1.5 w-24 bg-primary mx-auto rounded-full" />
-          </div>
+          <div className="grid lg:grid-cols-2 gap-20 items-center">
+            <div className="space-y-12">
+              <div className="space-y-4">
+                <h3 className="text-primary font-black text-xl flex items-center gap-3">
+                  <div className="w-10 h-[2px] bg-primary" />
+                  Performance Analytique
+                </h3>
+                <h2 className="text-5xl md:text-7xl font-display font-black text-slate-900 leading-[0.9]">
+                  L'intelligence <br />au service de <br />vos appels.
+                </h2>
+              </div>
 
-          <div className="grid lg:grid-cols-4 md:grid-cols-2 gap-6">
-            <BentoItem 
-              className="lg:col-span-2 lg:row-span-2"
-              title="Remontée de fiche CRM"
-              description="Anticipez les besoins de vos clients avant même de décrocher. T-LINK CALL affiche instantanément l'historique de l'appelant."
-              icon={<Users className="h-10 w-10" />}
-              image="https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=2070&auto=format&fit=crop"
-            />
-            <BentoItem 
-              title="Click to Call"
-              description="Un clic suffit pour lancer vos appels depuis votre navigateur."
-              icon={<Zap />}
-              bg="bg-accent/10"
-            />
-            <BentoItem 
-              title="Statistiques Live"
-              description="Tableaux de bord en temps réel pour piloter vos flux."
-              icon={<BarChart3 />}
-              bg="bg-primary/10"
-            />
-            <BentoItem 
-              className="lg:col-span-2"
-              title="Gestion de Présence"
-              description="Visualisez la disponibilité de vos équipes en un coup d'œil pour des transferts fluides."
-              icon={<Monitor />}
-              horizontal
-            />
+              <div className="grid gap-8">
+                <FeatureRow 
+                  number="01"
+                  title="Remontée CRM"
+                  desc="Identifiez vos clients avant même de décrocher grâce à l'intégration profonde."
+                />
+                <FeatureRow 
+                  number="02"
+                  title="Supervision Live"
+                  desc="Pilotez vos flux d'appels et coachez vos agents en temps réel depuis votre Dashboard."
+                />
+                <FeatureRow 
+                  number="03"
+                  title="Post-Appel IA"
+                  desc="Transcription automatique et analyse de sentiment pour chaque interaction."
+                />
+              </div>
+            </div>
+
+            <div className="relative p-8 lg:p-16 bg-slate-50 rounded-[4rem] border border-slate-100 overflow-hidden">
+               <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-bl-[100%] z-0" />
+               <div className="relative z-10 space-y-8">
+                  <div className="bg-white p-8 rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 transform -rotate-2 hover:rotate-0 transition-transform duration-500">
+                    <div className="flex items-center gap-4 mb-6">
+                      <div className="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-white font-black">JS</div>
+                      <div>
+                        <div className="font-black text-slate-900 leading-none">Jean-Sébastien</div>
+                        <div className="text-xs text-slate-400 font-bold">Appel entrant • Support VIP</div>
+                      </div>
+                    </div>
+                    <div className="space-y-3">
+                      <div className="h-2 bg-slate-100 rounded-full w-full" />
+                      <div className="h-2 bg-slate-100 rounded-full w-3/4" />
+                      <div className="pt-4 flex justify-between">
+                        <div className="text-[10px] font-black uppercase text-primary">Contrat Platinum</div>
+                        <div className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Délai: 04s</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-[#0A0F1D] p-8 rounded-3xl shadow-2xl transform translate-x-8 -rotate-2 group-hover:translate-x-0 transition-transform duration-700">
+                    <div className="flex justify-between items-center mb-6">
+                       <span className="text-white font-black text-sm">Dashboard Supervision</span>
+                       <div className="flex gap-1">
+                          <div className="w-1 h-3 bg-primary animate-pulse" />
+                          <div className="w-1 h-5 bg-primary animate-pulse delay-75" />
+                          <div className="w-1 h-2 bg-primary animate-pulse delay-150" />
+                       </div>
+                    </div>
+                    <div className="grid grid-cols-2 gap-4">
+                       <div className="text-white/40 text-[10px] font-bold uppercase tracking-widest">Temps moyen</div>
+                       <div className="text-white/40 text-[10px] font-bold uppercase tracking-widest text-right italic">En direct</div>
+                       <div className="text-3xl font-black text-white col-span-2">02:45 <span className="text-accent text-sm underline select-none mx-2">min</span></div>
+                    </div>
+                  </div>
+               </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Section CTA - Impactant */}
-      <section className="py-20 bg-white">
+      {/* Section CTA - Minimalist & High Contrast */}
+      <section className="py-0">
         <div className="container mx-auto px-4">
-          <div className="relative bg-[#0A0F1D] rounded-[4rem] p-12 md:p-24 overflow-hidden group">
-            <div className="absolute top-0 right-0 w-[50%] h-full bg-primary/10 -skew-x-12 translate-x-1/2 group-hover:translate-x-1/3 transition-transform duration-1000" />
-            
-            <div className="relative z-10 max-w-2xl">
-              <h2 className="text-4xl md:text-6xl font-display font-black text-white mb-8">
-                Prêt à passer au <br />
-                <span className="text-accent italic font-serif">niveau supérieur ?</span>
+          <div className="bg-primary pt-24 pb-32 px-8 rounded-t-[4rem] text-center">
+            <div className="max-w-4xl mx-auto space-y-12">
+              <h2 className="text-5xl md:text-8xl font-display font-black text-slate-900 leading-[0.9]">
+                Rejoignez le <br />futur du call.
               </h2>
-              <p className="text-xl text-white/60 mb-12">
-                Rejoignez les entreprises qui font confiance à T-LINK pour leur relation client. Nos experts vous accompagnent de A à Z.
+              <p className="text-2xl text-slate-900/60 font-medium">
+                Installation rapide. Performance immédiate. Satisfaction garantie.
               </p>
-              <div className="flex flex-wrap gap-6">
-                <Link to="/contact" className="bg-primary text-slate-900 px-10 py-5 rounded-2xl font-black text-lg hover:bg-accent transition-all shadow-xl shadow-primary/20">
-                  Démarrer maintenant
+              <div className="flex flex-col md:flex-row justify-center items-center gap-8 pt-6">
+                <Link to="/contact" className="px-12 py-6 bg-slate-900 text-white rounded-2xl font-black text-xl hover:scale-105 transition-transform hover:shadow-2xl shadow-slate-900/40">
+                  Parler à un expert
                 </Link>
-                <div className="flex items-center gap-4 py-2">
-                  <div className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center">
-                    <PhoneCall className="text-white h-5 w-5" />
-                  </div>
-                  <div className="text-white">
-                    <div className="text-sm opacity-50 uppercase font-black tracking-widest">Appelez-nous</div>
-                    <div className="text-xl font-bold">01 02 03 04 05</div>
-                  </div>
+                <div className="text-slate-900">
+                   <div className="text-xs font-black uppercase tracking-widest opacity-50 mb-1">Assistance prioritaire</div>
+                   <div className="text-3xl font-black">01 02 03 04 05</div>
                 </div>
               </div>
             </div>
@@ -208,51 +275,6 @@ export function CentreAppel() {
         </div>
       </section>
     </Layout>
-  );
-}
-
-function StatCard({ icon, value, label }: { icon: React.ReactNode, value: string, label: string }) {
-  return (
-    <div className="bg-white/5 border border-white/5 p-6 rounded-3xl hover:bg-white/10 transition-colors">
-      <div className="text-primary mb-3">
-        {React.cloneElement(icon as React.ReactElement, { size: 24 })}
-      </div>
-      <div className="text-3xl font-black text-white mb-1">{value}</div>
-      <div className="text-xs font-bold text-white/40 uppercase tracking-widest">{label}</div>
-    </div>
-  );
-}
-
-function ServiceBox({ icon, title, description, color }: { icon: React.ReactNode, title: string, description: string, color: string }) {
-  return (
-    <div className="group relative p-10 rounded-[2.5rem] bg-slate-50 border border-slate-100 hover:border-transparent hover:bg-white hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.1)] transition-all duration-500">
-      <div className={`w-16 h-16 ${color} rounded-2xl flex items-center justify-center text-white mb-8 group-hover:scale-110 group-hover:rotate-6 transition-all duration-500`}>
-        {React.cloneElement(icon as React.ReactElement, { size: 28 })}
-      </div>
-      <h3 className="text-2xl font-black text-slate-900 mb-4">{title}</h3>
-      <p className="text-slate-500 leading-relaxed mb-8">{description}</p>
-      <div className="w-12 h-1.5 bg-slate-200 rounded-full group-hover:w-full group-hover:bg-primary transition-all duration-500" />
-    </div>
-  );
-}
-
-function BentoItem({ title, description, icon, className = "", image, bg = "bg-white/5", horizontal = false }: any) {
-  return (
-    <div className={`relative overflow-hidden rounded-[2.5rem] border border-white/10 ${bg} group p-8 ${className} flex flex-col justify-between`}>
-      {image && (
-        <div className="absolute inset-0 z-0">
-          <img src={image} className="w-full h-full object-cover opacity-20 group-hover:scale-110 transition-transform duration-700" alt={title} />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent" />
-        </div>
-      )}
-      <div className="relative z-10">
-        <div className="w-12 h-12 bg-primary/20 rounded-xl flex items-center justify-center text-primary mb-6">
-          {icon}
-        </div>
-        <h3 className="text-2xl font-black mb-3">{title}</h3>
-        <p className="text-slate-400 text-sm leading-relaxed">{description}</p>
-      </div>
-    </div>
   );
 }
 
