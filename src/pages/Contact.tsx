@@ -99,51 +99,107 @@ export function Contact() {
             </div>
 
             {/* Contact Form */}
-            <div className="lg:col-span-2 bg-white p-8 md:p-12 rounded-3xl shadow-sm border border-slate-100">
-              <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
-                <div className="grid md:grid-cols-2 gap-6">
+            <div className="lg:col-span-2 bg-[#F3F4F6] rounded-xl overflow-hidden shadow-lg border border-slate-200">
+              <div className="bg-[#0088CC] p-6">
+                <h2 className="text-2xl font-bold text-white uppercase tracking-wide">Vos coordonnées</h2>
+              </div>
+              <div className="p-8 md:p-10">
+                <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
                   <div className="space-y-2">
-                    <label className="text-sm font-bold text-slate-700 ml-1">Nom Complet</label>
+                    <label className="text-sm font-bold text-[#333333]">
+                      Nom et Prénom <span className="text-[#0088CC]">*</span>
+                    </label>
                     <input 
                       type="text" 
-                      placeholder="Jean Dupont"
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-5 py-3 outline-none focus:ring-2 ring-[#2DD4BF]/20 focus:border-[#2DD4BF] transition-all"
+                      required
+                      className="w-full bg-white border border-[#E5E7EB] rounded-md px-4 py-3 outline-none focus:ring-2 ring-[#0088CC]/20 focus:border-[#0088CC] transition-all shadow-sm"
                     />
                   </div>
+
                   <div className="space-y-2">
-                    <label className="text-sm font-bold text-slate-700 ml-1">Email</label>
+                    <label className="text-sm font-bold text-[#333333]">
+                      Entreprise <span className="text-[#0088CC]">*</span>
+                    </label>
+                    <input 
+                      type="text" 
+                      required
+                      className="w-full bg-white border border-[#E5E7EB] rounded-md px-4 py-3 outline-none focus:ring-2 ring-[#0088CC]/20 focus:border-[#0088CC] transition-all shadow-sm"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="text-sm font-bold text-[#333333]">
+                      Fonction <span className="text-[#0088CC]">*</span>
+                    </label>
+                    <input 
+                      type="text" 
+                      required
+                      className="w-full bg-white border border-[#E5E7EB] rounded-md px-4 py-3 outline-none focus:ring-2 ring-[#0088CC]/20 focus:border-[#0088CC] transition-all shadow-sm"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="text-sm font-bold text-[#333333]">
+                      Secteur d'activité <span className="text-[#0088CC]">*</span>
+                    </label>
+                    <input 
+                      type="text" 
+                      required
+                      className="w-full bg-white border border-[#E5E7EB] rounded-md px-4 py-3 outline-none focus:ring-2 ring-[#0088CC]/20 focus:border-[#0088CC] transition-all shadow-sm"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="text-sm font-bold text-[#333333]">
+                      Email <span className="text-[#0088CC]">*</span>
+                    </label>
                     <input 
                       type="email" 
-                      placeholder="jean@entreprise.fr"
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-5 py-3 outline-none focus:ring-2 ring-[#2DD4BF]/20 focus:border-[#2DD4BF] transition-all"
+                      required
+                      className="w-full bg-white border border-[#E5E7EB] rounded-md px-4 py-3 outline-none focus:ring-2 ring-[#0088CC]/20 focus:border-[#0088CC] transition-all shadow-sm"
                     />
                   </div>
-                </div>
 
-                <div className="space-y-2">
-                  <label className="text-sm font-bold text-slate-700 ml-1">Sujet</label>
-                  <select className="w-full bg-slate-50 border border-slate-200 rounded-xl px-5 py-3 outline-none focus:ring-2 ring-[#2DD4BF]/20 focus:border-[#2DD4BF] transition-all appearance-none">
-                    <option>Demande de renseignement</option>
-                    <option>Demande de devis</option>
-                    <option>Support technique</option>
-                    <option>Autre</option>
-                  </select>
-                </div>
+                  <div className="space-y-2">
+                    <label className="text-sm font-bold text-[#333333]">
+                      Numéro de téléphone <span className="text-[#0088CC]">*</span>
+                    </label>
+                    <input 
+                      type="tel" 
+                      required
+                      className="w-full bg-white border border-[#E5E7EB] rounded-md px-4 py-3 outline-none focus:ring-2 ring-[#0088CC]/20 focus:border-[#0088CC] transition-all shadow-sm"
+                    />
+                  </div>
 
-                <div className="space-y-2">
-                  <label className="text-sm font-bold text-slate-700 ml-1">Message</label>
-                  <textarea 
-                    rows={5}
-                    placeholder="Comment pouvons-nous vous aider ?"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-5 py-3 outline-none focus:ring-2 ring-[#2DD4BF]/20 focus:border-[#2DD4BF] transition-all resize-none"
-                  ></textarea>
-                </div>
+                  <div className="space-y-2">
+                    <label className="text-sm font-bold text-[#333333]">
+                      Objet <span className="text-[#0088CC]">*</span>
+                    </label>
+                    <input 
+                      type="text" 
+                      required
+                      className="w-full bg-white border border-[#E5E7EB] rounded-md px-4 py-3 outline-none focus:ring-2 ring-[#0088CC]/20 focus:border-[#0088CC] transition-all shadow-sm"
+                    />
+                  </div>
 
-                <button className="w-full bg-[#0F172A] text-white px-8 py-4 rounded-xl font-bold hover:bg-[#1E293B] transition-all shadow-lg flex items-center justify-center gap-3 group">
-                  Envoyer le message
-                  <Send className="h-5 w-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                </button>
-              </form>
+                  <div className="space-y-2">
+                    <label className="text-sm font-bold text-[#333333]">
+                      Message <span className="text-[#0088CC]">*</span>
+                    </label>
+                    <textarea 
+                      rows={8}
+                      required
+                      className="w-full bg-white border border-[#E5E7EB] rounded-md px-4 py-3 outline-none focus:ring-2 ring-[#0088CC]/20 focus:border-[#0088CC] transition-all resize-none shadow-sm"
+                    ></textarea>
+                  </div>
+
+                  <div className="pt-4">
+                    <button className="bg-[#0088CC] text-white px-10 py-4 rounded-md font-bold hover:bg-[#0077B3] transition-all shadow-[0_4px_0_rgb(0,90,140)] active:translate-y-[2px] active:shadow-none uppercase tracking-wider">
+                      Valider
+                    </button>
+                  </div>
+                </form>
+              </div>
             </div>
           </div>
         </div>
