@@ -22,11 +22,10 @@ export function Contact() {
     const data = Object.fromEntries(formData);
     
     // Web3Forms configuration
-    // You can get your access key from https://web3forms.com/
-    data.access_key = "0e86b2b7-8cc7-4e94-9134-8c838e146eb5"; // Temporal public key or user should replace it
+    data.access_key = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || "0b26ed92-9b5e-4395-bb82-006dec1f94a9";
     data.from_name = "Site Web Architecte Réseau";
     data.subject = `Nouveau message de ${data.nom}: ${data.objet}`;
-    data.to_email = "ma.jammaa@tlinkoperateur.com";
+    // data.to_email is not needed if the access_key is linked to the correct email
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
