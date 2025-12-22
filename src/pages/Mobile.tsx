@@ -15,7 +15,11 @@ import {
   CheckCircle2,
   Signal,
   CreditCard,
-  MessageSquare
+  MessageSquare,
+  Sparkles,
+  Layers,
+  PhoneCall,
+  Activity
 } from "lucide-react";
 
 export function Mobile() {
@@ -30,382 +34,395 @@ export function Mobile() {
             className="w-full h-full object-cover"
           />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0F172A]/95 via-[#0F172A]/85 to-[#2563EB]/40 z-[1]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#2DD4BF]/20 via-transparent to-transparent z-[1]" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#0F172A]/95 via-[#0F172A]/85 to-[#2563EB]/45 z-[1]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#2DD4BF]/25 via-transparent to-transparent z-[1]" />
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white to-transparent z-[2]" />
         
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl">
-            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 mb-6 animate-in fade-in duration-700">
-              <span className="w-2 h-2 bg-[#2DD4BF] rounded-full animate-pulse shadow-[0_0_8px_rgba(45,212,191,0.8)]"></span>
-              <span className="text-white/90 text-[14px] font-semibold tracking-wide uppercase">Performance & Flexibilité</span>
+            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-2 mb-6 animate-in fade-in duration-700">
+              <span className="w-2 h-2 bg-[#2DD4BF] rounded-full animate-pulse shadow-[0_0_10px_rgba(45,212,191,0.8)]"></span>
+              <span className="text-white font-semibold text-xs tracking-widest uppercase">Offre Mobile Entreprise</span>
             </div>
-            <h1 className="text-4xl md:text-5xl lg:text-7xl font-display font-extrabold text-white mb-6 leading-tight">
+            <h1 className="text-5xl md:text-6xl lg:text-8xl font-display font-black text-white mb-6 leading-[1.1]">
               Offre <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2DD4BF] to-[#2563EB]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2DD4BF] to-[#3B82F6]">
                 Mobile
               </span>
             </h1>
-            <p className="text-xl text-white/70 leading-relaxed max-w-2xl">
-              Mettez la mobilité au cœur de la collaboration avec des solutions connectées pensées pour l'efficacité des entreprises.
+            <p className="text-xl text-white/90 leading-relaxed max-w-2xl font-medium">
+              Mettez la mobilité au cœur de la collaboration avec des solutions connectées pensées pour l'agilité et la performance des entreprises modernes.
             </p>
-            <div className="mt-10">
-               <Link to="/contact" className="inline-flex items-center gap-2 bg-[#2DD4BF] text-[#0F172A] px-8 py-4 rounded-xl font-bold hover:scale-105 transition-all shadow-lg">
-                Demander un devis mobile
-                <ArrowUpRight className="h-4 w-4" />
+            <div className="mt-10 flex flex-wrap gap-6">
+               <Link to="/contact" className="inline-flex items-center gap-3 bg-[#2DD4BF] text-[#0F172A] px-10 py-5 rounded-2xl font-black hover:scale-105 transition-all shadow-2xl shadow-[#2DD4BF]/20 active:scale-95">
+                Consulter un expert mobile
+                <ArrowUpRight className="h-5 w-5" />
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2️⃣ Section – La mobilité au service de votre productivité (Dynamic Editorial Layout) */}
-      <section className="py-24 bg-white overflow-hidden">
+      {/* 2️⃣ Section – La mobilité au service de votre productivité (Dynamic editorial layout) */}
+      <section className="py-24 bg-white relative overflow-hidden">
         <div className="container mx-auto px-4">
-          <div className="flex flex-col lg:flex-row items-center gap-20">
-            <div className="w-full lg:w-1/2 space-y-8 relative">
-              <div className="inline-flex items-center gap-2 text-primary font-bold text-sm tracking-widest uppercase">
-                <MonitorSmartphone className="h-4 w-4" />
-                Mobilité d'entreprise
+          <div className="grid lg:grid-cols-12 gap-16 items-start">
+            <div className="lg:col-span-5 space-y-10">
+              <div className="space-y-4">
+                <div className="text-[#2DD4BF] font-black text-sm tracking-[0.3em] uppercase">Mobilité & Performance</div>
+                <h2 className="text-4xl md:text-5xl font-display font-extrabold text-[#0F172A] leading-tight">
+                  La productivité <br />
+                  <span className="text-[#2563EB] italic">où que vous soyez</span>
+                </h2>
               </div>
-              <h2 className="text-3xl md:text-5xl font-display font-bold text-slate-900 leading-tight">
-                Une productivité <span className="text-primary italic font-serif">sans frontières</span> ni limites
-              </h2>
-              <p className="text-slate-600 text-lg leading-relaxed">
-                Nos solutions de téléphonie mobile simplifient le quotidien de vos équipes. En proposant des outils de communication prêts à l'emploi, nous assurons une continuité d'activité totale, que vous soyez au bureau ou en déplacement.
-              </p>
               
-              <div className="space-y-6">
+              <div className="prose prose-lg text-slate-600 font-medium leading-relaxed">
+                <p>
+                  Nos solutions de téléphonie mobile clé en main sont conçues pour briser les barrières physiques de votre bureau. Nous assurons une continuité d'activité totale grâce à un déploiement rapide et une assistance sur mesure.
+                </p>
+                <p>
+                  Maîtrisez vos coûts en temps réel grâce à notre plateforme de gestion centralisée, offrant une visibilité granulaire sur l'ensemble de votre parc mobile.
+                </p>
+              </div>
+
+              <div className="grid gap-6">
                 {[
-                  { 
-                    title: "Solutions Clés-en-main", 
-                    desc: "Déploiement immédiat de vos lignes professionnelles sans complexité technique.",
-                    icon: <CheckCircle2 className="text-[#2DD4BF]" />
-                  },
-                  { 
-                    title: "Maîtrise des Coûts", 
-                    desc: "Pilotez l'intégralité de votre parc mobile via une plateforme de gestion dédiée et intuitive.",
-                    icon: <BarChart3 className="text-[#2DD4BF]" />
-                  }
+                  { title: "Déploiement Agile", desc: "Lignes prêtes à l'emploi pour une mise en service immédiate de vos collaborateurs.", icon: <Zap className="text-[#2DD4BF]" /> },
+                  { title: "Gestion 360°", desc: "Pilotage centralisé de votre flotte pour une optimisation constante de vos budgets.", icon: <BarChart3 className="text-[#2563EB]" /> }
                 ].map((item, i) => (
-                  <div key={i} className="flex gap-4 p-6 rounded-3xl bg-slate-50 border border-slate-100 items-start hover:shadow-md transition-shadow">
-                    <div className="mt-1">{item.icon}</div>
+                  <div key={i} className="flex gap-5 p-8 rounded-3xl bg-slate-50 border border-slate-100 hover:border-[#2DD4BF]/30 transition-colors group">
+                    <div className="w-12 h-12 rounded-2xl bg-white flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+                      {item.icon}
+                    </div>
                     <div>
-                      <h4 className="font-bold text-slate-900 mb-1">{item.title}</h4>
-                      <p className="text-slate-500 text-sm leading-relaxed italic">{item.desc}</p>
+                      <h4 className="font-bold text-[#0F172A] text-lg mb-1">{item.title}</h4>
+                      <p className="text-slate-500 text-sm italic">{item.desc}</p>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
-            
-            <div className="w-full lg:w-1/2 relative">
-              <div className="absolute -top-10 -right-10 w-64 h-64 bg-primary/10 rounded-full blur-[100px]" />
-              <div className="relative z-10 grid grid-cols-2 gap-4">
-                <div className="space-y-4 pt-12">
-                   <div className="rounded-[2.5rem] overflow-hidden shadow-2xl hover:scale-[1.02] transition-transform duration-500">
+
+            <div className="lg:col-span-7 relative pt-12">
+               <div className="relative z-10 grid grid-cols-2 gap-6 translate-x-4">
+                  <div className="space-y-6">
+                    <div className="rounded-[3rem] overflow-hidden shadow-2xl h-80 relative group">
                       <img 
-                        src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=2071&auto=format&fit=crop" 
-                        alt="Collaboration 1" 
-                        className="w-full h-64 object-cover"
+                        src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2070&auto=format&fit=crop" 
+                        alt="Meeting collaboration" 
+                        className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
                       />
-                   </div>
-                   <div className="bg-[#0F172A] p-8 rounded-[2.5rem] text-white">
-                      <p className="text-3xl font-bold text-[#2DD4BF] mb-2">100%</p>
-                      <p className="text-sm text-white/70 italic font-medium">Disponibilité garantie pour vos clients</p>
-                   </div>
-                </div>
-                <div className="space-y-4">
-                   <div className="bg-primary p-8 rounded-[2.5rem] text-white">
-                      <Zap className="h-8 w-8 mb-4 opacity-50" />
-                      <p className="text-xl font-bold leading-tight">Accompagnement Expert T-Link</p>
-                   </div>
-                   <div className="rounded-[2.5rem] overflow-hidden shadow-2xl hover:scale-[1.02] transition-transform duration-500">
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/80 to-transparent flex items-end p-8">
+                        <p className="text-white font-bold italic">Collaboration en transit</p>
+                      </div>
+                    </div>
+                    <div className="bg-[#0F172A] p-10 rounded-[3rem] text-white shadow-2xl border border-white/5">
+                      <div className="text-4xl font-black text-[#2DD4BF] mb-2">99.9%</div>
+                      <p className="text-sm text-white/60 font-medium">Disponibilité du réseau garantie pour vos communications vitales.</p>
+                    </div>
+                  </div>
+                  <div className="space-y-6 -translate-y-12">
+                    <div className="bg-[#2563EB] p-10 rounded-[3rem] text-white shadow-2xl flex flex-col justify-between h-64">
+                      <Layers className="h-10 w-10 text-white/30" />
+                      <p className="text-xl font-extrabold leading-tight">Infrastructure Cloud Hybride</p>
+                    </div>
+                    <div className="rounded-[3rem] overflow-hidden shadow-2xl h-96 relative group">
                       <img 
-                        src="https://images.unsplash.com/photo-1557804506-669a67965ba0?q=80&w=2074&auto=format&fit=crop" 
-                        alt="Collaboration 2" 
-                        className="w-full h-80 object-cover"
+                        src="https://images.unsplash.com/photo-1557804483-ef3ae72eba50?q=80&w=2074&auto=format&fit=crop" 
+                        alt="Office Professional" 
+                        className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
                       />
-                   </div>
-                </div>
-              </div>
+                      <div className="absolute inset-0 bg-[#2DD4BF]/10 group-hover:bg-transparent transition-colors" />
+                    </div>
+                  </div>
+               </div>
+               {/* Background decoration */}
+               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-[#2563EB]/5 blur-[120px] rounded-full -z-10" />
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3️⃣ Section – À chacun son forfait (Innovative Profiles Layout) */}
-      <section className="py-24 bg-slate-50">
-        <div className="container mx-auto px-4">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-3xl md:text-5xl font-display font-bold text-slate-900 mb-6">
-              À chacun son <span className="text-primary italic">profil de mobilité</span>
+      {/* 3️⃣ Section – À chacun son forfait (Innovative layouts) */}
+      <section className="py-32 bg-[#0F172A] text-white overflow-hidden relative">
+        <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-[#2563EB]/10 to-transparent pointer-events-none" />
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-3xl mb-20">
+            <h2 className="text-4xl md:text-6xl font-display font-black mb-8">
+              Des forfaits calibrés <br />
+              <span className="text-[#2DD4BF]">pour chaque profil</span>
             </h2>
-            <p className="text-slate-600 text-lg">
-              Du voyageur international au collaborateur sédentaire, nous avons l'offre qui s'adapte à votre consommation réelle.
+            <p className="text-xl text-white/60 italic leading-relaxed">
+              Nous cassons les modèles standards pour vous proposer des offres segmentées, du paiement à l'usage aux forfaits illimités internationaux.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid lg:grid-cols-3 gap-12">
             {[
               {
-                title: "Usage Occasionnel",
-                features: ["Paiement à l'usage", "4G incluse gratuitement", "Accès plateforme gestion"],
-                icon: <Smartphone />,
-                color: "bg-white"
+                title: "L'Essentiel Pro",
+                profile: "Collaborateurs Sédentaires",
+                features: ["Paiement à l'usage réel", "Voix HD inclusive", "Accès Data 4G sécurisé"],
+                icon: <Smartphone className="h-8 w-8 text-[#2DD4BF]" />,
+                className: "bg-white/5 border-white/10"
               },
               {
-                title: "Grand Consommateur",
-                features: ["Forfaits illimités", "Réseaux Premium au choix", "Convergence messagerie"],
-                icon: <Signal />,
-                color: "bg-slate-900",
-                isDark: true
+                title: "L'Illimité Business",
+                profile: "Équipes Mobiles",
+                features: ["Appels & Data illimités", "Réseau Premium N°1", "Convergence Fixe-Mobile"],
+                icon: <Signal className="h-8 w-8 text-[#2563EB]" />,
+                className: "bg-[#2563EB] border-[#2563EB] shadow-2xl scale-105 z-10",
+                isHighlight: true
               },
               {
-                title: "Voyageur Business",
-                features: ["Options internationales", "Zone 1 sans roaming", "Services innovants"],
-                icon: <Globe2 />,
-                color: "bg-white"
+                title: "L'International Connect",
+                profile: "Voyageurs Affaires",
+                features: ["Roaming Europe inclus", "Options Monde activables", "Support VIP 24/7"],
+                icon: <Globe2 className="h-8 w-8 text-[#2DD4BF]" />,
+                className: "bg-white/5 border-white/10"
               }
             ].map((card, i) => (
-              <div key={i} className={`p-10 rounded-[3rem] shadow-sm border border-slate-100 relative group overflow-hidden transition-all hover:-translate-y-2 hover:shadow-xl ${card.color} ${card.isDark ? 'text-white' : 'text-slate-900'}`}>
-                {card.isDark && (
-                   <div className="absolute top-0 right-0 p-8 opacity-10">
-                      <Network className="h-24 w-24" />
-                   </div>
-                )}
-                <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-8 ${card.isDark ? 'bg-white/10' : 'bg-primary/10'}`}>
-                  {React.cloneElement(card.icon as React.ReactElement, { className: `h-7 w-7 ${card.isDark ? 'text-[#2DD4BF]' : 'text-primary'}` })}
+              <div key={i} className={`p-12 rounded-[4rem] border transition-all hover:-translate-y-4 ${card.className}`}>
+                <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-10 ${card.isHighlight ? 'bg-white/20' : 'bg-white/5'}`}>
+                  {card.icon}
                 </div>
-                <h4 className="text-2xl font-bold mb-6">{card.title}</h4>
-                <ul className="space-y-4 mb-8">
+                <p className={`text-[10px] font-black uppercase tracking-[0.3em] mb-3 ${card.isHighlight ? 'text-white/70' : 'text-[#2DD4BF]'}`}>
+                  {card.profile}
+                </p>
+                <h3 className="text-3xl font-extrabold mb-8">{card.title}</h3>
+                <ul className="space-y-6 mb-12">
                   {card.features.map((feat, fi) => (
-                    <li key={fi} className="flex items-center gap-3">
-                      <div className={`w-1.5 h-1.5 rounded-full ${card.isDark ? 'bg-[#2DD4BF]' : 'bg-primary'}`} />
-                      <span className={`text-sm font-medium ${card.isDark ? 'text-white/70' : 'text-slate-600'}`}>{feat}</span>
+                    <li key={fi} className="flex items-center gap-4 text-sm font-medium italic">
+                      <div className={`w-1.5 h-1.5 rounded-full ${card.isHighlight ? 'bg-white' : 'bg-[#2DD4BF]'}`} />
+                      {feat}
                     </li>
                   ))}
                 </ul>
-                <div className="pt-4 border-t border-slate-100/10">
-                   <p className={`text-xs uppercase tracking-widest font-bold ${card.isDark ? 'text-white/40' : 'text-slate-400'}`}>Technologie Convergence</p>
-                </div>
+                <div className={`h-px w-full ${card.isHighlight ? 'bg-white/20' : 'bg-white/10'} mb-8`} />
+                <p className={`text-[11px] font-bold uppercase tracking-widest ${card.isHighlight ? 'text-white/60' : 'text-white/30'}`}>
+                  Compatibilité Unified Comms
+                </p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 4️⃣ Section – Changez d’opérateur sans contrainte (Visual Storytelling Layout) */}
-      <section className="py-24 bg-white relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-1/4 h-full bg-slate-50 -skew-x-12 translate-x-1/2" />
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div className="relative">
-               <div className="grid grid-cols-2 gap-6">
-                  <div className="space-y-6 pt-12">
-                     <div className="bg-gradient-to-br from-primary to-accent p-1 rounded-[2.5rem] shadow-xl">
-                        <div className="bg-white p-8 rounded-[2.3rem] text-center">
-                           <Repeat className="h-10 w-10 text-primary mx-auto mb-4" />
-                           <p className="font-bold text-slate-900">Portabilité Totale</p>
-                           <p className="text-xs text-slate-400 mt-2 italic whitespace-nowrap">Gardez votre numéro actuel</p>
+      {/* 4️⃣ Section – Changez d’opérateur sans contrainte (Visual storytelling layout) */}
+      <section className="py-32 bg-slate-50 relative overflow-hidden">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col lg:flex-row items-center gap-24">
+            <div className="w-full lg:w-1/2 relative order-2 lg:order-1">
+               <div className="relative group">
+                  <div className="absolute -inset-4 bg-gradient-to-r from-[#2DD4BF] to-[#2563EB] rounded-[4rem] blur-2xl opacity-10 group-hover:opacity-20 transition-opacity" />
+                  <div className="relative bg-white rounded-[4rem] shadow-2xl overflow-hidden border border-slate-100">
+                    <div className="p-12 md:p-16">
+                      <div className="flex justify-between items-start mb-12">
+                        <div className="space-y-2">
+                          <p className="text-4xl font-black text-[#0F172A] tracking-tighter">Portabilité</p>
+                          <p className="text-[#2DD4BF] font-bold italic">Continuité garantie</p>
                         </div>
-                     </div>
-                     <div className="rounded-[2.5rem] overflow-hidden h-64 shadow-2xl">
-                        <img 
-                          src="https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=2070&auto=format&fit=crop" 
-                          alt="Connectivity" 
-                          className="w-full h-full object-cover"
-                        />
-                     </div>
-                  </div>
-                  <div className="space-y-6">
-                     <div className="rounded-[2.5rem] overflow-hidden h-96 shadow-2xl">
-                        <img 
-                          src="https://images.unsplash.com/photo-1516321318423-f06f85e50dbb?q=80&w=2070&auto=format&fit=crop" 
-                          alt="Digital Work" 
-                          className="w-full h-full object-cover"
-                        />
-                     </div>
-                     <div className="bg-[#0F172A] p-8 rounded-[2.5rem] text-white flex items-center gap-4">
-                        <div className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center shrink-0">
-                           <Signal className="h-6 w-6 text-[#2DD4BF]" />
-                        </div>
-                        <div>
-                           <p className="font-bold">Réseau Mobile N°1*</p>
-                           <p className="text-xs text-white/50 italic">Qualité et stabilité premium</p>
-                        </div>
-                     </div>
+                        <Repeat className="h-10 w-10 text-slate-200" />
+                      </div>
+                      <div className="space-y-8">
+                        {[
+                          { step: "01", text: "Audit de votre parc actuel", color: "bg-[#2563EB]" },
+                          { step: "02", text: "Gestion de la portabilité RIO", color: "bg-[#2DD4BF]" },
+                          { step: "03", text: "Activation sans coupure", color: "bg-[#0F172A]" }
+                        ].map((s, i) => (
+                          <div key={i} className="flex items-center gap-6">
+                            <span className={`w-10 h-10 rounded-full ${s.color} text-white flex items-center justify-center font-black text-xs shrink-0`}>
+                              {s.step}
+                            </span>
+                            <span className="text-slate-700 font-bold text-lg italic">{s.text}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="bg-[#0F172A] p-12 flex items-center justify-between text-white">
+                      <div>
+                        <p className="text-2xl font-black text-[#2DD4BF]">-25%</p>
+                        <p className="text-[10px] uppercase font-bold tracking-widest text-white/50">Économie Moyenne</p>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-2xl font-black text-white">Zéro</p>
+                        <p className="text-[10px] uppercase font-bold tracking-widest text-white/50">Interruption de Service</p>
+                      </div>
+                    </div>
                   </div>
                </div>
             </div>
-            
-            <div className="lg:pl-10 space-y-8">
-              <div className="inline-flex items-center gap-2 bg-slate-100 rounded-full px-4 py-2 text-primary font-bold text-sm">
-                <Repeat className="h-4 w-4" />
-                TRANSITION FLUIDE
+
+            <div className="w-full lg:w-1/2 space-y-12 order-1 lg:order-2">
+              <div className="space-y-6">
+                <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#2DD4BF]/10 rounded-full text-[#2DD4BF] font-black text-xs tracking-widest uppercase">
+                  <Sparkles className="h-4 w-4" /> Migration Transparente
+                </div>
+                <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-black text-[#0F172A] leading-tight">
+                  Changez d'opérateur <br />
+                  <span className="text-[#2563EB]">en toute liberté</span>
+                </h2>
+                <p className="text-xl text-slate-600 font-medium leading-relaxed italic border-l-4 border-[#2DD4BF] pl-8">
+                  Ne laissez pas la complexité administrative freiner vos économies. Nous pilotons l'intégralité du transfert pour une transition invisible.
+                </p>
               </div>
-              <h2 className="text-3xl md:text-5xl font-display font-bold text-slate-900 leading-tight">
-                Changez d’opérateur <span className="text-primary italic font-serif">en toute sérénité</span>
-              </h2>
-              <p className="text-slate-600 text-lg leading-relaxed">
-                Ne laissez pas le changement de numéro freiner votre compétitivité. Avec T-Link, bénéficiez de forfaits uniformisés et de tarifs dégressifs tout en conservant vos numéros actuels via la portabilité.
-              </p>
-              
+
               <div className="grid sm:grid-cols-2 gap-8">
-                 <div className="space-y-2">
-                    <p className="text-3xl font-bold text-slate-900 tracking-tighter">+ de Gigas</p>
-                    <p className="text-sm font-medium text-slate-500 italic">De nouveaux gigas pour booster vos usages quotidiens.</p>
-                 </div>
-                 <div className="space-y-2">
-                    <p className="text-3xl font-bold text-[#2DD4BF] tracking-tighter">- d'euros</p>
-                    <p className="text-sm font-medium text-slate-500 italic">Optimisation tarifaire sur l'ensemble de votre parc.</p>
-                 </div>
-              </div>
-              
-              <div className="p-8 bg-slate-50 rounded-[2rem] border border-slate-100">
-                 <h4 className="font-bold text-slate-900 mb-4 flex items-center gap-2">
-                    <Sparkles className="h-5 w-5 text-accent" />
-                    Services Innovants Inclus
-                 </h4>
-                 <div className="grid grid-cols-2 gap-4">
-                    {["Messagerie Vocale Visuelle", "MMS Professionnels", "Partage de connexion", "Journal unifié"].map((s, i) => (
-                       <div key={i} className="flex items-center gap-2 text-sm text-slate-600 font-medium italic">
-                          <CheckCircle2 className="h-4 w-4 text-[#2DD4BF]" />
-                          {s}
-                       </div>
-                    ))}
-                 </div>
+                <div className="space-y-4">
+                  <div className="w-12 h-12 bg-white rounded-2xl shadow-lg flex items-center justify-center text-[#2DD4BF]">
+                    <CheckCircle2 className="h-6 w-6" />
+                  </div>
+                  <h4 className="font-bold text-[#0F172A] text-xl">Forfaits Uniformisés</h4>
+                  <p className="text-slate-500 text-sm leading-relaxed italic">Simplifiez la lecture de votre facturation avec des offres claires et constantes.</p>
+                </div>
+                <div className="space-y-4">
+                  <div className="w-12 h-12 bg-white rounded-2xl shadow-lg flex items-center justify-center text-[#2563EB]">
+                    <Activity className="h-6 w-6" />
+                  </div>
+                  <h4 className="font-bold text-[#0F172A] text-xl">Réseau Premium</h4>
+                  <p className="text-slate-500 text-sm leading-relaxed italic">Bénéficiez de la meilleure couverture nationale sur les infrastructures N°1 en France.</p>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 5️⃣ Section – Des forfaits qui s’adaptent à votre consommation (Modular Grid Layout) */}
-      <section className="py-24 bg-slate-900 text-white relative overflow-hidden">
-         {/* Decorative grid */}
-         <div className="absolute inset-0 opacity-5 pointer-events-none">
-            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-               <defs>
-                  <pattern id="gridMobile" width="40" height="40" patternUnits="userSpaceOnUse">
-                     <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" strokeWidth="0.5"/>
-                  </pattern>
-               </defs>
-               <rect width="100%" height="100%" fill="url(#gridMobile)" />
-            </svg>
-         </div>
+      {/* 5️⃣ Section – Des forfaits qui s’adaptent à votre consommation (Modular layout) */}
+      <section className="py-32 bg-white relative">
+        <div className="container mx-auto px-4">
+          <div className="text-center max-w-4xl mx-auto mb-20 space-y-6">
+            <h2 className="text-4xl md:text-6xl font-display font-black text-[#0F172A]">
+              La modularité <span className="text-[#2DD4BF]">au centre</span> de l'usage
+            </h2>
+            <p className="text-xl text-slate-500 font-medium italic">
+              Parce que chaque collaborateur a des besoins différents, nos forfaits se déclinent en profils d'usage ajustables.
+            </p>
+          </div>
 
-         <div className="container mx-auto px-4 relative z-10">
-            <div className="flex flex-col lg:flex-row gap-16 items-end mb-20">
-               <div className="lg:w-2/3">
-                  <h2 className="text-3xl md:text-5xl font-display font-bold mb-6">
-                     Une flexibilité totale <br /> <span className="text-[#2DD4BF]">selon vos usages</span>
-                  </h2>
-                  <p className="text-white/60 text-lg max-w-2xl leading-relaxed">
-                     Que vous soyez adepte de SMS/MMS, grand parleur ou utilisateur « Datavore », notre diversité de forfaits s'adapte précisément à la réalité de chaque collaborateur.
-                  </p>
-               </div>
-               <div className="lg:w-1/3 text-right">
-                  <div className="inline-flex flex-col items-end">
-                     <div className="text-5xl font-black text-white/5 uppercase italic leading-none">Usage</div>
-                     <div className="text-3xl font-bold text-[#2DD4BF]">Sur-mesure</div>
-                  </div>
-               </div>
-            </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              { 
+                label: "Communication", 
+                title: "Voix Illimitée", 
+                desc: "Parlez sans contrainte dans toute la Zone 1. Idéal pour les équipes commerciales.", 
+                icon: <PhoneCall className="h-4 w-4" />,
+                height: "h-auto"
+              },
+              { 
+                label: "Mobilité Data", 
+                title: "Data 4G/5G+", 
+                desc: "Des enveloppes de 1Go à l'illimité pour vos besoins Datavores.", 
+                icon: <Signal className="h-4 w-4" />,
+                bg: "bg-[#0F172A]",
+                textColor: "text-white",
+                accentColor: "text-[#2DD4BF]",
+                height: "md:translate-y-8"
+              },
+              { 
+                label: "Roaming", 
+                title: "Sans Roaming Europe", 
+                desc: "Utilisez votre forfait en Europe comme si vous étiez au bureau, sans surprise.", 
+                icon: <Globe2 className="h-4 w-4" />,
+                height: "h-auto"
+              },
+              { 
+                label: "Service", 
+                title: "Usage à la carte", 
+                desc: "Ajustez vos options (MMS, MVV, Tethering) selon les besoins réels de chaque ligne.", 
+                icon: <MessageSquare className="h-4 w-4" />,
+                bg: "bg-[#2563EB]",
+                textColor: "text-white",
+                accentColor: "text-white/40",
+                height: "md:translate-y-8"
+              }
+            ].map((box, i) => (
+              <div 
+                key={i} 
+                className={`p-10 rounded-[3.5rem] border border-slate-100 shadow-sm transition-all hover:scale-[1.02] hover:shadow-xl flex flex-col justify-between ${box.bg || 'bg-slate-50'} ${box.textColor || 'text-[#0F172A]'} ${box.height}`}
+              >
+                <div>
+                   <div className={`w-10 h-10 rounded-full flex items-center justify-center mb-10 ${box.bg ? 'bg-white/10' : 'bg-white shadow-sm'}`}>
+                    <div className={box.accentColor || 'text-[#2563EB]'}>{box.icon}</div>
+                   </div>
+                   <p className={`text-[9px] font-black uppercase tracking-[0.3em] mb-4 ${box.accentColor || 'text-slate-400'}`}>
+                    Usage {box.label}
+                   </p>
+                   <h4 className="text-2xl font-black mb-6">{box.title}</h4>
+                </div>
+                <p className={`text-sm leading-relaxed italic ${box.textColor === 'text-white' ? 'text-white/60' : 'text-slate-500'}`}>
+                  {box.desc}
+                </p>
+              </div>
+            ))}
+          </div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-               {[
-                  { 
-                    label: "Communication", 
-                    title: "Voix Illimitée", 
-                    desc: "Appels sans compter en Zone 1* pour vos équipes mobiles.",
-                    icon: <Users2 />,
-                    color: "bg-white/5 border-white/10"
-                  },
-                  { 
-                    label: "Data", 
-                    title: "Forfait Datavore", 
-                    desc: "Restez connecté partout avec une enveloppe data généreuse.",
-                    icon: <Zap />,
-                    color: "bg-primary border-primary/20",
-                    isHighlight: true
-                  },
-                  { 
-                    label: "Roaming", 
-                    title: "Europe Zone 1", 
-                    desc: "Communiquez en Europe sans surcoût ni hors-forfait inattendu.",
-                    icon: <Globe2 />,
-                    color: "bg-white/5 border-white/10"
-                  },
-                  { 
-                    label: "Média", 
-                    title: "SMS/MMS Pro", 
-                    desc: "L'essentiel de la messagerie instantanée pour vos parcs.",
-                    icon: <MessageSquare />,
-                    color: "bg-white/5 border-white/10"
-                  }
-               ].map((box, i) => (
-                  <div key={i} className={`p-8 rounded-[2.5rem] border backdrop-blur-sm transition-all hover:-translate-y-2 hover:bg-white/10 ${box.color}`}>
-                     <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-6 ${box.isHighlight ? 'bg-white/20' : 'bg-white/5'}`}>
-                        {React.cloneElement(box.icon as React.ReactElement, { className: "h-6 w-6 text-[#2DD4BF]" })}
-                     </div>
-                     <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40 mb-2">{box.label}</p>
-                     <h4 className="text-xl font-bold mb-3">{box.title}</h4>
-                     <p className="text-sm text-white/50 italic leading-relaxed">{box.desc}</p>
-                  </div>
-               ))}
-            </div>
-
-            <div className="mt-16 bg-[#2DD4BF]/5 border border-[#2DD4BF]/10 rounded-[3rem] p-10 flex flex-col md:flex-row items-center justify-between gap-8">
-               <div className="flex items-center gap-6">
-                  <div className="w-16 h-16 rounded-full bg-[#2DD4BF]/20 flex items-center justify-center shrink-0">
-                     <CreditCard className="h-8 w-8 text-[#2DD4BF]" />
+          <div className="mt-32 max-w-5xl mx-auto">
+            <div className="bg-[#0F172A] p-10 md:p-16 rounded-[4rem] text-white flex flex-col md:flex-row items-center justify-between gap-12 shadow-2xl relative overflow-hidden">
+               <div className="absolute top-0 right-0 w-64 h-64 bg-[#2DD4BF]/20 blur-[100px] -z-1" />
+               <div className="flex gap-8 items-center">
+                  <div className="w-20 h-20 rounded-[2rem] bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
+                    <CreditCard className="h-10 w-10 text-[#2DD4BF]" />
                   </div>
                   <div>
-                     <h5 className="text-xl font-bold">Pas de frais cachés</h5>
-                     <p className="text-white/40 italic">Une facturation transparente et une visibilité directe sur vos consommations.</p>
+                    <h5 className="text-2xl font-black mb-2">Transparence Totale</h5>
+                    <p className="text-white/50 italic leading-relaxed">Facturation simplifiée et uniformisée. Fini les frais cachés et les hors-forfaits imprévus.</p>
                   </div>
                </div>
-               <Link to="/contact" className="px-8 py-4 bg-white text-slate-900 rounded-2xl font-bold hover:scale-105 transition-all shadow-xl">
-                  Analyser mon parc mobile
+               <Link to="/contact" className="bg-white text-[#0F172A] px-10 py-5 rounded-2xl font-black hover:scale-105 transition-all shadow-xl whitespace-nowrap active:scale-95">
+                  Analyser ma facture
                </Link>
             </div>
-         </div>
+          </div>
+        </div>
       </section>
 
       {/* 6️⃣ Final Call to Action */}
-      <section className="py-24 bg-white relative overflow-hidden">
+      <section className="py-32 bg-white relative overflow-hidden">
         <div className="container mx-auto px-4 relative z-10">
-          <div className="bg-[#0F172A] rounded-[4rem] p-12 md:p-20 relative overflow-hidden shadow-2xl">
-            {/* Background design */}
-            <div className="absolute top-0 right-0 w-1/2 h-full opacity-10 pointer-events-none">
-               <div className="absolute top-0 right-0 w-96 h-96 bg-primary blur-[150px]" />
-               <div className="absolute bottom-0 left-0 w-96 h-96 bg-accent blur-[150px]" />
+          <div className="relative rounded-[4rem] overflow-hidden bg-[#0F172A] group">
+            <div className="absolute inset-0">
+              <img 
+                src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop" 
+                alt="Infrastructure network" 
+                className="w-full h-full object-cover opacity-20 scale-105 group-hover:scale-100 transition-transform duration-1000"
+              />
+              <div className="absolute inset-0 bg-gradient-to-br from-[#0F172A] via-[#0F172A]/90 to-transparent" />
             </div>
 
-            <div className="max-w-3xl relative z-10">
-              <h2 className="text-3xl md:text-5xl lg:text-6xl font-display font-bold text-white mb-8 leading-[1.1]">
-                Une offre mobile pensée pour la <span className="text-[#2DD4BF]">performance</span> des entreprises
-              </h2>
-              <p className="text-white/70 text-lg mb-12 leading-relaxed">
-                Contactez notre équipe commerciale pour trouver l’offre qui correspond précisément à vos besoins de connectivité et de mobilité.
-              </p>
-              
-              <div className="flex flex-wrap gap-8 items-center">
-                 <Link to="/contact" className="bg-[#2DD4BF] text-[#0F172A] px-10 py-5 rounded-2xl font-bold hover:scale-105 transition-all shadow-xl shadow-[#2DD4BF]/10">
-                  Contacter un expert mobile
-                 </Link>
-                 
-                 <div className="flex items-center gap-4 group">
-                    <div className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center group-hover:border-white/20 transition-colors">
-                       <ShieldCheck className="h-5 w-5 text-[#2DD4BF]" />
+            <div className="relative z-10 p-12 md:p-24 lg:p-32 flex flex-col lg:flex-row items-center justify-between gap-16">
+               <div className="max-w-2xl">
+                  <h2 className="text-4xl md:text-6xl font-display font-black text-white mb-10 leading-[1.1]">
+                    Une offre mobile <br />
+                    <span className="text-[#2DD4BF]">pensée pour la performance</span>
+                  </h2>
+                  <p className="text-xl text-white/70 italic leading-relaxed mb-12">
+                    Prenez contact avec un expert pour auditer vos besoins et bâtir ensemble une offre sur mesure, adaptée à la réalité de votre entreprise.
+                  </p>
+                  <div className="flex flex-wrap gap-10">
+                    <Link to="/contact" className="bg-[#2DD4BF] text-[#0F172A] px-12 py-6 rounded-2xl font-black hover:scale-105 transition-all shadow-2xl shadow-[#2DD4BF]/20 active:scale-95">
+                      Contacter un expert mobile
+                    </Link>
+                    <div className="flex items-center gap-5">
+                      <div className="w-14 h-14 rounded-full border border-white/20 flex items-center justify-center">
+                        <ShieldCheck className="h-6 w-6 text-[#2DD4BF]" />
+                      </div>
+                      <div className="text-left">
+                         <p className="text-[10px] font-black uppercase tracking-widest text-white/40 mb-1">Architecte Réseau</p>
+                         <p className="text-white font-bold italic">Solutions Certifiées</p>
+                      </div>
                     </div>
-                    <div>
-                       <p className="text-xs text-white/40 font-bold uppercase tracking-widest">Solutions Certifiées</p>
-                       <p className="text-white font-bold italic">Réseaux Premium Professionnels</p>
-                    </div>
-                 </div>
-              </div>
+                  </div>
+               </div>
+               
+               <div className="relative hidden lg:block">
+                  <div className="w-80 h-80 rounded-full border border-white/5 flex items-center justify-center relative">
+                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-[#2DD4BF]/20 to-transparent blur-3xl animate-pulse" />
+                     <div className="w-64 h-64 rounded-full border border-white/10 flex items-center justify-center">
+                        <MonitorSmartphone className="h-24 w-24 text-white/10 animate-float" />
+                     </div>
+                  </div>
+               </div>
             </div>
           </div>
         </div>
