@@ -12,17 +12,26 @@ export function Contact() {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 bg-[#0F172A] overflow-hidden">
-        <div className="absolute inset-0 opacity-20">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-[#2DD4BF] blur-[150px] rounded-full" />
+      <section className="relative pt-32 pb-20 overflow-hidden min-h-[50vh] flex items-center -mt-20">
+        <div className="absolute inset-0 z-0">
+          <img 
+            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80" 
+            alt="Contact Background" 
+            className="w-full h-full object-cover"
+          />
         </div>
+        <div className="absolute inset-0 bg-gradient-to-br from-[#0F172A]/95 via-[#0F172A]/85 to-[#2563EB]/40 z-[1]" />
         
         <div className="container mx-auto px-4 relative z-10 text-center">
-          <h1 className="text-5xl md:text-6xl font-display font-black text-white mb-6">
-            Contactez-<span className="text-[#2DD4BF]">nous</span>
+          <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 mb-6">
+            <span className="w-2 h-2 bg-[#2DD4BF] rounded-full animate-pulse shadow-[0_0_8px_rgba(45,212,191,0.8)]"></span>
+            <span className="text-white/90 text-[14px] font-semibold tracking-wide">ASSISTANCE & CONSEIL</span>
+          </div>
+          <h1 className="text-5xl md:text-7xl font-display font-black text-white mb-6">
+            Contactez-<span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2DD4BF] to-[#2563EB]">nous</span>
           </h1>
-          <p className="text-xl text-white/70 max-w-2xl mx-auto font-medium">
-            Une question ? Un projet ? Nos experts sont à votre disposition pour vous accompagner.
+          <p className="text-xl text-white/70 max-w-2xl mx-auto font-medium leading-relaxed">
+            Une question ? Un projet ? Nos experts sont à votre disposition pour vous accompagner dans votre transformation numérique.
           </p>
         </div>
       </section>
