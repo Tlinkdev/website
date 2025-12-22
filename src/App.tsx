@@ -3,6 +3,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Security from "./pages/Security";
 import Index from "./pages/Index";
 import TelephonieOverview from "./pages/TelephonieOverview";
 import VoipSip from "./pages/VoipSip";
@@ -41,7 +42,7 @@ const App = () => (
           <Route path="/offres/equipements/pbx-standard" element={<PbxStandard />} />
             <Route path="/offres/equipements/centre-appel" element={<CentreAppel />} />
           <Route path="/offres/equipements/sante" element={<PlaceholderPage />} />
-          <Route path="/offres/equipements/securite" element={<PlaceholderPage />} />
+            <Route path="/offres/equipements/securite" element={<Security />} />
           <Route path="/offres/mobile" element={<PlaceholderPage />} />
           
           {/* Solutions */}
