@@ -76,7 +76,7 @@ const Header = () => {
       ],
     },
     { title: "Formation", href: "#" },
-    { title: "Support", href: "#" },
+    { title: "Support", href: "https://support.tlinkoperateur.com/support/" },
   ];
 
   return (

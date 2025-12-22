@@ -1,276 +1,299 @@
 import React from "react";
 import { Layout } from "@/components/layout/Layout";
-import { Link } from "react-router-dom";
 import { 
-  BarChart3, 
-  Headset, 
-  Settings, 
+  Headphones, 
+  LineChart, 
   Users, 
+  Cpu, 
+  CheckCircle2, 
+  Calendar, 
+  Monitor, 
+  Smartphone, 
+  Clock, 
   Zap,
-  Globe,
-  Monitor,
-  CheckCircle2,
-  ArrowUpRight,
-  MessageSquare,
-  Clock,
-  PhoneCall,
-  Laptop,
-  Server,
-  Cloud,
-  LayoutGrid
+  ArrowRight,
+  Database,
+  ExternalLink
 } from "lucide-react";
-
-function StatCard({ icon, value, label }: { icon: React.ReactNode, value: string, label: string }) {
-  return (
-    <div className="bg-white/5 border border-white/5 p-6 rounded-3xl hover:bg-white/10 transition-colors">
-      <div className="text-primary mb-3">
-        {React.cloneElement(icon as React.ReactElement, { size: 24 })}
-      </div>
-      <div className="text-3xl font-black text-white mb-1">{value}</div>
-      <div className="text-xs font-bold text-white/40 uppercase tracking-widest">{label}</div>
-    </div>
-  );
-}
-
-const feature = {
-  CyberCard: ({ icon, title, description, tag }: { icon: React.ReactNode, title: string, description: string, tag: string }) => (
-    <div className="group relative p-10 bg-white/5 border border-white/10 rounded-[2.5rem] hover:bg-white/[0.08] transition-all duration-500 overflow-hidden">
-      <div className="absolute top-0 right-0 p-6 text-[10px] font-black text-primary uppercase tracking-[0.2em] opacity-40 group-hover:opacity-100 transition-opacity">
-        {tag}
-      </div>
-      <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center text-primary mb-10 group-hover:scale-110 transition-transform duration-500">
-        {React.cloneElement(icon as React.ReactElement, { size: 32 })}
-      </div>
-      <h3 className="text-2xl font-black text-white mb-4 tracking-tight">{title}</h3>
-      <p className="text-slate-400 leading-relaxed text-sm">{description}</p>
-      
-      <div className="mt-10 flex items-center text-white/40 group-hover:text-primary transition-colors text-xs font-black uppercase tracking-widest gap-2">
-        En savoir plus <ArrowUpRight size={14} />
-      </div>
-      
-      {/* Glow Effect */}
-      <div className="absolute -bottom-20 -right-20 w-40 h-40 bg-primary/10 blur-[60px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
-    </div>
-  )
-};
-
-function FeatureRow({ number, title, desc }: { number: string, title: string, desc: string }) {
-  return (
-    <div className="group flex items-start gap-8 py-8 border-b border-slate-100 hover:border-primary transition-colors cursor-default">
-      <span className="text-slate-200 font-display font-black text-4xl group-hover:text-primary transition-colors leading-none">{number}</span>
-      <div>
-        <h4 className="text-xl font-black text-slate-900 mb-1">{title}</h4>
-        <p className="text-slate-500 text-sm">{desc}</p>
-      </div>
-    </div>
-  );
-}
+import heroImg from "../assets/pages/telephonie-overview/hero.jpg";
 
 export function CentreAppel() {
   return (
     <Layout>
-      {/* Hero Section - Nouveau Design Immersif */}
-      <section className="relative min-h-screen flex items-center pt-20 overflow-hidden bg-[#0A0F1D]">
-        {/* Cercles de fond décoratifs */}
-        <div className="absolute top-[-10%] left-[-5%] w-[40%] h-[40%] bg-primary/20 rounded-full blur-[120px] animate-pulse" />
-        <div className="absolute bottom-[5%] right-[-5%] w-[30%] h-[30%] bg-accent/20 rounded-full blur-[100px]" />
+      {/* Hero Section */}
+      <section className="relative pt-32 pb-16 bg-slate-900 overflow-hidden min-h-[40vh] flex items-center -mt-20">
+        <div 
+          className="absolute inset-0 z-0"
+          style={{
+            backgroundImage: `url(${heroImg})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center'
+          }}
+        />
+        <div className="absolute inset-0 bg-slate-900/80 z-[1]" />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white to-transparent z-[2]" />
         
         <div className="container mx-auto px-4 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-8">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
-                </span>
-                <span className="text-xs font-bold text-white/90 uppercase tracking-[0.2em]">Solution Nouvelle Génération</span>
-              </div>
-              
-              <h1 className="text-5xl md:text-7xl font-display font-black text-white leading-[1.1]">
-                L'excellence du <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-primary animate-gradient-x">
-                  Centre d'Appel
-                </span>
-              </h1>
-              
-              <p className="text-xl text-slate-400 leading-relaxed max-w-xl">
-                Propulsez votre service client dans une nouvelle dimension avec <span className="text-white font-bold">T-LINK CALL</span>. Une plateforme intelligente, modulaire et ultra-performante.
-              </p>
+          <div className="max-w-4xl">
+            <div className="inline-flex items-center gap-2 bg-primary/20 text-primary-foreground px-4 py-2 rounded-full text-sm font-bold mb-6 backdrop-blur-md border border-primary/30">
+              <Headphones className="h-4 w-4" />
+              SOLUTIONS SUR MESURE
+            </div>
+            <h1 className="text-4xl md:text-5xl lg:text-7xl font-display font-bold text-white mb-6 leading-tight">
+              Centre d'Appel <span className="text-accent">&</span> Services Externalisés
+            </h1>
+            <p className="text-lg md:text-xl text-white/80 leading-relaxed max-w-2xl">
+              Propulsez votre productivité avec T-LINK CALL, la solution conçue pour l'excellence opérationnelle et la satisfaction client.
+            </p>
+          </div>
+        </div>
+      </section>
 
-              <div className="flex flex-wrap gap-4 pt-4">
-                <Link to="/contact" className="px-8 py-4 bg-primary text-slate-900 rounded-2xl font-black hover:bg-accent transition-all hover:scale-105 shadow-lg shadow-primary/25">
-                  Lancer mon projet
-                </Link>
-                <div className="flex -space-x-3">
-                  {[1, 2, 3, 4].map((i) => (
-                    <div key={i} className="w-12 h-12 rounded-full border-2 border-[#0A0F1D] overflow-hidden bg-slate-800">
-                      <img src={`https://i.pravatar.cc/150?u=${i+10}`} alt="User" />
-                    </div>
-                  ))}
-                  <div className="w-12 h-12 rounded-full border-2 border-[#0A0F1D] bg-slate-800 flex items-center justify-center text-[10px] text-white font-bold">
-                    +500
+      {/* Main Intro Section */}
+      <section className="py-24 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div>
+              <h2 className="text-3xl md:text-4xl font-display font-bold text-slate-900 mb-8">
+                T-LINK CALL : Une productivité hors normes
+              </h2>
+              <p className="text-slate-600 text-lg leading-relaxed mb-8">
+                Étudiés pour prendre en compte un maximum de facteurs d'efficacité, les centres d'appels déployés par T-LINK répondent à toutes les exigences techniques contemporaines. Bénéficiez d'une modularité exceptionnelle pour s'adapter au mieux à votre organisation interne.
+              </p>
+              
+              <div className="grid sm:grid-cols-2 gap-6">
+                <div className="p-6 rounded-2xl bg-slate-50 border border-slate-100">
+                  <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                    <LineChart className="h-6 w-6 text-primary" />
                   </div>
+                  <h3 className="font-bold text-slate-900 mb-2">Pour l'entreprise</h3>
+                  <ul className="space-y-2 text-sm text-slate-600">
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-accent mt-0.5 flex-shrink-0" />
+                      Augmentation du volume traité
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-accent mt-0.5 flex-shrink-0" />
+                      Meilleure fidélisation client
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-accent mt-0.5 flex-shrink-0" />
+                      Performance accrue
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="p-6 rounded-2xl bg-slate-50 border border-slate-100">
+                  <div className="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center mb-4">
+                    <Users className="h-6 w-6 text-accent" />
+                  </div>
+                  <h3 className="font-bold text-slate-900 mb-2">Pour vos collaborateurs</h3>
+                  <ul className="space-y-2 text-sm text-slate-600">
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+                      Meilleur confort de travail
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+                      Statistiques en temps réel
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+                      Outils collaboratifs avancés
+                    </li>
+                  </ul>
                 </div>
               </div>
             </div>
-
-            <div className="relative lg:block hidden">
-              <div className="relative z-10 bg-gradient-to-br from-white/10 to-white/5 p-8 rounded-[40px] border border-white/10 backdrop-blur-xl shadow-2xl">
-                <div className="grid grid-cols-2 gap-4">
-                  <StatCard icon={<Clock />} value="99.9%" label="Disponibilité" />
-                  <StatCard icon={<Zap />} value="-40%" label="Temps d'attente" />
-                  <div className="col-span-2 bg-white/5 p-6 rounded-3xl border border-white/5">
-                    <div className="flex justify-between items-end mb-4">
-                      <div className="text-sm font-bold text-white/60">Taux de résolution</div>
-                      <div className="text-2xl font-black text-accent">94%</div>
-                    </div>
-                    <div className="h-2 bg-white/10 rounded-full overflow-hidden">
-                      <div className="h-full bg-accent w-[94%]" />
-                    </div>
+            
+            <div className="relative">
+              <div className="absolute -inset-4 bg-accent/10 rounded-3xl blur-2xl opacity-50" />
+              <div className="relative bg-slate-900 rounded-3xl p-8 shadow-2xl overflow-hidden group">
+                <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-110 transition-transform duration-500">
+                  <Headphones className="w-48 h-48 text-white" />
+                </div>
+                <div className="relative z-10">
+                  <div className="text-accent font-bold mb-4 flex items-center gap-2">
+                    <Zap className="h-5 w-5 fill-accent" />
+                    PERFORMANCE HUB
                   </div>
+                  <h3 className="text-2xl font-bold text-white mb-6">Gestion du temps d'attente & modularité</h3>
+                  <div className="space-y-4">
+                    {[
+                      "Répartition automatique des appels (ACD)",
+                      "Files d'attente personnalisées",
+                      "Supervision en direct",
+                      "Rapports détaillés d'activité"
+                    ].map((item, i) => (
+                      <div key={i} className="flex items-center gap-3 text-white/70">
+                        <div className="w-1.5 h-1.5 rounded-full bg-accent" />
+                        {item}
+                      </div>
+                    ))}
+                  </div>
+                  <button className="mt-8 flex items-center gap-2 text-white font-bold hover:text-accent transition-colors">
+                    En savoir plus <ArrowRight className="h-4 w-4" />
+                  </button>
                 </div>
               </div>
-              {/* Éléments flottants */}
-              <div className="absolute -top-6 -right-6 w-24 h-24 bg-primary rounded-3xl rotate-12 -z-10 animate-bounce-slow" />
-              <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-accent/20 rounded-full blur-2xl -z-10" />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Section Services - Design Futuriste & Interactif */}
-      <section className="py-32 bg-[#0A0F1D] relative overflow-hidden border-t border-white/5">
+      {/* CTI Section */}
+      <section className="py-24 bg-slate-50 relative overflow-hidden">
         <div className="container mx-auto px-4">
-          <div className="flex flex-col items-center text-center mb-24">
-            <div className="text-primary font-black uppercase tracking-[0.3em] text-sm mb-4">Infrastructure Mondiale</div>
-            <h2 className="text-4xl md:text-6xl font-display font-black text-white mb-8">
-              Une technologie <span className="text-primary tracking-tighter">sans compromis</span>
+          <div className="max-w-3xl mx-auto text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-slate-900 mb-6">
+              Couplage Informatique / Téléphonie (CTI)
             </h2>
-            <p className="text-slate-400 max-w-2xl text-lg">
-              Une architecture hybride qui fusionne la puissance du hardware et la flexibilité du cloud pour une fiabilité infaillible.
+            <p className="text-slate-600 text-lg">
+              Fusionnez vos systèmes d'information et de communication pour un gain de temps et une satisfaction client inégalée.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <feature.CyberCard 
-              icon={<Server />}
-              title="CTI Avancé"
-              description="Couplage Informatique-Téléphonie pour une synchronisation parfaite avec vos outils métiers (Salesforce, Zendesk, Hubspot)."
-              tag="Synchronisation"
-            />
-            <feature.CyberCard 
-              icon={<Cloud />}
-              title="Full Cloud"
-              description="Déployez vos agents en quelques minutes, n'importe où dans le monde, sans infrastructure physique locale."
-              tag="Mobilité"
-            />
-            <feature.CyberCard 
-              icon={<Headset />}
-              title="Conciergerie"
-              description="Externalisez votre accueil avec élégance via nos pôles de télé-secrétariat haut de gamme basés en France."
-              tag="Premium"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Section Fonctionnalités - High-Tech Flow */}
-      <section className="py-40 bg-white group">
-        <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-20 items-center">
-            <div className="space-y-12">
-              <div className="space-y-4">
-                <h3 className="text-primary font-black text-xl flex items-center gap-3">
-                  <div className="w-10 h-[2px] bg-primary" />
-                  Performance Analytique
-                </h3>
-                <h2 className="text-5xl md:text-7xl font-display font-black text-slate-900 leading-[0.9]">
-                  L'intelligence <br />au service de <br />vos appels.
-                </h2>
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="bg-white p-8 rounded-3xl border border-slate-100 hover:shadow-xl transition-all group">
+              <div className="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-blue-500 transition-colors">
+                <Database className="h-7 w-7 text-blue-500 group-hover:text-white transition-colors" />
               </div>
-
-              <div className="grid gap-8">
-                <FeatureRow 
-                  number="01"
-                  title="Remontée CRM"
-                  desc="Identifiez vos clients avant même de décrocher grâce à l'intégration profonde."
-                />
-                <FeatureRow 
-                  number="02"
-                  title="Supervision Live"
-                  desc="Pilotez vos flux d'appels et coachez vos agents en temps réel depuis votre Dashboard."
-                />
-                <FeatureRow 
-                  number="03"
-                  title="Post-Appel IA"
-                  desc="Transcription automatique et analyse de sentiment pour chaque interaction."
-                />
-              </div>
-            </div>
-
-            <div className="relative p-8 lg:p-16 bg-slate-50 rounded-[4rem] border border-slate-100 overflow-hidden">
-               <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-bl-[100%] z-0" />
-               <div className="relative z-10 space-y-8">
-                  <div className="bg-white p-8 rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 transform -rotate-2 hover:rotate-0 transition-transform duration-500">
-                    <div className="flex items-center gap-4 mb-6">
-                      <div className="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-white font-black">JS</div>
-                      <div>
-                        <div className="font-black text-slate-900 leading-none">Jean-Sébastien</div>
-                        <div className="text-xs text-slate-400 font-bold">Appel entrant • Support VIP</div>
-                      </div>
-                    </div>
-                    <div className="space-y-3">
-                      <div className="h-2 bg-slate-100 rounded-full w-full" />
-                      <div className="h-2 bg-slate-100 rounded-full w-3/4" />
-                      <div className="pt-4 flex justify-between">
-                        <div className="text-[10px] font-black uppercase text-primary">Contrat Platinum</div>
-                        <div className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Délai: 04s</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="bg-[#0A0F1D] p-8 rounded-3xl shadow-2xl transform translate-x-8 -rotate-2 group-hover:translate-x-0 transition-transform duration-700">
-                    <div className="flex justify-between items-center mb-6">
-                       <span className="text-white font-black text-sm">Dashboard Supervision</span>
-                       <div className="flex gap-1">
-                          <div className="w-1 h-3 bg-primary animate-pulse" />
-                          <div className="w-1 h-5 bg-primary animate-pulse delay-75" />
-                          <div className="w-1 h-2 bg-primary animate-pulse delay-150" />
-                       </div>
-                    </div>
-                    <div className="grid grid-cols-2 gap-4">
-                       <div className="text-white/40 text-[10px] font-bold uppercase tracking-widest">Temps moyen</div>
-                       <div className="text-white/40 text-[10px] font-bold uppercase tracking-widest text-right italic">En direct</div>
-                       <div className="text-3xl font-black text-white col-span-2">02:45 <span className="text-accent text-sm underline select-none mx-2">min</span></div>
-                    </div>
-                  </div>
-               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Section CTA - Minimalist & High Contrast */}
-      <section className="py-0">
-        <div className="container mx-auto px-4">
-          <div className="bg-primary pt-24 pb-32 px-8 rounded-t-[4rem] text-center">
-            <div className="max-w-4xl mx-auto space-y-12">
-              <h2 className="text-5xl md:text-8xl font-display font-black text-slate-900 leading-[0.9]">
-                Rejoignez le <br />futur du call.
-              </h2>
-              <p className="text-2xl text-slate-900/60 font-medium">
-                Installation rapide. Performance immédiate. Satisfaction garantie.
+              <h3 className="text-xl font-bold text-slate-900 mb-4">Intégration Data</h3>
+              <p className="text-slate-600">
+                Compatible LDAP, bases de données standard ou développements spécifiques. Couplage direct à vos fichiers contacts.
               </p>
-              <div className="flex flex-col md:flex-row justify-center items-center gap-8 pt-6">
-                <Link to="/contact" className="px-12 py-6 bg-slate-900 text-white rounded-2xl font-black text-xl hover:scale-105 transition-transform hover:shadow-2xl shadow-slate-900/40">
-                  Parler à un expert
-                </Link>
-                <div className="text-slate-900">
-                   <div className="text-xs font-black uppercase tracking-widest opacity-50 mb-1">Assistance prioritaire</div>
-                   <div className="text-3xl font-black">01 02 03 04 05</div>
+            </div>
+
+            <div className="bg-white p-8 rounded-3xl border border-slate-100 hover:shadow-xl transition-all group">
+              <div className="w-14 h-14 bg-purple-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-purple-500 transition-colors">
+                <Monitor className="h-7 w-7 text-purple-500 group-hover:text-white transition-colors" />
+              </div>
+              <h3 className="text-xl font-bold text-slate-900 mb-4">Remontée de Fiche</h3>
+              <p className="text-slate-600">
+                Gestion instantanée : la fiche client s'affiche automatiquement à l'écran lors de la réception d'un appel.
+              </p>
+            </div>
+
+            <div className="bg-white p-8 rounded-3xl border border-slate-100 hover:shadow-xl transition-all group">
+              <div className="w-14 h-14 bg-emerald-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-emerald-500 transition-colors">
+                <Zap className="h-7 w-7 text-emerald-500 group-hover:text-white transition-colors" />
+              </div>
+              <h3 className="text-xl font-bold text-slate-900 mb-4">Click-to-Call</h3>
+              <p className="text-slate-600">
+                Appels en un clic depuis n'importe quelle application ou CRM. Assistant téléphonique intégré sur PC.
+              </p>
+            </div>
+          </div>
+          
+          <div className="mt-12 bg-primary rounded-3xl p-8 text-white">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-8">
+              <div className="flex items-center gap-6">
+                <div className="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center flex-shrink-0">
+                  <Smartphone className="h-8 w-8" />
+                </div>
+                <div>
+                  <h4 className="text-xl font-bold">Mobilité Totale</h4>
+                  <p className="text-white/80">Affichage de la présence des collègues et recherche globale dans tous les annuaires.</p>
+                </div>
+              </div>
+              <div className="px-6 py-3 bg-white text-primary font-bold rounded-xl whitespace-nowrap">
+                Inclus dans l'offre T-LINK CALL
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Télé-secrétariat Section */}
+      <section className="py-24 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div className="order-2 lg:order-1 grid grid-cols-2 gap-4">
+              <div className="space-y-4">
+                <div className="h-48 rounded-2xl bg-slate-100 overflow-hidden relative">
+                  <div className="absolute inset-0 flex items-center justify-center p-6 text-center">
+                    <div>
+                      <Clock className="w-8 h-8 text-primary mx-auto mb-2" />
+                      <div className="font-bold text-slate-900">Permanent ou ponctuel</div>
+                    </div>
+                  </div>
+                </div>
+                <div className="h-64 rounded-2xl bg-accent p-6 flex flex-col justify-end text-white">
+                  <Calendar className="w-10 h-10 mb-4" />
+                  <h4 className="text-xl font-bold">Agenda Partagé</h4>
+                  <p className="text-white/80 mt-2">Accès 24/7 sur PC, tablette et smartphone.</p>
+                </div>
+              </div>
+              <div className="pt-8 space-y-4">
+                <div className="h-64 rounded-2xl bg-primary p-6 flex flex-col justify-end text-white">
+                  <Users className="w-10 h-10 mb-4" />
+                  <h4 className="text-xl font-bold">Conseillers Dédiés</h4>
+                  <p className="text-white/80 mt-2">Accueil professionnel et sans contrainte.</p>
+                </div>
+                <div className="h-48 rounded-2xl bg-slate-100 flex items-center justify-center">
+                  <div className="text-center p-6 text-slate-900 font-bold">
+                    Logiciel de téléphonie IP intégré
+                  </div>
                 </div>
               </div>
             </div>
+
+            <div className="order-1 lg:order-2">
+              <h2 className="text-3xl md:text-4xl font-display font-bold text-slate-900 mb-8">
+                Télé-secrétariat : L'accueil professionnel externalisé
+              </h2>
+              <p className="text-slate-600 text-lg leading-relaxed mb-6">
+                Votre accueil téléphonique et vos agendas sont pilotés à distance selon vos besoins. Quelle que soit la taille de votre entreprise, assurez un service irréprochable.
+              </p>
+              
+              <div className="space-y-6 mb-10">
+                <div className="flex gap-4 p-4 rounded-2xl border border-slate-100 hover:border-primary/30 transition-colors">
+                  <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <Headphones className="h-6 w-6 text-primary" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-slate-900">Renseignement Intelligent</h4>
+                    <p className="text-sm text-slate-600">Horaires d'ouverture, plan d'accès, adresse ou toute autre information pratique transmise à vos clients.</p>
+                  </div>
+                </div>
+                
+                <div className="flex gap-4 p-4 rounded-2xl border border-slate-100 hover:border-accent/30 transition-colors">
+                  <div className="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <Calendar className="h-6 w-6 text-accent" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-slate-900">Prise de Rendez-vous</h4>
+                    <p className="text-sm text-slate-600">Nos conseillers fixent directement les rendez-vous avec vos clients ou patients.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="p-8 bg-slate-900 rounded-3xl text-white">
+                <h4 className="text-xl font-bold mb-4">Un service à la carte :</h4>
+                <div className="flex gap-4 flex-wrap">
+                  <span className="px-4 py-2 bg-white/10 rounded-lg border border-white/20">Illimité</span>
+                  <span className="px-4 py-2 bg-white/10 rounded-lg border border-white/20">Hebdomadaire</span>
+                  <span className="px-4 py-2 bg-white/10 rounded-lg border border-white/20">Horaire</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 bg-primary">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-8">
+            Prêt à transformer votre relation client ?
+          </h2>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <button className="px-8 py-4 bg-accent text-white font-bold rounded-2xl hover:bg-accent/90 transition-all flex items-center justify-center gap-2">
+              Demander une démo <ExternalLink className="h-5 w-5" />
+            </button>
+            <button className="px-8 py-4 bg-white text-primary font-bold rounded-2xl hover:bg-slate-100 transition-all">
+              Contacter un expert
+            </button>
           </div>
         </div>
       </section>
