@@ -49,56 +49,68 @@ export function Contact() {
 
       <section className="py-24 bg-white">
         <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto grid lg:grid-cols-3 gap-12">
-            {/* Contact Info */}
-            <div className="lg:col-span-1 space-y-8">
-              <div className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100">
+            <div className="max-w-6xl mx-auto grid lg:grid-cols-3 gap-12">
+              {/* Content Column */}
+              <div className="lg:col-span-1 space-y-12">
+                <div className="space-y-6">
+                  <h2 className="text-3xl font-display font-bold text-[#0F172A] leading-tight">
+                    Vous avez un projet en <span className="text-[#2563EB]">téléphonie ?</span>
+                  </h2>
+                  <div className="space-y-4 text-slate-600 leading-relaxed">
+                    <p className="font-medium text-[#0F172A]">
+                      Vous avez un projet en téléphonie, réseau ou infrastructure ? Nous serons ravis de partager notre expertise pour vous conseiller.
+                    </p>
+                    <p>
+                      Nous accompagnons les professionnels dans leur transformation digitale vers le passage au tout à l’IP, et avons hâte de vous rencontrer !
+                    </p>
+                  </div>
+                </div>
+
                 <div className="space-y-8">
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-2xl bg-[#2DD4BF]/10 flex items-center justify-center shrink-0">
-                      <Phone className="h-6 w-6 text-[#2DD4BF]" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-[#0F172A] mb-1">Téléphone</h3>
-                      <p className="text-slate-600">01 800 900 00</p>
-                      <p className="text-xs text-slate-400 mt-1">Lun - Ven : 9h - 18h</p>
-                    </div>
+                  <h3 className="text-xl font-bold text-[#0F172A] flex items-center gap-3">
+                    <span className="w-8 h-8 rounded-lg bg-[#2DD4BF]/10 flex items-center justify-center text-[#2DD4BF]">
+                      ?
+                    </span>
+                    Comment nous contacter ?
+                  </h3>
+                  
+                  <div className="space-y-6 relative">
+                    <div className="absolute left-4 top-2 bottom-2 w-px bg-slate-100" />
+                    
+                    {[
+                      {
+                        title: "Formulaire",
+                        desc: "Vous remplissez le formulaire de contact sur votre droite pour nous transmettre vos coordonnées"
+                      },
+                      {
+                        title: "Rappel Expert",
+                        desc: "Un expert de votre secteur vous recontacte pour avoir une meilleure compréhension de votre projet."
+                      },
+                      {
+                        title: "Solution sur-mesure",
+                        desc: "Vous déterminez ensemble les solutions les mieux adaptées à vos besoins de connectivité réseau."
+                      }
+                    ].map((step, idx) => (
+                      <div key={idx} className="relative pl-10 group">
+                        <div className="absolute left-0 top-1 w-8 h-8 rounded-full bg-white border-2 border-slate-100 flex items-center justify-center font-bold text-sm text-[#0F172A] group-hover:border-[#2DD4BF] group-hover:text-[#2DD4BF] transition-colors z-10">
+                          {idx + 1}
+                        </div>
+                        <h4 className="font-bold text-[#0F172A] mb-1">{step.title}</h4>
+                        <p className="text-sm text-slate-500 leading-relaxed">{step.desc}</p>
+                      </div>
+                    ))}
                   </div>
+                </div>
 
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-2xl bg-[#3B82F6]/10 flex items-center justify-center shrink-0">
-                      <Mail className="h-6 w-6 text-[#3B82F6]" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-[#0F172A] mb-1">Email</h3>
-                      <p className="text-slate-600">contact@tlink.fr</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-2xl bg-amber-500/10 flex items-center justify-center shrink-0">
-                      <MapPin className="h-6 w-6 text-amber-500" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-[#0F172A] mb-1">Adresse</h3>
-                      <p className="text-slate-600">Paris, France</p>
-                    </div>
+                <div className="pt-8 border-t border-slate-100">
+                  <div className="flex items-center gap-4 text-slate-400">
+                    <Phone className="w-5 h-5" />
+                    <span className="text-sm font-medium">01 800 900 00</span>
                   </div>
                 </div>
               </div>
 
-              <div className="bg-[#0F172A] p-8 rounded-3xl text-white">
-                <div className="flex items-center gap-3 mb-4">
-                  <Clock className="h-5 w-5 text-[#2DD4BF]" />
-                  <h3 className="font-bold">Expertise Réactive</h3>
-                </div>
-                <p className="text-white/60 text-sm italic">
-                  Nous nous engageons à vous répondre sous 24h ouvrées pour toute demande de renseignement ou devis.
-                </p>
-              </div>
-            </div>
-
-            {/* Contact Form */}
+              {/* Contact Form */}
             <div className="lg:col-span-2">
               <div className="bg-white rounded-[2rem] p-8 md:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-slate-100 relative overflow-hidden group">
                 <div className="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-[#2DD4BF] to-[#2563EB]" />
