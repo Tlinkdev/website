@@ -99,103 +99,128 @@ export function Contact() {
             </div>
 
             {/* Contact Form */}
-            <div className="lg:col-span-2 bg-[#F3F4F6] rounded-xl overflow-hidden shadow-lg border border-slate-200">
-              <div className="bg-[#0088CC] p-6">
-                <h2 className="text-2xl font-bold text-white uppercase tracking-wide">Vos coordonnées</h2>
-              </div>
-              <div className="p-8 md:p-10">
-                <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+            <div className="lg:col-span-2">
+              <div className="bg-white rounded-[2rem] p-8 md:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-slate-100 relative overflow-hidden group">
+                <div className="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-[#2DD4BF] to-[#2563EB]" />
+                
+                <div className="mb-10">
+                  <h2 className="text-3xl font-display font-bold text-[#0F172A] mb-2">Envoyez-nous un message</h2>
+                  <p className="text-slate-500">Remplissez le formulaire ci-dessous et nos experts reviendront vers vous.</p>
+                </div>
+
+                <form className="space-y-8" onSubmit={(e) => e.preventDefault()}>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="text-sm font-semibold text-slate-700 ml-1">
+                        Nom et Prénom <span className="text-red-500">*</span>
+                      </label>
+                      <input 
+                        type="text" 
+                        required
+                        placeholder="Jean Dupont"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 ring-[#2DD4BF]/10 focus:border-[#2DD4BF] transition-all"
+                      />
+                    </div>
+
+                    <div className="space-y-2">
+                      <label className="text-sm font-semibold text-slate-700 ml-1">
+                        Entreprise <span className="text-red-500">*</span>
+                      </label>
+                      <input 
+                        type="text" 
+                        required
+                        placeholder="Votre société"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 ring-[#2DD4BF]/10 focus:border-[#2DD4BF] transition-all"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="text-sm font-semibold text-slate-700 ml-1">
+                        Fonction <span className="text-red-500">*</span>
+                      </label>
+                      <input 
+                        type="text" 
+                        required
+                        placeholder="Directeur IT, Gérant..."
+                        className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 ring-[#2DD4BF]/10 focus:border-[#2DD4BF] transition-all"
+                      />
+                    </div>
+
+                    <div className="space-y-2">
+                      <label className="text-sm font-semibold text-slate-700 ml-1">
+                        Secteur d'activité <span className="text-red-500">*</span>
+                      </label>
+                      <input 
+                        type="text" 
+                        required
+                        placeholder="Informatique, Santé..."
+                        className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 ring-[#2DD4BF]/10 focus:border-[#2DD4BF] transition-all"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="text-sm font-semibold text-slate-700 ml-1">
+                        Email professionnel <span className="text-red-500">*</span>
+                      </label>
+                      <input 
+                        type="email" 
+                        required
+                        placeholder="jean.dupont@entreprise.fr"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 ring-[#2DD4BF]/10 focus:border-[#2DD4BF] transition-all"
+                      />
+                    </div>
+
+                    <div className="space-y-2">
+                      <label className="text-sm font-semibold text-slate-700 ml-1">
+                        Numéro de téléphone <span className="text-red-500">*</span>
+                      </label>
+                      <input 
+                        type="tel" 
+                        required
+                        placeholder="06 00 00 00 00"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 ring-[#2DD4BF]/10 focus:border-[#2DD4BF] transition-all"
+                      />
+                    </div>
+                  </div>
+
                   <div className="space-y-2">
-                    <label className="text-sm font-bold text-[#333333]">
-                      Nom et Prénom <span className="text-[#0088CC]">*</span>
+                    <label className="text-sm font-semibold text-slate-700 ml-1">
+                      Objet de votre demande <span className="text-red-500">*</span>
                     </label>
                     <input 
                       type="text" 
                       required
-                      className="w-full bg-white border border-[#E5E7EB] rounded-md px-4 py-3 outline-none focus:ring-2 ring-[#0088CC]/20 focus:border-[#0088CC] transition-all shadow-sm"
+                      placeholder="Audit réseau, Devis installation..."
+                      className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 ring-[#2DD4BF]/10 focus:border-[#2DD4BF] transition-all"
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-sm font-bold text-[#333333]">
-                      Entreprise <span className="text-[#0088CC]">*</span>
-                    </label>
-                    <input 
-                      type="text" 
-                      required
-                      className="w-full bg-white border border-[#E5E7EB] rounded-md px-4 py-3 outline-none focus:ring-2 ring-[#0088CC]/20 focus:border-[#0088CC] transition-all shadow-sm"
-                    />
-                  </div>
-
-                  <div className="space-y-2">
-                    <label className="text-sm font-bold text-[#333333]">
-                      Fonction <span className="text-[#0088CC]">*</span>
-                    </label>
-                    <input 
-                      type="text" 
-                      required
-                      className="w-full bg-white border border-[#E5E7EB] rounded-md px-4 py-3 outline-none focus:ring-2 ring-[#0088CC]/20 focus:border-[#0088CC] transition-all shadow-sm"
-                    />
-                  </div>
-
-                  <div className="space-y-2">
-                    <label className="text-sm font-bold text-[#333333]">
-                      Secteur d'activité <span className="text-[#0088CC]">*</span>
-                    </label>
-                    <input 
-                      type="text" 
-                      required
-                      className="w-full bg-white border border-[#E5E7EB] rounded-md px-4 py-3 outline-none focus:ring-2 ring-[#0088CC]/20 focus:border-[#0088CC] transition-all shadow-sm"
-                    />
-                  </div>
-
-                  <div className="space-y-2">
-                    <label className="text-sm font-bold text-[#333333]">
-                      Email <span className="text-[#0088CC]">*</span>
-                    </label>
-                    <input 
-                      type="email" 
-                      required
-                      className="w-full bg-white border border-[#E5E7EB] rounded-md px-4 py-3 outline-none focus:ring-2 ring-[#0088CC]/20 focus:border-[#0088CC] transition-all shadow-sm"
-                    />
-                  </div>
-
-                  <div className="space-y-2">
-                    <label className="text-sm font-bold text-[#333333]">
-                      Numéro de téléphone <span className="text-[#0088CC]">*</span>
-                    </label>
-                    <input 
-                      type="tel" 
-                      required
-                      className="w-full bg-white border border-[#E5E7EB] rounded-md px-4 py-3 outline-none focus:ring-2 ring-[#0088CC]/20 focus:border-[#0088CC] transition-all shadow-sm"
-                    />
-                  </div>
-
-                  <div className="space-y-2">
-                    <label className="text-sm font-bold text-[#333333]">
-                      Objet <span className="text-[#0088CC]">*</span>
-                    </label>
-                    <input 
-                      type="text" 
-                      required
-                      className="w-full bg-white border border-[#E5E7EB] rounded-md px-4 py-3 outline-none focus:ring-2 ring-[#0088CC]/20 focus:border-[#0088CC] transition-all shadow-sm"
-                    />
-                  </div>
-
-                  <div className="space-y-2">
-                    <label className="text-sm font-bold text-[#333333]">
-                      Message <span className="text-[#0088CC]">*</span>
+                    <label className="text-sm font-semibold text-slate-700 ml-1">
+                      Message <span className="text-red-500">*</span>
                     </label>
                     <textarea 
-                      rows={8}
+                      rows={5}
                       required
-                      className="w-full bg-white border border-[#E5E7EB] rounded-md px-4 py-3 outline-none focus:ring-2 ring-[#0088CC]/20 focus:border-[#0088CC] transition-all resize-none shadow-sm"
+                      placeholder="Dites-nous en plus sur votre projet..."
+                      className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 ring-[#2DD4BF]/10 focus:border-[#2DD4BF] transition-all resize-none"
                     ></textarea>
                   </div>
 
-                  <div className="pt-4">
-                    <button className="bg-[#0088CC] text-white px-10 py-4 rounded-md font-bold hover:bg-[#0077B3] transition-all shadow-[0_4px_0_rgb(0,90,140)] active:translate-y-[2px] active:shadow-none uppercase tracking-wider">
-                      Valider
+                  <div className="pt-4 flex items-center justify-between">
+                    <p className="text-xs text-slate-400 max-w-xs">
+                      En validant ce formulaire, vous acceptez notre politique de confidentialité.
+                    </p>
+                    <button className="group relative bg-[#0F172A] text-white px-10 py-4 rounded-2xl font-bold hover:bg-[#1E293B] transition-all overflow-hidden">
+                      <span className="relative z-10 flex items-center gap-2">
+                        Envoyer ma demande
+                        <Send className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                      </span>
+                      <div className="absolute inset-0 bg-gradient-to-r from-[#2DD4BF] to-[#2563EB] opacity-0 group-hover:opacity-100 transition-opacity" />
                     </button>
                   </div>
                 </form>
