@@ -14,6 +14,7 @@ import {
   ChevronRight
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import privacyBg from "../assets/pages/fibre/hero.jpg";
 
 const sections = [
   { id: "utilisation", title: "1. Utilisation du site", icon: Eye },
@@ -71,14 +72,36 @@ export const PolitiqueConfidentialite = () => {
       <div className="min-h-screen bg-slate-50">
         {/* Hero Section */}
         <div 
-          className="relative py-20 text-white -mt-20 pt-32 lg:pt-40 overflow-hidden hero-gradient"
+          className="relative py-20 text-white -mt-20 pt-32 lg:pt-40 overflow-hidden min-h-[60vh] flex items-center"
         >
+          <div className="absolute inset-0 z-0">
+            <img 
+              src={privacyBg} 
+              alt="Politique de Confidentialité Background" 
+              className="w-full h-full object-cover"
+            />
+          </div>
+          {/* Dark Gradient Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-br from-[#0F172A]/95 via-[#0F172A]/85 to-[#2563EB]/40 z-[1]" />
+          
+          {/* Radial Glow Effect */}
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#2DD4BF]/20 via-transparent to-transparent z-[1]" />
+
           <div className="container mx-auto px-4 relative z-10">
             <div className="flex flex-col md:flex-row items-center gap-12">
               <div className="md:w-full">
-                <h1 className="text-4xl md:text-5xl font-bold mb-4">Charte des données personnelles</h1>
-                <p className="text-blue-100 max-w-2xl text-lg mb-8">
-                  Votre vie privée est notre priorité. Découvrez comment nous protégeons et gérons vos informations personnelles.
+                <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 mb-6 animate-in fade-in duration-700">
+                  <span className="w-2 h-2 bg-[#2DD4BF] rounded-full animate-pulse shadow-[0_0_8px_rgba(45,212,191,0.8)]"></span>
+                  <span className="text-white/90 text-[14px] font-semibold tracking-wide uppercase">Cadre Légal</span>
+                </div>
+                <h1 className="text-4xl md:text-5xl lg:text-7xl font-display font-extrabold text-white mb-6 leading-tight">
+                  Charte des <br />
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2DD4BF] to-[#2563EB]">
+                    données personnelles
+                  </span>
+                </h1>
+                <p className="text-xl text-white/70 leading-relaxed max-w-2xl mb-8">
+                  Votre vie privée est notre priorité. Découvrez comment nous protégeons et gérons vos informations personnelles avec la plus grande rigueur.
                 </p>
                 <div className="flex items-center text-sm text-blue-200">
                   <span className="bg-white/10 px-3 py-1 rounded-full border border-white/20">
@@ -88,9 +111,10 @@ export const PolitiqueConfidentialite = () => {
               </div>
             </div>
           </div>
-          {/* Decorative elements */}
-          <div className="absolute -top-10 -right-10 w-40 h-40 bg-white/5 rounded-full blur-3xl" />
-          <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-blue-400/10 rounded-full blur-3xl" />
+          
+          {/* Decorative elements - keeping them if they don't clash */}
+          <div className="absolute -top-10 -right-10 w-40 h-40 bg-white/5 rounded-full blur-3xl z-[2]" />
+          <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-blue-400/10 rounded-full blur-3xl z-[2]" />
         </div>
 
         <div className="container mx-auto px-4 py-12">
