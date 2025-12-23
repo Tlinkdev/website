@@ -4,10 +4,10 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import "./index.css";
-import { Security } from "./pages/Security";
-import { Sante } from "./pages/Sante";
-import { Mobile } from "./pages/Mobile";
-import { Contact } from "./pages/Contact";
+import Security from "./pages/Security";
+import Sante from "./pages/Sante";
+import Mobile from "./pages/Mobile";
+import Contact from "./pages/Contact";
 import Index from "./pages/Index";
 import Offres from "./pages/Offres";
 import TelephonieOverview from "./pages/TelephonieOverview";
@@ -49,8 +49,8 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           
-            {/* Offres */}
-            <Route path="/offres" element={<Offres />} />
+          {/* Offres */}
+          <Route path="/offres" element={<Offres />} />
           <Route path="/offres/telephonie" element={<TelephonieOverview />} />
           <Route path="/offres/telephonie/voip-sip" element={<VoipSip />} />
           <Route path="/offres/telephonie/hebergee" element={<TelephonieHebergee />} />
@@ -60,11 +60,11 @@ const App = () => (
           <Route path="/offres/internet/fibre" element={<Fibre />} />
           <Route path="/offres/internet/vpn" element={<Vpn />} />
           <Route path="/offres/equipements" element={<PlaceholderPage />} />
-            <Route path="/offres/equipements/pbx-standard" element={<PbxStandard />} />
-              <Route path="/offres/equipements/centre-appel" element={<CentreAppel />} />
-            <Route path="/offres/equipements/sante" element={<Sante />} />
-              <Route path="/offres/equipements/securite" element={<Security />} />
-            <Route path="/offres/mobile" element={<Mobile />} />
+          <Route path="/offres/equipements/pbx-standard" element={<PbxStandard />} />
+          <Route path="/offres/equipements/centre-appel" element={<CentreAppel />} />
+          <Route path="/offres/equipements/sante" element={<Sante />} />
+          <Route path="/offres/equipements/securite" element={<Security />} />
+          <Route path="/offres/mobile" element={<Mobile />} />
           
           {/* Solutions */}
           <Route path="/solutions" element={<PlaceholderPage />} />
@@ -73,22 +73,21 @@ const App = () => (
           <Route path="/solutions/studio-musical" element={<PlaceholderPage />} />
           <Route path="/solutions/supervision" element={<PlaceholderPage />} />
           
-            {/* Other pages */}
-            <Route path="/audit" element={<Audit />} />
+          {/* Other pages */}
+          <Route path="/audit" element={<Audit />} />
           <Route path="/relation-clients" element={<PlaceholderPage />} />
           <Route path="/t-link" element={<PlaceholderPage />} />
           <Route path="/t-link/societe" element={<PlaceholderPage />} />
           <Route path="/t-link/partenaires" element={<PlaceholderPage />} />
           <Route path="/t-link/engagements" element={<PlaceholderPage />} />
-            <Route path="/formation" element={<Formation />} />
-            <Route path="/support" element={<PlaceholderPage />} />
-            <Route path="/contact" element={<Contact />} />
-              <Route path="/admin" element={<Navigate to="/admin/login" replace />} />
-              <Route path="/admin/login" element={<AdminLogin />} />
-              <Route path="/admin/dashboard" element={<AdminDashboard />} />
+          <Route path="/formation" element={<Formation />} />
+          <Route path="/support" element={<PlaceholderPage />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/admin" element={<Navigate to="/admin/login" replace />} />
+          <Route path="/admin/login" element={<AdminLogin />} />
+          <Route path="/admin/dashboard" element={<AdminDashboard />} />
 
-            <Route path="/mentions-legales" element={<PlaceholderPage />} />
-
+          <Route path="/mentions-legales" element={<PlaceholderPage />} />
           <Route path="/politique-confidentialite" element={<PolitiqueConfidentialite />} />
           
           <Route path="*" element={<NotFound />} />
