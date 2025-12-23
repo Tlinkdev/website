@@ -7,25 +7,26 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
 import { 
-  Trash2, 
-  LogOut, 
-  UserPlus, 
-  Eye, 
-  Search, 
-  Users, 
-  MessageSquare, 
-  ShieldAlert,
-  Calendar,
-  Filter,
-  Menu,
-  X,
-  Mail,
-  CheckCircle2,
-  Clock,
-  ArrowRight,
-  User,
-  LayoutDashboard
-} from "lucide-react";
+    Trash2, 
+    LogOut, 
+    UserPlus, 
+    Eye, 
+    Search, 
+    Users, 
+    MessageSquare, 
+    ShieldAlert,
+    Calendar,
+    Filter,
+    Menu,
+    X,
+    Mail,
+    CheckCircle2,
+    Clock,
+    ArrowRight,
+    User,
+    LayoutDashboard,
+    Lock
+  } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   Dialog,
@@ -419,7 +420,7 @@ export function AdminDashboard() {
                             <TableCell>
                               <div className="flex flex-col text-xs font-bold">
                                 <span className="text-slate-700">{new Date(sub.created_at).toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}</span>
-                                <span className="text-slate-400 font-medium">{new Date(sub.created_at).toLocaleTimeString("fr-FR", { hour: "2h-digit", minute: "2h-digit" })}</span>
+                                <span className="text-slate-400 font-medium">{new Date(sub.created_at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</span>
                               </div>
                             </TableCell>
                             <TableCell>
