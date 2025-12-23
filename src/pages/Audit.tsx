@@ -1,7 +1,18 @@
 import React from 'react';
 import { Layout } from "@/components/layout/Layout";
-import { CheckCircle2, Target, BarChart3, Search, FileText, ClipboardList, ArrowRight } from 'lucide-react';
-import { Button } from "@/components/ui/button";
+import { 
+  CheckCircle2, 
+  Target, 
+  BarChart3, 
+  Search, 
+  FileText, 
+  ClipboardList, 
+  ArrowRight,
+  ArrowUpRight,
+  Activity,
+  Zap,
+  LayoutDashboard
+} from 'lucide-react';
 import { Link } from "react-router-dom";
 
 const Audit = () => {
@@ -11,176 +22,231 @@ const Audit = () => {
       content: "L'audit permet de poser les bases d'un besoin clairement identifié et d'objectif réalistes et ambitieux. Comme toute entreprise vous disposez d'une organisation, d'un budget, de règles et de contraintes, le premier pas sera d'identifier ensemble les objectifs que vous souhaitez atteindre mais aussi les résultats que vous attendez. Un Audit a pour objectif d'apporter du confort de travail, une amélioration des performances, une vue d'ensemble limpide de vos outils de communication et une réduction tarifaire.",
       image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/AUDIT-1-1766502348496.jpg",
       icon: <Target className="h-6 w-6" />,
-      color: "blue"
+      color: "blue",
+      step: "01"
     },
     {
       title: "IDENTIFIER LES RUBRIQUES ET CRITERES STRATEGIQUES",
       content: "Il n'est pas évident de déterminer si la solution de téléphonie mise en œuvre au sein de votre organisation est la plus adaptée à vos besoins. Il est donc essentiel de fixer dans un premier temps les différentes rubriques sur lesquelles intervenir et orienter le processus d'audition selon des critères stratégiques qui correspondent à vos doléances.",
       image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/AUDIT-2-1766502348491.jpg",
       icon: <ClipboardList className="h-6 w-6" />,
-      color: "indigo"
+      color: "indigo",
+      step: "02"
     },
     {
-      title: "AUDITER",
+      title: "AUDITER VOTRE SITUATION",
       content: "Auditer sa situation télécom est une des premières étapes de la réalisation d'un projet. L'audit passe par plusieurs postes de revue avec les équipements, la partie opérateur télécom, la partie internet ou encore même le réseau et les différents usages nécessaires dans votre structure. Votre chargé de projet vous accompagnera dans l'évaluation de vos équipements téléphoniques et ainsi aura les clefs pour vous orienter au mieux.",
       image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/AUDIT-3-1766502348507.jpg",
       icon: <Search className="h-6 w-6" />,
-      color: "sky"
+      color: "sky",
+      step: "03"
     },
     {
-      title: "ANALYSER",
+      title: "ANALYSER LES COÛTS ET EXIGENCES",
       content: "Après avoir établi un diagnostic complet de vos besoins, une analyse des coûts et exigences liés à votre téléphonie professionnelle est faite. Ceci vous permettra de comparer les offres du marché qui correspondent le mieux à vos attentes.",
       image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/AUDIT-4-1766502348495.jpg",
       icon: <BarChart3 className="h-6 w-6" />,
-      color: "emerald"
+      color: "emerald",
+      step: "04"
     },
     {
-      title: "COMMUNIQUER ET TIRER LES RESULTATS",
+      title: "COMMUNIQUER LES RÉSULTATS",
       content: "Un rapport sur l'état des lieux de votre structure sera établi vous aurez alors une visibilité sur l'état général des équipements, de la répartition des coûts de votre téléphonie d'entreprise et sur vos différents états d'usages",
       image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/AUDIT-5-1766502348495.jpg",
       icon: <FileText className="h-6 w-6" />,
-      color: "violet"
+      color: "violet",
+      step: "05"
     },
     {
       title: "PROPOSER UN PLAN D'ACTION",
       content: "Un plan d'action détaillé sera mis en œuvre avec différents axes d'améliorations contextuels, organisationnels et de développement. L'ensemble des résultats déterminera les objectifs financiers, technologiques et de mise en place de politiques télécoms au sein de l'entreprise. Ces objectifs seront suivis via des indicateurs clés identifiés et mesurés. Pour assurer la continuité des actions identifiées pendant l'audit, la mise en place d'une plateforme logicielle s'avèrera nécessaire. Un suivi simple et à la carte tout au long de votre projet d'Audit pour arriver à l'optimisation de votre structure.",
       image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/AUDIT-6-1766502348492.jpg",
       icon: <CheckCircle2 className="h-6 w-6" />,
-      color: "primary"
+      color: "primary",
+      step: "06"
     },
   ];
 
   return (
     <Layout>
-      {/* Hero Section with Background Image */}
-      <section className="relative min-h-[60vh] flex items-center pt-20 overflow-hidden">
+      {/* 1️⃣ Hero Section (Aligned with other pages) */}
+      <section className="relative pt-32 pb-20 overflow-hidden min-h-[70vh] flex items-center -mt-20">
         <div className="absolute inset-0 z-0">
           <img 
             src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/AUDIT-3-1766502348507.jpg" 
             alt="Audit Hero Background" 
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-slate-900/70 backdrop-blur-[2px]" />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent" />
         </div>
+        <div className="absolute inset-0 bg-gradient-to-br from-[#0F172A]/95 via-[#0F172A]/85 to-[#2563EB]/40 z-[1]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#2DD4BF]/20 via-transparent to-transparent z-[1]" />
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white to-transparent z-[2]" />
         
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/20 border border-primary/30 text-primary-foreground text-sm font-medium mb-6 backdrop-blur-md">
-              <Search className="h-4 w-4" />
-              <span>Expertise & Diagnostic</span>
+            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 mb-6 animate-in fade-in duration-700">
+              <span className="w-2 h-2 bg-[#2DD4BF] rounded-full animate-pulse shadow-[0_0_8px_rgba(45,212,191,0.8)]"></span>
+              <span className="text-white/90 text-[14px] font-semibold tracking-wide uppercase">Audit & Expertise</span>
             </div>
-            <h1 className="text-4xl md:text-6xl font-extrabold text-white mb-6 tracking-tight">
-              Audit & <span className="text-primary">Optimisation</span> Télécom
+            <h1 className="text-4xl md:text-5xl lg:text-7xl font-display font-extrabold text-white mb-6 leading-tight">
+              Optimisation <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2DD4BF] to-[#2563EB]">
+                & Audit Télécom
+              </span>
             </h1>
-            <p className="text-xl md:text-2xl text-slate-200 mb-8 leading-relaxed max-w-3xl">
-              Un outil fait pour améliorer votre quotidien. Un état des lieux limpide de votre situation dans le but de réussir à dégager des objectifs simples, réalistes et ambitieux.
+            <p className="text-xl text-white/70 leading-relaxed max-w-2xl">
+              Un état des lieux limpide de votre situation dans le but de réussir à dégager des objectifs simples, réalistes et ambitieux.
             </p>
-            <div className="flex flex-wrap gap-4">
-              <Button size="lg" asChild className="rounded-full px-8">
-                <Link to="/contact">Démarrer mon audit</Link>
-              </Button>
+            <div className="mt-10">
+               <Link to="/contact" className="inline-flex items-center gap-2 bg-[#2DD4BF] text-[#0F172A] px-8 py-4 rounded-xl font-bold hover:scale-105 transition-all shadow-lg">
+                Démarrer mon audit
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Intro Description */}
-      <section className="py-20 bg-white relative">
+      {/* 2️⃣ Intro Section – Comprendre votre environnement (Asymmetric Layout) */}
+      <section className="py-24 bg-white overflow-hidden">
         <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6">
-              <h2 className="text-3xl font-bold text-slate-900 tracking-tight">
-                Comprendre votre <span className="text-primary">environnement</span>
-              </h2>
-              <div className="space-y-4 text-lg text-slate-600 leading-relaxed">
-                <p>
-                  L'audit permet aussi de comprendre l'environnement légal, technique et sociologique de l'usage des télécommunications dans lequel évolue l'entreprise.
-                </p>
-                <p>
-                  La téléphonie professionnelle peut parfois manquer de transparence et paraître opaque pour une personne non initiée. Les notions utilisées sont particulièrement techniques, nombreux sont les acteurs intervenant sur le réseau téléphonique et les offres existantes sur le marché sont multiples.
-                </p>
+          <div className="flex flex-col lg:flex-row items-center gap-16">
+            <div className="w-full lg:w-1/2 relative">
+              <div className="absolute -top-12 -left-12 w-64 h-64 bg-primary/5 rounded-full blur-3xl" />
+              <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl transform lg:-rotate-2">
+                <img 
+                  src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/AUDIT-1-1766502348496.jpg" 
+                  alt="Comprendre votre environnement" 
+                  className="w-full h-[500px] object-cover"
+                />
+              </div>
+              <div className="absolute -bottom-8 -right-8 bg-white p-8 rounded-3xl shadow-xl border border-slate-100 max-w-xs animate-bounce-slow">
+                <Activity className="h-10 w-10 text-primary mb-4" />
+                <p className="text-slate-900 font-bold text-lg">Visibilité Totale</p>
+                <p className="text-slate-500 text-sm">Comprendre l'environnement légal, technique et sociologique de vos télécoms.</p>
               </div>
             </div>
-            <div className="bg-slate-50 p-8 rounded-3xl border border-slate-100 shadow-sm relative overflow-hidden group">
-               <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 transition-transform group-hover:scale-150 duration-700" />
-               <blockquote className="relative z-10 italic text-xl text-slate-700">
-                 "Un Audit a pour objectif d'apporter du confort de travail, une amélioration des performances, une vue d'ensemble limpide de vos outils de communication et une réduction tarifaire."
-               </blockquote>
+            <div className="w-full lg:w-1/2 space-y-8">
+              <div className="inline-flex items-center gap-2 text-primary text-sm font-bold uppercase tracking-wider">
+                <LayoutDashboard className="h-4 w-4" />
+                Diagnostic Stratégique
+              </div>
+              <h2 className="text-3xl md:text-5xl font-display font-bold text-slate-900 leading-tight">
+                Comprendre votre <span className="text-primary italic">environnement</span> télécom
+              </h2>
+              <p className="text-slate-600 text-lg leading-relaxed">
+                La téléphonie professionnelle peut parfois manquer de transparence et paraître opaque. Notre mission est de vous apporter une clarté totale sur vos usages et vos coûts.
+              </p>
+              <div className="grid gap-6">
+                {[
+                  { title: "Transparence Technique", desc: "Nous démystifions les notions complexes pour une compréhension simple." },
+                  { title: "Maîtrise des Coûts", desc: "Identifiez chaque euro dépensé et optimisez votre budget." }
+                ].map((item, i) => (
+                  <div key={i} className="flex gap-4 p-6 rounded-2xl bg-slate-50 border border-slate-100 items-start">
+                    <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm shrink-0">
+                      <Zap className="h-5 w-5 text-accent" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-slate-900 mb-1">{item.title}</h4>
+                      <p className="text-slate-600 text-sm">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Audit Journey (Steps) */}
-      <section className="py-24 bg-slate-50">
-        <div className="container mx-auto px-4 mb-16 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Notre Processus d'Accompagnement</h2>
-          <p className="text-slate-600 max-w-2xl mx-auto text-lg">
-            Nous vous accompagnons à chaque étape pour transformer votre infrastructure télécom.
-          </p>
+      {/* 3️⃣ Processus Section (Layered Approach) */}
+      <section className="py-24 bg-slate-900 text-white relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10">
+          <svg viewBox="0 0 100 100" className="h-full w-full">
+            <defs>
+              <pattern id="dotGridAudit" width="10" height="10" patternUnits="userSpaceOnUse">
+                <circle cx="1" cy="1" r="0.5" fill="white" />
+              </pattern>
+            </defs>
+            <rect width="100" height="100" fill="url(#dotGridAudit)" />
+          </svg>
         </div>
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="text-center max-w-3xl mx-auto mb-20">
+            <h2 className="text-3xl md:text-5xl font-display font-bold mb-6">
+              Notre processus <span className="text-[#2DD4BF]">d'accompagnement</span>
+            </h2>
+            <p className="text-white/60 text-lg">
+              Une méthodologie rigoureuse pour transformer votre infrastructure et dégager des objectifs réalistes.
+            </p>
+          </div>
 
-        <div className="container mx-auto px-4 space-y-24">
-          {sections.map((section, index) => (
-            <div 
-              key={index} 
-              className={`flex flex-col lg:flex-row items-center gap-16 ${index % 2 === 1 ? 'lg:flex-row-reverse' : ''}`}
-            >
-              {/* Image Side */}
-              <div className="w-full lg:w-1/2 relative">
-                <div className="absolute -inset-4 bg-primary/5 rounded-[2.5rem] blur-2xl opacity-50" />
-                <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/3]">
-                  <img 
-                    src={section.image} 
-                    alt={section.title} 
-                    className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-                  />
-                  <div className="absolute top-6 left-6 flex items-center justify-center w-12 h-12 rounded-xl bg-white/90 backdrop-blur-sm shadow-lg text-slate-900 font-bold text-xl">
-                    {index + 1}
+          <div className="grid gap-24">
+            {sections.map((section, index) => (
+              <div 
+                key={index} 
+                className={`flex flex-col lg:flex-row items-center gap-16 ${index % 2 === 1 ? 'lg:flex-row-reverse' : ''}`}
+              >
+                <div className="w-full lg:w-1/2 relative">
+                  <div className="relative z-10 bg-white/5 backdrop-blur-xl border border-white/10 p-2 rounded-[3rem]">
+                    <img 
+                      src={section.image} 
+                      alt={section.title} 
+                      className="rounded-[2.8rem] w-full h-[450px] object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent rounded-[2.8rem]" />
+                  </div>
+                  <div className="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110%] h-[110%] bg-blue-600/10 blur-[100px] rounded-full" />
+                </div>
+
+                <div className="w-full lg:w-1/2 space-y-8">
+                  <div className="text-6xl font-display font-black text-white/10 italic">
+                    {section.step}
+                  </div>
+                  <div>
+                    <div className="inline-flex p-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/10 text-[#2DD4BF] mb-6">
+                      {section.icon}
+                    </div>
+                    <h3 className="text-3xl font-display font-bold text-white mb-6">
+                      {section.title}
+                    </h3>
+                    <p className="text-white/60 text-lg leading-relaxed">
+                      {section.content}
+                    </p>
                   </div>
                 </div>
               </div>
-
-              {/* Content Side */}
-              <div className="w-full lg:w-1/2 space-y-6">
-                <div className="inline-flex p-3 rounded-2xl bg-white shadow-sm border border-slate-100 text-primary">
-                  {section.icon}
-                </div>
-                <h3 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">
-                  {section.title}
-                </h3>
-                <p className="text-lg text-slate-600 leading-relaxed">
-                  {section.content}
-                </p>
-                <div className="pt-4">
-                   <div className="h-1 w-20 bg-primary rounded-full" />
-                </div>
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Call to Action */}
-      <section className="py-20 px-4">
-        <div className="container mx-auto">
-          <div className="bg-slate-900 rounded-[3rem] p-8 md:p-16 relative overflow-hidden">
-            <div className="absolute inset-0 bg-primary/10" />
-            <div className="absolute top-0 right-0 w-96 h-96 bg-primary/20 rounded-full blur-[100px] -mr-48 -mt-48" />
-            
-            <div className="relative z-10 max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl md:text-5xl font-bold text-white mb-8">
-                Optimisez votre structure dès aujourd'hui
+      {/* 4️⃣ Final CTA Section */}
+      <section className="py-24 bg-white relative overflow-hidden">
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="bg-[#0F172A] rounded-[3rem] p-12 md:p-20 relative overflow-hidden shadow-2xl text-center">
+            <div className="absolute top-0 right-0 w-1/2 h-full opacity-10">
+              <svg viewBox="0 0 100 100" className="h-full w-full">
+                <defs>
+                  <pattern id="gridLargeAudit" width="10" height="10" patternUnits="userSpaceOnUse">
+                    <path d="M 10 0 L 0 0 0 10" fill="none" stroke="white" strokeWidth="0.5"/>
+                  </pattern>
+                </defs>
+                <rect width="100" height="100" fill="url(#gridLargeAudit)" />
+              </svg>
+            </div>
+            <div className="max-w-3xl mx-auto relative z-10">
+              <h2 className="text-3xl md:text-5xl font-display font-bold text-white mb-8 leading-tight">
+                Optimisez votre structure <span className="text-[#2DD4BF]">dès aujourd'hui</span>
               </h2>
-              <p className="text-xl text-slate-300 mb-12">
+              <p className="text-white/70 text-lg mb-12 leading-relaxed">
                 Un suivi simple et à la carte tout au long de votre projet d'Audit pour arriver à l'optimisation de votre structure.
               </p>
-              <Button size="lg" variant="default" asChild className="rounded-full px-10 py-7 text-lg shadow-xl hover:shadow-primary/20">
-                <Link to="/contact" className="flex items-center gap-2">
-                  Demander mon audit gratuit <ArrowRight className="h-5 w-5" />
+              <div className="flex justify-center flex-wrap gap-6">
+                <Link to="/contact" className="bg-[#2DD4BF] text-[#0F172A] px-10 py-5 rounded-2xl font-bold hover:scale-105 transition-all shadow-xl inline-flex items-center gap-2">
+                  Demander mon audit gratuit
+                  <ArrowRight className="h-5 w-5" />
                 </Link>
-              </Button>
+              </div>
             </div>
           </div>
         </div>
@@ -190,3 +256,4 @@ const Audit = () => {
 };
 
 export default Audit;
+
