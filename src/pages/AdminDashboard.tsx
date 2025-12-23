@@ -466,7 +466,7 @@ export function AdminDashboard() {
                           <TableCell className="whitespace-nowrap">
                             <div className="flex flex-col">
                               <span className="text-xs font-bold text-slate-900">{new Date(sub.created_at).toLocaleDateString()}</span>
-                              <span className="text-[10px] text-slate-400">{new Date(sub.created_at).toLocaleTimeString([], { hour: '2h', minute: '2h' })}</span>
+                              <span className="text-[10px] text-slate-400">{new Date(sub.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                             </div>
                           </TableCell>
                           <TableCell className="text-right px-8" onClick={(e) => e.stopPropagation()}>
@@ -644,7 +644,7 @@ export function AdminDashboard() {
                 </div>
                 <div className="flex items-center gap-2 text-blue-100 text-xs font-bold">
                   <Clock className="w-4 h-4" />
-                  {new Date(selectedSubmission.created_at).toLocaleTimeString("fr-FR", { hour: '2h', minute: '2h' })}
+                  {new Date(selectedSubmission.created_at).toLocaleTimeString("fr-FR", { hour: '2-digit', minute: '2-digit' })}
                 </div>
               </div>
             </div>
