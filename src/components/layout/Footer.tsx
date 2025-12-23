@@ -119,7 +119,7 @@ export const Footer = () => {
             <Link to="/mentions-legales" className="text-[#64748b] text-xs hover:text-white transition-colors">
               Mentions légales
             </Link>
-            <Link to="/politique-de-confidentialite" className="text-[#64748b] text-xs hover:text-white transition-colors">
+              <Link to="/politique-confidentialite" className="text-[#64748b] text-xs hover:text-white transition-colors">
               Politique de confidentialité
             </Link>
           </div>
