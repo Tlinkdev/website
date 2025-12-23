@@ -68,23 +68,13 @@ const HeroSlider = () => {
             </span>
           </h1>
           
-          <p className="text-lg md:text-xl text-gray-200 mb-10 font-light max-w-2xl leading-relaxed">
-            Développez vos compétences avec T-LINK. Nos formations spécialisées vous préparent aux métiers de demain dans les télécoms et les réseaux.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4">
-            <button className="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold transition-all duration-300 flex items-center justify-center group shadow-lg shadow-blue-600/30">
-              Découvrir nos formations
-              <ChevronRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-            </button>
-            <button className="px-8 py-4 bg-white/10 hover:bg-white/20 text-white backdrop-blur-md border border-white/20 rounded-lg font-bold transition-all duration-300 flex items-center justify-center">
-              Nous contacter
-            </button>
+            <p className="text-lg md:text-xl text-gray-200 mb-10 font-light max-w-2xl leading-relaxed">
+              Développez vos compétences avec T-LINK. Nos formations spécialisées vous préparent aux métiers de demain dans les télécoms et les réseaux.
+            </p>
           </div>
         </div>
-      </div>
 
-      {/* Scroll Indicator */}
+        {/* Scroll Indicator */}
       <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 hidden md:block">
         <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center p-1">
           <div className="w-1.5 h-1.5 bg-white rounded-full animate-bounce mt-1"></div>
@@ -112,31 +102,8 @@ const HeroSlider = () => {
         ))}
       </div>
 
-      {/* Stats Quick View (Bottom Bar) */}
-      <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/80 to-transparent pt-20 pb-10 z-10 hidden lg:block">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-4 gap-8">
-            <div className="border-l-2 border-blue-500 pl-4">
-              <p className="text-white font-bold text-2xl">35h</p>
-              <p className="text-gray-400 text-sm">Durée Formation</p>
-            </div>
-            <div className="border-l-2 border-blue-500 pl-4">
-              <p className="text-white font-bold text-2xl">2380€</p>
-              <p className="text-gray-400 text-sm">Coût Formation</p>
-            </div>
-            <div className="border-l-2 border-blue-500 pl-4">
-              <p className="text-white font-bold text-2xl">100%</p>
-              <p className="text-gray-400 text-sm">Accompagnement</p>
-            </div>
-            <div className="border-l-2 border-blue-500 pl-4">
-              <p className="text-white font-bold text-2xl">Qualiopi</p>
-              <p className="text-gray-400 text-sm">Certifié État</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
+      </section>
+    );
+  };
 
 export default HeroSlider;
