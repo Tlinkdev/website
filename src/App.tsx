@@ -22,6 +22,7 @@ import Formation from "./pages/Formation";
 import NotFound from "./pages/NotFound";
 import { AdminLogin } from "./pages/AdminLogin";
 import { AdminDashboard } from "./pages/AdminDashboard";
+import PolitiqueConfidentialite from "./pages/PolitiqueConfidentialite";
 
 const queryClient = new QueryClient();
 
@@ -85,7 +86,7 @@ const App = () => (
 
             <Route path="/mentions-legales" element={<PlaceholderPage />} />
 
-          <Route path="/politique-confidentialite" element={<PlaceholderPage />} />
+          <Route path="/politique-confidentialite" element={<PolitiqueConfidentialite />} />
           
           <Route path="*" element={<NotFound />} />
         </Routes>
