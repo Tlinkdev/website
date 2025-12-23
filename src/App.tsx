@@ -20,6 +20,7 @@ import Fibre from "./pages/Fibre";
 import Vpn from "./pages/Vpn";
 import PbxStandard from "./pages/PbxStandard";
 import Formation from "./pages/Formation";
+import Audit from "./pages/Audit";
 import NotFound from "./pages/NotFound";
 import { AdminLogin } from "./pages/AdminLogin";
 import { AdminDashboard } from "./pages/AdminDashboard";
@@ -72,8 +73,8 @@ const App = () => (
           <Route path="/solutions/studio-musical" element={<PlaceholderPage />} />
           <Route path="/solutions/supervision" element={<PlaceholderPage />} />
           
-          {/* Other pages */}
-          <Route path="/audit" element={<PlaceholderPage />} />
+            {/* Other pages */}
+            <Route path="/audit" element={<Audit />} />
           <Route path="/relation-clients" element={<PlaceholderPage />} />
           <Route path="/t-link" element={<PlaceholderPage />} />
           <Route path="/t-link/societe" element={<PlaceholderPage />} />
