@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { 
   Mail, 
@@ -17,6 +18,15 @@ export function Contact() {
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [isSuccess, setIsSuccess] = React.useState(false);
   const [imageFile, setImageFile] = React.useState<File | null>(null);
+  const [searchParams] = useSearchParams();
+  const [subjectValue, setSubjectValue] = React.useState("");
+
+  useEffect(() => {
+    const subjectParam = searchParams.get("subject");
+    if (subjectParam) {
+      setSubjectValue(subjectParam);
+    }
+  }, [searchParams]);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
@@ -308,18 +318,20 @@ export function Contact() {
                         </div>
                       </div>
 
-                      <div className="space-y-2">
-                        <label className="text-sm font-semibold text-slate-700 ml-1">
-                          Objet de votre demande <span className="text-red-500">*</span>
-                        </label>
-                        <input 
-                          name="objet"
-                          type="text" 
-                          required
-                          placeholder="Audit réseau, Devis installation..."
-                          className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 ring-[#2DD4BF]/10 focus:border-[#2DD4BF] transition-all"
-                        />
-                      </div>
+                          <div className="space-y-2">
+                          <label className="text-sm font-semibold text-slate-700 ml-1">
+                            Objet de votre demande <span className="text-red-500">*</span>
+                          </label>
+                          <input 
+                            name="objet"
+                            type="text" 
+                            required
+                            value={subjectValue}
+                            onChange={(e) => setSubjectValue(e.target.value)}
+                            placeholder="Audit réseau, Devis installation..."
+                            className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 ring-[#2DD4BF]/10 focus:border-[#2DD4BF] transition-all"
+                          />
+                        </div>
 
                       <div className="space-y-2">
                         <label className="text-sm font-semibold text-slate-700 ml-1">
