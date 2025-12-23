@@ -71,10 +71,7 @@ export const PolitiqueConfidentialite = () => {
       <div className="min-h-screen bg-slate-50">
         {/* Hero Section */}
         <div 
-          className="relative py-20 text-white -mt-20 pt-32 lg:pt-40 overflow-hidden bg-cover bg-center"
-          style={{ 
-            backgroundImage: `linear-gradient(to right, rgba(0, 48, 135, 0.95), rgba(0, 24, 69, 0.8)), url('https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/image-1766493814311.png?width=8000&height=8000&resize=contain')` 
-          }}
+          className="relative py-20 text-white -mt-20 pt-32 lg:pt-40 overflow-hidden hero-gradient"
         >
           <div className="container mx-auto px-4 relative z-10">
             <div className="flex flex-col md:flex-row items-center gap-12">
@@ -111,13 +108,13 @@ export const PolitiqueConfidentialite = () => {
                       <button
                         key={section.id}
                         onClick={() => scrollToSection(section.id)}
-                        className={`w-full flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
-                          activeSection === section.id
-                            ? "bg-white text-tlink-blue shadow-sm ring-1 ring-slate-200"
-                            : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-                        }`}
-                      >
-                        <Icon className={`w-4 h-4 ${activeSection === section.id ? "text-tlink-blue" : "text-slate-400"}`} />
+                          className={`w-full flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
+                            activeSection === section.id
+                              ? "bg-white text-primary-blue shadow-sm ring-1 ring-slate-200"
+                              : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                          }`}
+                        >
+                          <Icon className={`w-4 h-4 ${activeSection === section.id ? "text-primary-blue" : "text-slate-400"}`} />
                         {section.title}
                       </button>
                     );
@@ -130,9 +127,9 @@ export const PolitiqueConfidentialite = () => {
             <main className="lg:w-3/4">
               <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
                 <div className="p-8 md:p-12">
-                  <div className="prose prose-slate max-w-none prose-headings:text-tlink-blue prose-a:text-tlink-blue hover:prose-a:text-tlink-dark-blue prose-strong:text-slate-900">
-                    <p className="lead text-lg text-slate-600 mb-12">
-                      La présente Charte des données personnelles fait partie intégrante des Conditions d'utilisation du site <span className="font-semibold text-tlink-blue">tlinkoperateur.com</span>. 
+                    <div className="prose prose-slate max-w-none prose-headings:text-primary-blue prose-a:text-primary-blue hover:prose-a:text-deep-navy prose-strong:text-slate-900">
+                      <p className="lead text-lg text-slate-600 mb-12">
+                        La présente Charte des données personnelles fait partie intégrante des Conditions d'utilisation du site <span className="font-semibold text-primary-blue">tlinkoperateur.com</span>. 
                       Nous nous réservons le droit de modifier la Charte à tout moment en mettant en ligne la nouvelle version. Cette nouvelle version de la Charte entrera en vigueur 15 jours après sa mise en ligne.
                     </p>
 
@@ -141,7 +138,7 @@ export const PolitiqueConfidentialite = () => {
                     {/* Section 1 */}
                     <section id="utilisation" className="scroll-mt-24 mb-16">
                       <div className="flex items-center gap-3 mb-6">
-                        <div className="p-2 bg-blue-50 rounded-lg text-tlink-blue">
+                        <div className="p-2 bg-blue-50 rounded-lg text-primary-blue">
                           <Eye className="w-6 h-6" />
                         </div>
                         <h2 className="m-0">1. Utilisation du site et données recueillies</h2>
@@ -163,7 +160,7 @@ export const PolitiqueConfidentialite = () => {
                     {/* Section 2 */}
                     <section id="cookies" className="scroll-mt-24 mb-16">
                       <div className="flex items-center gap-3 mb-6">
-                        <div className="p-2 bg-blue-50 rounded-lg text-tlink-blue">
+                        <div className="p-2 bg-blue-50 rounded-lg text-primary-blue">
                           <Cookie className="w-6 h-6" />
                         </div>
                         <h2 className="m-0">2. Cookies</h2>
@@ -184,7 +181,7 @@ export const PolitiqueConfidentialite = () => {
                             { name: "Apple Safari", url: "https://support.apple.com/fr-fr/HT201265" },
                           ].map((browser) => (
                             <li key={browser.name} className="flex items-center gap-2">
-                              <ChevronRight className="w-4 h-4 text-tlink-blue" />
+                              <ChevronRight className="w-4 h-4 text-primary-blue" />
                               <a href={browser.url} target="_blank" rel="noopener noreferrer" className="no-underline hover:underline font-medium">
                                 Paramétrer sur {browser.name}
                               </a>
@@ -200,7 +197,7 @@ export const PolitiqueConfidentialite = () => {
                     {/* Section 3 */}
                     <section id="donnees" className="scroll-mt-24 mb-16">
                       <div className="flex items-center gap-3 mb-6">
-                        <div className="p-2 bg-blue-50 rounded-lg text-tlink-blue">
+                        <div className="p-2 bg-blue-50 rounded-lg text-primary-blue">
                           <FileText className="w-6 h-6" />
                         </div>
                         <h2 className="m-0">3. Utilisation des données personnelles</h2>
@@ -219,7 +216,7 @@ export const PolitiqueConfidentialite = () => {
                     {/* Section 4 */}
                     <section id="securite" className="scroll-mt-24 mb-16">
                       <div className="flex items-center gap-3 mb-6">
-                        <div className="p-2 bg-blue-50 rounded-lg text-tlink-blue">
+                        <div className="p-2 bg-blue-50 rounded-lg text-primary-blue">
                           <Lock className="w-6 h-6" />
                         </div>
                         <h2 className="m-0">4. Sécurité</h2>
@@ -232,7 +229,7 @@ export const PolitiqueConfidentialite = () => {
                     {/* Section 5 */}
                     <section id="spamming" className="scroll-mt-24 mb-16">
                       <div className="flex items-center gap-3 mb-6">
-                        <div className="p-2 bg-blue-50 rounded-lg text-tlink-blue">
+                        <div className="p-2 bg-blue-50 rounded-lg text-primary-blue">
                           <Mail className="w-6 h-6" />
                         </div>
                         <h2 className="m-0">5. Spamming</h2>
@@ -245,7 +242,7 @@ export const PolitiqueConfidentialite = () => {
                     {/* Section 6 */}
                     <section id="droits" className="scroll-mt-24 mb-16">
                       <div className="flex items-center gap-3 mb-6">
-                        <div className="p-2 bg-blue-50 rounded-lg text-tlink-blue">
+                        <div className="p-2 bg-blue-50 rounded-lg text-primary-blue">
                           <Shield className="w-6 h-6" />
                         </div>
                         <h2 className="m-0">6. Droit de refus, d'accès et de rectification</h2>
@@ -269,7 +266,7 @@ export const PolitiqueConfidentialite = () => {
                     {/* Section 7 */}
                     <section id="fermeture" className="scroll-mt-24 mb-16">
                       <div className="flex items-center gap-3 mb-6">
-                        <div className="p-2 bg-blue-50 rounded-lg text-tlink-blue">
+                        <div className="p-2 bg-blue-50 rounded-lg text-primary-blue">
                           <UserX className="w-6 h-6" />
                         </div>
                         <h2 className="m-0">7. Fermeture de compte</h2>
@@ -282,7 +279,7 @@ export const PolitiqueConfidentialite = () => {
                     {/* Section 8 */}
                     <section id="mentions" className="scroll-mt-24 mb-16">
                       <div className="flex items-center gap-3 mb-6">
-                        <div className="p-2 bg-blue-50 rounded-lg text-tlink-blue">
+                        <div className="p-2 bg-blue-50 rounded-lg text-primary-blue">
                           <Scale className="w-6 h-6" />
                         </div>
                         <h2 className="m-0">8. Mentions légales</h2>
@@ -298,7 +295,7 @@ export const PolitiqueConfidentialite = () => {
                     {/* Section 9 */}
                     <section id="rgpd" className="scroll-mt-24">
                       <div className="flex items-center gap-3 mb-6">
-                        <div className="p-2 bg-blue-50 rounded-lg text-tlink-blue">
+                        <div className="p-2 bg-blue-50 rounded-lg text-primary-blue">
                           <UserCheck className="w-6 h-6" />
                         </div>
                         <h2 className="m-0">9. RGPD</h2>
@@ -308,16 +305,16 @@ export const PolitiqueConfidentialite = () => {
                       </p>
                       <ul className="bg-blue-50 p-6 rounded-xl list-none pl-0 space-y-4 border border-blue-100">
                         <li className="flex gap-3">
-                          <div className="mt-1 h-2 w-2 rounded-full bg-tlink-blue shrink-0" />
-                          <span><strong className="text-tlink-blue">Droit d'information :</strong> Mise en avant claire des politiques de confidentialité sur tous nos supports.</span>
+                          <div className="mt-1 h-2 w-2 rounded-full bg-primary-blue shrink-0" />
+                          <span><strong className="text-primary-blue">Droit d'information :</strong> Mise en avant claire des politiques de confidentialité sur tous nos supports.</span>
                         </li>
                         <li className="flex gap-3">
-                          <div className="mt-1 h-2 w-2 rounded-full bg-tlink-blue shrink-0" />
-                          <span><strong className="text-tlink-blue">Droit d'opposition :</strong> Formulaire de contact disponible pour exercer ce droit facilement.</span>
+                          <div className="mt-1 h-2 w-2 rounded-full bg-primary-blue shrink-0" />
+                          <span><strong className="text-primary-blue">Droit d'opposition :</strong> Formulaire de contact disponible pour exercer ce droit facilement.</span>
                         </li>
                         <li className="flex gap-3">
-                          <div className="mt-1 h-2 w-2 rounded-full bg-tlink-blue shrink-0" />
-                          <span><strong className="text-tlink-blue">Droit d'accès et rectification :</strong> Procédures simplifiées pour l'exercice de vos droits.</span>
+                          <div className="mt-1 h-2 w-2 rounded-full bg-primary-blue shrink-0" />
+                          <span><strong className="text-primary-blue">Droit d'accès et rectification :</strong> Procédures simplifiées pour l'exercice de vos droits.</span>
                         </li>
                       </ul>
                     </section>
