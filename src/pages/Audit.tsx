@@ -160,57 +160,6 @@ const Audit = () => {
         </div>
       </section>
 
-      {/* 2️⃣ Intro Section – Comprendre votre environnement (Asymmetric Layout) */}
-      <section className="py-24 bg-white overflow-hidden">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col lg:flex-row items-center gap-16">
-            <div className="w-full lg:w-1/2 relative">
-              <div className="absolute -top-12 -left-12 w-64 h-64 bg-primary/5 rounded-full blur-3xl" />
-              <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl transform lg:-rotate-2">
-                <img 
-                  src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/AUDIT-1-1766502348496.jpg" 
-                  alt="Comprendre votre environnement" 
-                  className="w-full h-[500px] object-cover"
-                />
-              </div>
-              <div className="absolute -bottom-8 -right-8 bg-white p-8 rounded-3xl shadow-xl border border-slate-100 max-w-xs animate-bounce-slow">
-                <Activity className="h-10 w-10 text-primary mb-4" />
-                <p className="text-slate-900 font-bold text-lg">Visibilité Totale</p>
-                <p className="text-slate-500 text-sm">Comprendre l'environnement légal, technique et sociologique de vos télécoms.</p>
-              </div>
-            </div>
-            <div className="w-full lg:w-1/2 space-y-8">
-              <div className="inline-flex items-center gap-2 text-primary text-sm font-bold uppercase tracking-wider">
-                <LayoutDashboard className="h-4 w-4" />
-                Diagnostic Stratégique
-              </div>
-              <h2 className="text-3xl md:text-5xl font-display font-bold text-slate-900 leading-tight">
-                Comprendre votre <span className="text-primary italic">environnement</span> télécom
-              </h2>
-              <p className="text-slate-600 text-lg leading-relaxed">
-                La téléphonie professionnelle peut parfois manquer de transparence et paraître opaque. Notre mission est de vous apporter une clarté totale sur vos usages et vos coûts.
-              </p>
-              <div className="grid gap-6">
-                {[
-                  { title: "Transparence Technique", desc: "Nous démystifions les notions complexes pour une compréhension simple." },
-                  { title: "Maîtrise des Coûts", desc: "Identifiez chaque euro dépensé et optimisez votre budget." }
-                ].map((item, i) => (
-                  <div key={i} className="flex gap-4 p-6 rounded-2xl bg-slate-50 border border-slate-100 items-start">
-                    <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm shrink-0">
-                      <Zap className="h-5 w-5 text-accent" />
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-slate-900 mb-1">{item.title}</h4>
-                      <p className="text-slate-600 text-sm">{item.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* 3️⃣ Processus Section (Layered Approach) */}
       <section className="py-24 bg-slate-900 text-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
