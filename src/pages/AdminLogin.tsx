@@ -41,79 +41,74 @@ export function AdminLogin() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0A0C10] flex flex-col items-center justify-center p-4 relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-600/20 blur-[120px] rounded-full" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-blue-900/20 blur-[120px] rounded-full" />
-      
-      <div className="mb-8 text-center animate-in fade-in slide-in-from-bottom-4 duration-700 relative z-10">
-        <div className="bg-white/5 backdrop-blur-xl p-5 rounded-3xl border border-white/10 shadow-2xl inline-block mb-6">
+    <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-4">
+      <div className="mb-8 text-center animate-in fade-in slide-in-from-bottom-4 duration-700">
+        <div className="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 inline-block mb-4">
           <img 
             src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/logo-tlink-D5qTB_pD-1.png"
             alt="Logo"
-            className="h-10 w-auto brightness-0 invert"
+            className="h-10 w-auto"
           />
         </div>
-        <h1 className="text-3xl font-bold text-white tracking-tight">Espace Administration</h1>
-        <p className="text-slate-400 mt-2 font-medium">Gérez votre infrastructure avec élégance</p>
+        <h1 className="text-2xl font-bold text-slate-900">Espace Administration</h1>
+        <p className="text-slate-500 mt-2">Gérez vos utilisateurs et vos messages</p>
       </div>
 
-      <Card className="w-full max-w-md bg-white/5 backdrop-blur-2xl border-white/10 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.5)] overflow-hidden animate-in zoom-in-95 duration-500 relative z-10">
-        <CardHeader className="space-y-2 pb-8 pt-8 px-8">
-          <CardTitle className="text-2xl text-center text-white">Connexion</CardTitle>
-          <CardDescription className="text-center text-slate-400">
-            Identifiez-vous pour accéder au centre de contrôle
+      <Card className="w-full max-w-md border-slate-200 shadow-xl shadow-slate-200/50 overflow-hidden animate-in zoom-in-95 duration-500">
+        <div className="h-2 bg-blue-600 w-full" />
+        <CardHeader className="space-y-1 pb-6">
+          <CardTitle className="text-xl text-center">Connexion</CardTitle>
+          <CardDescription className="text-center">
+            Entrez vos identifiants pour accéder au tableau de bord
           </CardDescription>
         </CardHeader>
-        <CardContent className="px-8 pb-10">
-          <form onSubmit={handleLogin} className="space-y-5">
+        <CardContent>
+          <form onSubmit={handleLogin} className="space-y-4">
             <div className="space-y-2">
-              <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider ml-1">Utilisateur</label>
               <div className="relative">
-                <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-500" />
+                <User className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
                 <Input
-                  placeholder="admin_tlink"
+                  placeholder="Nom d'utilisateur"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  className="pl-11 h-12 bg-white/5 border-white/10 text-white placeholder:text-slate-600 focus:border-blue-500/50 focus:ring-blue-500/20 transition-all rounded-xl"
+                  className="pl-10 h-11 border-slate-200 focus:border-blue-400 focus:ring-blue-100 transition-all"
                   required
                 />
               </div>
             </div>
             <div className="space-y-2">
-              <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider ml-1">Mot de passe</label>
               <div className="relative">
-                <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-500" />
+                <Lock className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
                 <Input
                   type="password"
-                  placeholder="••••••••"
+                  placeholder="Mot de passe"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="pl-11 h-12 bg-white/5 border-white/10 text-white placeholder:text-slate-600 focus:border-blue-500/50 focus:ring-blue-500/20 transition-all rounded-xl"
+                  className="pl-10 h-11 border-slate-200 focus:border-blue-400 focus:ring-blue-100 transition-all"
                   required
                 />
               </div>
             </div>
             <Button 
               type="submit" 
-              className="w-full h-12 bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-xl shadow-blue-600/20 transition-all active:scale-[0.98] rounded-xl mt-4" 
+              className="w-full h-11 bg-blue-600 hover:bg-blue-700 font-bold shadow-lg shadow-blue-100 transition-all active:scale-[0.98]" 
               disabled={loading}
             >
               {loading ? (
                 <>
-                  <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                  Authentification...
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Connexion en cours...
                 </>
               ) : (
-                "Accéder au Dashboard"
+                "Se connecter"
               )}
             </Button>
           </form>
         </CardContent>
       </Card>
       
-      <p className="mt-8 text-sm text-slate-600 font-medium relative z-10">
-        © {new Date().getFullYear()} T-Link Network • Systèmes Sécurisés
+      <p className="mt-8 text-sm text-slate-400">
+        © {new Date().getFullYear()} T-Link Network Opérateur • Sécurisé par Supabase
       </p>
     </div>
   );
