@@ -1,130 +1,104 @@
 import React from 'react';
+import { Clock, Euro, Users, CheckCircle, User, GraduationCap } from 'lucide-react';
 
 const TechnicianCourseDetails: React.FC = () => {
   return (
-    <section className="bg-transparent py-12">
-      <div className="container mx-auto px-4 max-w-[1170px]">
-        <div className="flex flex-col lg:flex-row rounded-3xl overflow-hidden bg-white shadow-xl border border-slate-100">
-          {/* Left Side: Content */}
-          <div className="w-full lg:w-[60%] p-8 lg:p-12">
-            <div className="inline-block px-4 py-1.5 mb-6 text-xs font-bold tracking-wider text-tlink-blue uppercase bg-blue-50 rounded-full">
-              Formation Technique
+    <section className="bg-white py-24 relative overflow-hidden">
+      {/* Decorative background element */}
+      <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/4 w-[500px] h-[500px] bg-blue-50 rounded-full blur-3xl opacity-50 -z-10" />
+      
+      <div className="container mx-auto px-4 lg:max-w-6xl">
+        <div className="flex flex-col lg:flex-row gap-16 items-center">
+          {/* Content Side */}
+          <div className="w-full lg:w-1/2 order-2 lg:order-1">
+            <div className="inline-flex items-center space-x-2 bg-blue-50 text-blue-700 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest mb-6">
+              <GraduationCap className="w-4 h-4" />
+              <span>Formation Technique</span>
             </div>
-            <h3 className="text-2xl lg:text-3xl font-bold text-slate-900 mb-8 leading-tight">
-              Technicien Installation Telecom et Réseau
-            </h3>
             
-            <p className="text-slate-600 mb-8 text-lg">
-              Notion de base sur la programmation et la mise en place technique de système de communication.
+            <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 leading-tight mb-8">
+              TECHNICIEN INSTALLATION TELECOM ET RESEAU
+            </h2>
+            
+            <p className="text-slate-600 text-lg mb-10 leading-relaxed">
+              Acquérez les notions de base sur la programmation et la mise en place technique de systèmes de communication modernes. Une formation immersive pour devenir un expert terrain.
             </p>
 
-            {/* Info Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
-              <div className="flex flex-col items-center justify-center p-4 rounded-2xl bg-slate-50 border border-slate-100 transition-hover duration-300 hover:shadow-md">
-                <div className="p-2 bg-white rounded-xl shadow-sm mb-3">
-                  <img 
-                    src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-tlinkoperateur-com/assets/svgs/Icon_time-1.svg" 
-                    alt="Durée" 
-                    className="w-6 h-6"
-                  />
+            <div className="grid grid-cols-2 gap-6 mb-10">
+              <div className="flex items-start space-x-4">
+                <div className="bg-blue-100 p-3 rounded-lg text-blue-600">
+                  <Clock className="w-6 h-6" />
                 </div>
-                <span className="text-slate-400 text-xs font-semibold uppercase tracking-wider mb-1">Durée</span>
-                <span className="text-slate-900 font-bold">35 Heures</span>
+                <div>
+                  <p className="text-slate-900 font-bold text-lg">35 Heures</p>
+                  <p className="text-slate-500 text-sm">Durée totale</p>
+                </div>
               </div>
-
-              <div className="flex flex-col items-center justify-center p-4 rounded-2xl bg-slate-50 border border-slate-100 transition-hover duration-300 hover:shadow-md">
-                <div className="p-2 bg-white rounded-xl shadow-sm mb-3">
-                  <img 
-                    src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-tlinkoperateur-com/assets/svgs/Icon_euro-2.svg" 
-                    alt="Prix" 
-                    className="w-6 h-6"
-                  />
+              <div className="flex items-start space-x-4">
+                <div className="bg-blue-100 p-3 rounded-lg text-blue-600">
+                  <Euro className="w-6 h-6" />
                 </div>
-                <span className="text-slate-400 text-xs font-semibold uppercase tracking-wider mb-1">Prix</span>
-                <span className="text-slate-900 font-bold">2 380 €</span>
+                <div>
+                  <p className="text-slate-900 font-bold text-lg">2 380 €</p>
+                  <p className="text-slate-500 text-sm">Investissement</p>
+                </div>
               </div>
-
-              <div className="flex flex-col items-center justify-center p-4 rounded-2xl bg-slate-50 border border-slate-100 transition-hover duration-300 hover:shadow-md">
-                <div className="p-2 bg-white rounded-xl shadow-sm mb-3">
-                  <img 
-                    src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-tlinkoperateur-com/assets/svgs/Icon_participant-3.svg" 
-                    alt="Participants" 
-                    className="w-6 h-6"
-                  />
+              <div className="flex items-start space-x-4">
+                <div className="bg-blue-100 p-3 rounded-lg text-blue-600">
+                  <Users className="w-6 h-6" />
                 </div>
-                <span className="text-slate-400 text-xs font-semibold uppercase tracking-wider mb-1">Participants</span>
-                <span className="text-slate-900 font-bold">1 à 12 pers.</span>
+                <div>
+                  <p className="text-slate-900 font-bold text-lg">1 - 12</p>
+                  <p className="text-slate-500 text-sm">Participants</p>
+                </div>
+              </div>
+              <div className="flex items-start space-x-4">
+                <div className="bg-blue-100 p-3 rounded-lg text-blue-600">
+                  <User className="w-6 h-6" />
+                </div>
+                <div>
+                  <p className="text-slate-900 font-bold text-lg uppercase">K. Tazir</p>
+                  <p className="text-slate-500 text-sm">Référent</p>
+                </div>
               </div>
             </div>
 
-            {/* Detailed Info Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
-              <div className="space-y-6">
-                <div>
-                  <h4 className="flex items-center gap-2 text-tlink-blue text-sm font-bold uppercase tracking-widest mb-3">
-                    <span className="w-1.5 h-1.5 rounded-full bg-tlink-blue"></span>
-                    Public concerné
-                  </h4>
-                  <p className="text-slate-600 leading-relaxed">
-                    Toute personne ayant un attrait pour l’IT et/ou voulant évoluer dans le domaine de la technique télécom.
-                  </p>
-                </div>
-
-                <div>
-                  <h4 className="flex items-center gap-2 text-tlink-blue text-sm font-bold uppercase tracking-widest mb-3">
-                    <span className="w-1.5 h-1.5 rounded-full bg-tlink-blue"></span>
-                    Prérequis
-                  </h4>
-                  <p className="text-slate-600 leading-relaxed">
-                    Maîtrise de la langue française.
-                  </p>
-                </div>
-              </div>
-
-              <div className="bg-blue-50/50 p-6 rounded-2xl border border-blue-100">
-                <h4 className="flex items-center gap-2 text-tlink-blue text-sm font-bold uppercase tracking-widest mb-3">
-                  <span className="w-1.5 h-1.5 rounded-full bg-tlink-blue"></span>
-                  Objectifs
+            <div className="space-y-6">
+              <div className="p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                <h4 className="font-bold text-slate-900 mb-2 flex items-center">
+                  <CheckCircle className="w-5 h-5 text-green-500 mr-2" />
+                  Objectifs de la formation
                 </h4>
-                <p className="text-slate-600 leading-relaxed italic">
-                  "Devenir technicien d’installation télécom et réseau, savoir administrer un système de communication et savoir raccorder un système télécom en entreprise."
-                </p>
-              </div>
-            </div>
-
-            {/* Bottom Footer Info */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-8 border-t border-slate-100">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center text-slate-500 font-bold text-sm">
-                  TK
-                </div>
-                <div>
-                  <p className="text-xs text-slate-400 font-bold uppercase tracking-tighter">Référent pédagogique</p>
-                  <p className="text-slate-900 font-bold">TAZIR KARIM</p>
-                </div>
-              </div>
-              
-              <div className="flex items-center gap-4 bg-amber-50 px-6 py-3 rounded-2xl border border-amber-100">
-                <img 
-                  src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-tlinkoperateur-com/assets/svgs/Icon_Certificat_aptitude-4.svg" 
-                  alt="Certification" 
-                  className="w-8 h-8"
-                />
-                <p className="text-amber-900 text-xs font-extrabold uppercase leading-tight tracking-tight">
-                  Attestation des acquis et <br/>certificat technique
+                <p className="text-slate-600 text-sm leading-relaxed">
+                  Devenir technicien d’installation télécom et réseau, savoir administrer un système de communication, et raccorder des systèmes télécom en entreprise.
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Right Side: Image with Overlay */}
-          <div className="w-full lg:w-[40%] relative min-h-[400px]">
-            <img
-              src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-tlinkoperateur-com/assets/images/photo1-8.jpeg"
-              alt="Technicien installation télécom et réseau"
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-tlink-blue/40 to-transparent"></div>
+          {/* Image Side */}
+          <div className="w-full lg:w-1/2 order-1 lg:order-2">
+            <div className="relative">
+              <div className="absolute -inset-4 bg-blue-600/10 rounded-[2rem] -rotate-3 -z-10" />
+              <img
+                src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-tlinkoperateur-com/assets/images/photo1-8.jpeg"
+                alt="Formation Technicien"
+                className="w-full h-full object-cover rounded-[2rem] shadow-2xl shadow-blue-900/20 aspect-square md:aspect-video lg:aspect-square"
+              />
+              
+              {/* Badge */}
+              <div className="absolute -bottom-6 -left-6 md:bottom-10 md:-left-10 bg-white p-6 rounded-2xl shadow-xl border border-slate-100 max-w-[240px]">
+                <div className="flex items-center space-x-3 mb-2">
+                  <div className="bg-green-100 p-1.5 rounded-full">
+                    <CheckCircle className="w-4 h-4 text-green-600" />
+                  </div>
+                  <p className="text-xs font-black text-slate-900 uppercase tracking-tighter">Certification</p>
+                </div>
+                <p className="text-xs text-slate-600 font-medium">
+                  Attestation des acquis et obtention du certificat technique T-LINK.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
