@@ -6,27 +6,25 @@ import StatisticsCounter from '@/components/sections/statistics-counter';
 import TechnicianCourseDetails from '@/components/sections/technician-course-details';
 import FormationTLinkInfo from '@/components/sections/formation-tlink-info';
 import WhyChooseUs from '@/components/sections/why-choose-us';
-import ContactFormSection from '@/components/sections/contact-form-section';
 
 export const Formation = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  return (
-    <div className="min-h-screen bg-white">
-      <Header />
-      <main>
-        <HeroSlider />
-        <StatisticsCounter />
-        <TechnicianCourseDetails />
-        <FormationTLinkInfo />
-        <WhyChooseUs />
-        <ContactFormSection />
-      </main>
-      <Footer />
-    </div>
-  );
+    return (
+      <div className="min-h-screen bg-white">
+        <Header />
+        <main>
+          <HeroSlider />
+          <StatisticsCounter />
+          <TechnicianCourseDetails />
+          <FormationTLinkInfo />
+          <WhyChooseUs />
+        </main>
+        <Footer />
+      </div>
+    );
 };
 
 export default Formation;
