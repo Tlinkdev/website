@@ -16,14 +16,13 @@ export const Formation = () => {
     return (
       <div className="min-h-screen bg-white">
         <Header />
-        <main>
-          <HeroSlider />
-          <StatisticsCounter />
-          <TechnicianCourseDetails />
-          <FormationTLinkInfo />
-          <WhyChooseUs />
-          <QualiopiSection />
-        </main>
+          <main>
+            <HeroSlider />
+            <TechnicianCourseDetails />
+            <FormationTLinkInfo />
+            <WhyChooseUs />
+            <QualiopiSection />
+          </main>
         <Footer />
       </div>
     );

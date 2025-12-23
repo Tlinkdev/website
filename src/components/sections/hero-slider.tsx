@@ -30,7 +30,7 @@ const HeroSlider = () => {
   }, []);
 
   return (
-    <section className="relative min-h-[90vh] flex items-center overflow-hidden pt-[80px]">
+    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden -mt-20 pt-20">
       {/* Background Slideshow */}
       <div className="absolute inset-0 z-0">
         {slides.map((slide, index) => (
@@ -40,7 +40,6 @@ const HeroSlider = () => {
               index === currentSlide ? "opacity-100 scale-105" : "opacity-0 scale-100"
             } transition-transform duration-[10000ms]`}
           >
-            <div className="absolute inset-0 bg-black/60 z-10" /> {/* Overlay for readability */}
             <img
               src={slide.url}
               alt={slide.alt}
@@ -50,25 +49,31 @@ const HeroSlider = () => {
         ))}
       </div>
 
+      {/* Dark Gradient Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-br from-[#0F172A]/95 via-[#0F172A]/85 to-[#2563EB]/40 z-[1]" />
+      
+      {/* Radial Glow Effect */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#2563EB]/20 via-transparent to-transparent z-[1]" />
+
+      {/* Bottom Gradient Transition */}
+      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white to-transparent z-[2]" />
+
       {/* Content */}
-      <div className="container relative z-20 mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="container relative z-10 mx-auto px-4 pt-32 lg:pt-40">
         <div className="max-w-4xl">
-          <div className="inline-flex items-center space-x-2 bg-blue-600/20 text-blue-400 px-3 py-1 rounded-full text-sm font-medium mb-6 backdrop-blur-md border border-blue-500/30">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
-            </span>
-            <span>Investissez dans votre avenir</span>
+          <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 mb-8 animate-in fade-in duration-700">
+            <span className="w-2 h-2 bg-[#2DD4BF] rounded-full animate-pulse shadow-[0_0_8px_rgba(45,212,191,0.8)]"></span>
+            <span className="text-white/90 text-[14px] font-semibold tracking-wide">Investissez dans votre avenir</span>
           </div>
           
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white mb-6 uppercase leading-tight tracking-tight">
+          <h1 className="text-[2.5rem] md:text-[3.5rem] lg:text-[4rem] xl:text-[4.5rem] font-heading font-extrabold text-white mb-6 leading-[1.1] tracking-tight animate-in slide-in-from-bottom-8 duration-700 uppercase">
             FORMATIONS <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">
+            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#2DD4BF] to-[#2563EB]">
               PROFESSIONNELLES
             </span>
           </h1>
           
-            <p className="text-lg md:text-xl text-gray-200 mb-10 font-light max-w-2xl leading-relaxed">
+            <p className="text-[1.125rem] lg:text-[1.25rem] text-white/70 mb-10 max-w-2xl leading-relaxed animate-in slide-in-from-bottom-10 duration-700">
               Développez vos compétences avec T-LINK. Nos formations spécialisées vous préparent aux métiers de demain dans les télécoms et les réseaux.
             </p>
           </div>
