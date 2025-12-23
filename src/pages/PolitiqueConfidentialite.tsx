@@ -70,7 +70,7 @@ export const PolitiqueConfidentialite = () => {
     <Layout>
       <div className="min-h-screen bg-slate-50">
         {/* Hero Section */}
-        <div className="bg-gradient-to-r from-tlink-blue to-tlink-dark-blue py-20 text-white">
+        <div className="bg-gradient-to-r from-tlink-blue to-tlink-dark-blue py-20 text-white -mt-20 pt-32 lg:pt-40">
           <div className="container mx-auto px-4">
             <h1 className="text-4xl md:text-5xl font-bold mb-4">Charte des données personnelles</h1>
             <p className="text-blue-100 max-w-2xl text-lg">
