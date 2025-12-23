@@ -21,12 +21,12 @@ export function Contact() {
   const [searchParams] = useSearchParams();
   const [subjectValue, setSubjectValue] = React.useState("");
 
-  useEffect(() => {
-    const subjectParam = searchParams.get("subject");
-    if (subjectParam) {
-      setSubjectValue(subjectParam);
-    }
-  }, [searchParams]);
+    useEffect(() => {
+      const subjectParam = searchParams.get("subject");
+      if (subjectParam && subjectParam !== subjectValue) {
+        setSubjectValue(subjectParam);
+      }
+    }, [searchParams, subjectValue]);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
