@@ -18,7 +18,7 @@ const slides: SlideData[] = [
   },
 ];
 
-const HeroSlider = () => {
+const HeroSlider = ({ showHeader = true }: { showHeader?: boolean }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
 
   useEffect(() => {
@@ -29,21 +29,23 @@ const HeroSlider = () => {
   }, []);
 
   return (
-    <section className="bg-white overflow-hidden pt-[120px] pb-5 md:pt-[150px]">
-      <div className="container mx-auto px-[15px] max-w-[1170px]">
+    <section className={`bg-white overflow-hidden ${showHeader ? 'pt-[120px] md:pt-[150px]' : 'pt-0'} pb-5`}>
+      <div className={`${showHeader ? 'container mx-auto px-[15px] max-w-[1170px]' : ''}`}>
         {/* Main Heading */}
-        <div className="mb-0">
-          <h1 className="text-[48px] font-extrabold text-[#333333] mb-2 uppercase leading-[1.2] tracking-tight">
-            FORMATIONS
-          </h1>
-          <p className="text-[16px] text-[#666666] mb-8 font-normal">
-            Les formations professionnelles : investissez dans votre avenir et développez vos compétences.
-          </p>
-        </div>
+        {showHeader && (
+          <div className="mb-0">
+            <h1 className="text-[48px] font-extrabold text-[#333333] mb-2 uppercase leading-[1.2] tracking-tight">
+              FORMATIONS
+            </h1>
+            <p className="text-[16px] text-[#666666] mb-8 font-normal">
+              Les formations professionnelles : investissez dans votre avenir et développez vos compétences.
+            </p>
+          </div>
+        )}
 
         {/* Slider Container */}
-        <div className="relative w-full aspect-[1140/600] md:aspect-[1170/650] bg-white group">
-          <div className="relative w-full h-full overflow-hidden shadow-[0_4px_15px_rgba(0,0,0,0.05)] border border-[#eeeeee] rounded-sm">
+        <div className={`relative w-full aspect-[1140/600] md:aspect-[1170/650] bg-white group ${!showHeader ? 'rounded-none shadow-none border-0' : ''}`}>
+          <div className={`relative w-full h-full overflow-hidden ${showHeader ? 'shadow-[0_4px_15px_rgba(0,0,0,0.05)] border border-[#eeeeee] rounded-sm' : ''}`}>
             {slides.map((slide, index) => (
               <div
                 key={index}

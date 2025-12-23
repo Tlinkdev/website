@@ -3,44 +3,45 @@ import { Link } from 'react-router-dom';
 
 export const QualiopiSection = () => {
   return (
-    <section className="py-12 bg-white">
-      <div className="container mx-auto px-4 text-center">
-        <h2 className="text-xl font-bold text-[#212529] mb-6 font-verdana">ACTION DE FORMATION</h2>
-        
-            <div className="flex justify-center mb-6">
-              <Link 
-                to="/politique-confidentialite" 
-              >
-                <img 
-                  alt="certificat" 
-                  src="https://tlinkoperateur.com/images/qualiopi.png" 
-                  className="h-48 w-auto object-contain"
-                />
-              </Link>
+    <section className="py-20 bg-slate-50">
+      <div className="container mx-auto px-4">
+        <div className="max-w-5xl mx-auto bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-slate-100 text-center">
+          <h2 className="text-sm font-bold text-tlink-blue uppercase tracking-[0.2em] mb-12">Action de Formation</h2>
+          
+          <div className="flex flex-col md:flex-row items-center justify-center gap-12 mb-12">
+            <Link to="/politique-confidentialite" className="shrink-0 transition-transform duration-300 hover:scale-105">
+              <img 
+                alt="Certification Qualiopi" 
+                src="https://tlinkoperateur.com/images/qualiopi.png" 
+                className="h-40 w-auto object-contain"
+              />
+            </Link>
+
+            <div className="text-left max-w-xl">
+              <p className="text-slate-600 mb-6 leading-relaxed">
+                T-LINK NETWORK OPERATEUR est un établissement de formation agréé sous le numéro <span className="font-bold text-slate-900">84692118369</span>. 
+                Inscrit au RCS LYON (Siret 85152424900014), code NAF 4652Z.
+              </p>
+              <p className="text-xs text-slate-400 font-medium uppercase tracking-wider">
+                &copy; 2019 - 2025 T-LINK FORMATION. Tous droits réservés.
+              </p>
             </div>
-          
-          <div className="max-w-4xl mx-auto text-[#212529] mb-8 font-verdana leading-relaxed">
-            <p className="mb-4">
-              T-LINK NETWORK OPERATEUR est un établissement de formation agréé sous le numéro 84692118369 RCS LYON Siret 85152424900014 code NAF 4652Z
-            </p>
-            <p className="font-semibold uppercase tracking-wider">
-              COPYRIGHT 2019- 2025 T-LINK FORMATION. www.tlinkoperateur.com
-            </p>
           </div>
-          
-          <div className="flex flex-col sm:flex-row justify-center gap-4 sm:gap-8 font-verdana text-sm">
-              <Link 
-                to="/politique-confidentialite" 
-                className="text-[#84cc16] hover:underline uppercase font-bold"
-              >
-                CERTIFICAT-ATTESTATION
-              </Link>
-          <a 
-            href="#hs_cos_wrapper_module_14966825599871244" 
-            className="text-[#84cc16] hover:underline uppercase font-bold"
-          >
-            RECLAMATION
-          </a>
+            
+          <div className="flex flex-wrap justify-center gap-6 pt-8 border-t border-slate-50">
+            <Link 
+              to="/politique-confidentialite" 
+              className="px-6 py-2 rounded-full border border-slate-200 text-slate-600 text-xs font-bold uppercase tracking-widest hover:bg-tlink-blue hover:text-white hover:border-tlink-blue transition-all duration-300"
+            >
+              Certificat & Attestation
+            </Link>
+            <a 
+              href="#reclamation" 
+              className="px-6 py-2 rounded-full border border-slate-200 text-slate-600 text-xs font-bold uppercase tracking-widest hover:bg-tlink-blue hover:text-white hover:border-tlink-blue transition-all duration-300"
+            >
+              Réclamation
+            </a>
+          </div>
         </div>
       </div>
     </section>

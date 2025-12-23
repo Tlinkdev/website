@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
-import { Header } from '@/components/layout/Header';
-import { Footer } from '@/components/layout/Footer';
+import { Layout } from "@/components/layout/Layout";
 import HeroSlider from '@/components/sections/hero-slider';
 import StatisticsCounter from '@/components/sections/statistics-counter';
 import TechnicianCourseDetails from '@/components/sections/technician-course-details';
@@ -13,20 +12,43 @@ export const Formation = () => {
     window.scrollTo(0, 0);
   }, []);
 
-    return (
-      <div className="min-h-screen bg-white">
-        <Header />
-        <main>
-          <HeroSlider />
-          <StatisticsCounter />
-          <TechnicianCourseDetails />
-          <FormationTLinkInfo />
-          <WhyChooseUs />
-          <QualiopiSection />
+  return (
+    <Layout>
+      <div className="min-h-screen bg-slate-50">
+        {/* Hero Section Header */}
+        <div className="bg-gradient-to-r from-tlink-blue to-tlink-dark-blue text-white -mt-20 pt-32 lg:pt-40 pb-20">
+          <div className="container mx-auto px-4">
+            <h1 className="text-[48px] font-extrabold mb-4 uppercase leading-[1.2] tracking-tight">
+              NOS FORMATIONS
+            </h1>
+            <p className="text-blue-100 max-w-2xl text-lg mb-8">
+              Les formations professionnelles : investissez dans votre avenir et développez vos compétences avec T-Link.
+            </p>
+          </div>
+        </div>
+
+        <main className="-mt-12">
+          <div className="container mx-auto px-4">
+             {/* Integrated Hero Slider with shadow and rounded corners */}
+            <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
+              <HeroSlider showHeader={false} />
+            </div>
+          </div>
+          
+          <div className="mt-16">
+            <StatisticsCounter />
+          </div>
+
+          <div className="space-y-24 py-16">
+            <TechnicianCourseDetails />
+            <FormationTLinkInfo />
+            <WhyChooseUs />
+            <QualiopiSection />
+          </div>
         </main>
-        <Footer />
       </div>
-    );
+    </Layout>
+  );
 };
 
 export default Formation;
