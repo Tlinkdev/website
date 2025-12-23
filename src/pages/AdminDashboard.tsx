@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/lib/supabase";
 import { Button } from "@/components/ui/button";
-import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
@@ -16,22 +16,23 @@ import {
 import {
   Trash2, 
   LogOut, 
-  UserPlus, 
   Eye, 
   Search, 
   Users, 
   MessageSquare, 
   ShieldAlert,
   Calendar,
-  Filter,
   Menu,
   MoreVertical,
   CheckCircle2,
   Mail,
   User,
-  Info,
   X,
-  FileText
+  FileText,
+  TrendingUp,
+  Clock,
+  ExternalLink,
+  Plus
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -194,71 +195,78 @@ export function AdminDashboard() {
   const renderSidebar = (isMobile = false) => {
     const isOpen = isMobile ? true : isSidebarOpen;
     return (
-      <div className="flex flex-col h-full">
+      <div className="flex flex-col h-full bg-[#1e293b] text-slate-300">
         <div className="p-6">
-          <div className={cn("flex items-center gap-2 font-bold text-xl text-primary", !isOpen && "justify-center")}>
-            <ShieldAlert className="w-8 h-8" />
-            {isOpen && <span>Panel Admin</span>}
+          <div className={cn("flex items-center gap-3 font-bold text-xl text-white", !isOpen && "justify-center")}>
+            <div className="bg-blue-600 p-2 rounded-xl">
+              <ShieldAlert className="w-6 h-6 text-white" />
+            </div>
+            {isOpen && <span>T-Link Admin</span>}
           </div>
         </div>
 
-        <nav className="flex-1 px-4 space-y-2">
-          <button
-            onClick={() => {
-              setActiveTab("submissions");
-              if (isMobile) setIsMobileMenuOpen(false);
-            }}
-            className={cn(
-              "w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all",
-              activeTab === "submissions" 
-                ? "bg-primary text-primary-foreground font-semibold shadow-md shadow-primary/20" 
-                : "text-slate-500 hover:bg-slate-100",
-              !isOpen && "justify-center px-2"
-            )}
-          >
-            <MessageSquare className="w-5 h-5 shrink-0" />
-            {isOpen && (
-              <>
-                <span>Messages</span>
-                {unreadCount > 0 && (
-                  <Badge variant="destructive" className="ml-auto">
-                    {unreadCount}
-                  </Badge>
-                )}
-              </>
-            )}
-            {!isOpen && unreadCount > 0 && (
-              <div className="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full" />
-            )}
-          </button>
-          
-          {isAdmin && (
+        <div className="px-4 py-4">
+          <div className={cn("text-[10px] font-bold text-slate-500 uppercase tracking-widest px-4 mb-4", !isOpen && "text-center")}>
+            Menu Principal
+          </div>
+          <nav className="space-y-1">
             <button
               onClick={() => {
-                setActiveTab("users");
+                setActiveTab("submissions");
                 if (isMobile) setIsMobileMenuOpen(false);
               }}
               className={cn(
-                "w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all",
-                activeTab === "users" 
-                  ? "bg-primary text-primary-foreground font-semibold shadow-md shadow-primary/20" 
-                  : "text-slate-500 hover:bg-slate-100",
-                !isOpen && "justify-center px-2"
+                "w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group relative",
+                activeTab === "submissions" 
+                  ? "bg-blue-600 text-white font-semibold shadow-lg shadow-blue-900/40" 
+                  : "hover:bg-slate-800 hover:text-white",
+                !isOpen && "justify-center px-0"
               )}
             >
-              <Users className="w-5 h-5 shrink-0" />
-              {isOpen && <span>Utilisateurs</span>}
+              <MessageSquare className={cn("w-5 h-5 shrink-0 transition-colors", activeTab === "submissions" ? "text-white" : "text-slate-400 group-hover:text-white")} />
+              {isOpen && (
+                <>
+                  <span>Messages</span>
+                  {unreadCount > 0 && (
+                    <span className="ml-auto bg-blue-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full ring-2 ring-[#1e293b]">
+                      {unreadCount}
+                    </span>
+                  )}
+                </>
+              )}
+              {!isOpen && unreadCount > 0 && (
+                <div className="absolute top-2 right-2 w-2 h-2 bg-blue-500 rounded-full ring-2 ring-[#1e293b]" />
+              )}
             </button>
-          )}
-        </nav>
+            
+            {isAdmin && (
+              <button
+                onClick={() => {
+                  setActiveTab("users");
+                  if (isMobile) setIsMobileMenuOpen(false);
+                }}
+                className={cn(
+                  "w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group",
+                  activeTab === "users" 
+                    ? "bg-blue-600 text-white font-semibold shadow-lg shadow-blue-900/40" 
+                    : "hover:bg-slate-800 hover:text-white",
+                  !isOpen && "justify-center px-0"
+                )}
+              >
+                <Users className={cn("w-5 h-5 shrink-0 transition-colors", activeTab === "users" ? "text-white" : "text-slate-400 group-hover:text-white")} />
+                {isOpen && <span>Utilisateurs</span>}
+              </button>
+            )}
+          </nav>
+        </div>
 
-        <div className="p-4 mt-auto">
+        <div className="p-4 mt-auto border-t border-slate-800">
           <Button 
             variant="ghost" 
             onClick={handleLogout}
             className={cn(
-              "w-full flex items-center gap-3 text-slate-500 hover:text-red-600 hover:bg-red-50 rounded-xl px-4",
-              isOpen ? "justify-start" : "justify-center px-2"
+              "w-full flex items-center gap-3 text-slate-400 hover:text-white hover:bg-red-500/10 rounded-xl px-4",
+              isOpen ? "justify-start" : "justify-center px-0"
             )}
           >
             <LogOut className="w-5 h-5 shrink-0" />
@@ -270,14 +278,16 @@ export function AdminDashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col md:flex-row">
+    <div className="min-h-screen bg-[#f8fafc] flex flex-col md:flex-row font-sans">
       {/* Mobile Header */}
-      <header className="md:hidden bg-white border-b border-slate-200 p-4 sticky top-0 z-50 flex items-center justify-between">
-        <div className="flex items-center gap-2 font-bold text-lg text-primary">
-          <ShieldAlert className="w-6 h-6" />
-          <span>Panel Admin</span>
+      <header className="md:hidden bg-[#1e293b] text-white p-4 sticky top-0 z-50 flex items-center justify-between shadow-lg">
+        <div className="flex items-center gap-2 font-bold text-lg">
+          <div className="bg-blue-600 p-1.5 rounded-lg">
+            <ShieldAlert className="w-5 h-5" />
+          </div>
+          <span>T-Link Admin</span>
         </div>
-        <Button variant="ghost" size="icon" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
+        <Button variant="ghost" size="icon" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="text-white hover:bg-slate-800">
           {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </Button>
       </header>
@@ -285,8 +295,8 @@ export function AdminDashboard() {
       {/* Mobile Sidebar */}
       {isMobileMenuOpen && (
         <>
-          <div className="fixed inset-0 bg-black/50 z-40 md:hidden" onClick={() => setIsMobileMenuOpen(false)} />
-          <aside className="fixed inset-y-0 left-0 w-72 bg-white z-50 transition-transform duration-300 transform md:hidden translate-x-0">
+          <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-40 md:hidden" onClick={() => setIsMobileMenuOpen(false)} />
+          <aside className="fixed inset-y-0 left-0 w-72 z-50 transition-transform duration-300 transform md:hidden translate-x-0 shadow-2xl">
             {renderSidebar(true)}
           </aside>
         </>
@@ -294,119 +304,123 @@ export function AdminDashboard() {
 
       {/* Desktop Sidebar */}
       <aside className={cn(
-        "bg-white border-r border-slate-200 transition-all duration-300 hidden md:block sticky top-0 h-screen",
-        isSidebarOpen ? "w-72" : "w-20"
+        "transition-all duration-300 hidden md:block sticky top-0 h-screen shadow-xl z-20 overflow-hidden",
+        isSidebarOpen ? "w-64" : "w-20"
       )}>
         {renderSidebar(false)}
       </aside>
 
       {/* Main Content */}
       <main className="flex-1 flex flex-col min-w-0">
-        <header className="bg-white/80 backdrop-blur-md border-b border-slate-200 p-4 sticky top-0 z-30 hidden md:block">
-          <div className="flex justify-between items-center max-w-[1600px] mx-auto">
+        <header className="bg-white border-b border-slate-200 h-16 sticky top-0 z-30 hidden md:block">
+          <div className="h-full px-8 flex justify-between items-center">
             <div className="flex items-center gap-4">
-              <Button variant="ghost" size="icon" onClick={() => setIsSidebarOpen(!isSidebarOpen)} className="hidden md:flex">
+              <Button variant="ghost" size="icon" onClick={() => setIsSidebarOpen(!isSidebarOpen)} className="text-slate-500 hover:bg-slate-100 rounded-lg">
                 <Menu className="w-5 h-5" />
               </Button>
-              <h1 className="text-xl font-bold text-slate-900 capitalize">
-                {activeTab === "submissions" ? "Gestion des Messages" : "Gestion des Utilisateurs"}
-              </h1>
+              <nav className="flex items-center gap-2 text-sm">
+                <span className="text-slate-400">Dashboard</span>
+                <span className="text-slate-300">/</span>
+                <span className="text-slate-900 font-semibold capitalize">{activeTab === "submissions" ? "Messages" : "Utilisateurs"}</span>
+              </nav>
             </div>
-            <div className="flex items-center gap-4">
-              <div className="text-right">
-                <p className="text-sm font-bold text-slate-900">{currentUser?.username}</p>
-                <p className="text-xs text-slate-500 font-medium capitalize">{currentUser?.role}</p>
-              </div>
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary font-bold border border-primary/20 uppercase">
-                {currentUser?.username?.charAt(0)}
+            <div className="flex items-center gap-6">
+              <div className="flex items-center gap-3">
+                <div className="text-right">
+                  <p className="text-sm font-bold text-slate-900 leading-tight">{currentUser?.username}</p>
+                  <p className="text-[10px] text-blue-600 font-bold uppercase tracking-tighter">{currentUser?.role}</p>
+                </div>
+                <div className="w-9 h-9 rounded-lg bg-blue-100 flex items-center justify-center text-blue-700 font-bold border border-blue-200">
+                  {currentUser?.username?.charAt(0).toUpperCase()}
+                </div>
               </div>
             </div>
           </div>
         </header>
 
-        <div className="p-4 md:p-8 max-w-[1600px] mx-auto w-full space-y-6">
+        <div className="p-4 md:p-8 space-y-8 max-w-[1600px] mx-auto w-full animate-in fade-in duration-500">
           {activeTab === "submissions" ? (
             <>
-              {/* Stats Summary */}
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <Card className="border-none shadow-sm bg-white">
-                  <CardContent className="p-4 flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
-                      <MessageSquare className="w-6 h-6" />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-[10px] md:text-xs font-medium text-slate-500 uppercase tracking-wider truncate">Total</p>
-                      <p className="text-lg md:text-xl font-bold text-slate-900">{submissions.length}</p>
-                    </div>
-                  </CardContent>
-                </Card>
-                <Card className="border-none shadow-sm bg-white">
-                  <CardContent className="p-4 flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-amber-50 flex items-center justify-center text-amber-600 shrink-0">
-                      <Mail className="w-6 h-6" />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-[10px] md:text-xs font-medium text-slate-500 uppercase tracking-wider truncate">Non lus</p>
-                      <p className="text-lg md:text-xl font-bold text-slate-900">{unreadCount}</p>
-                    </div>
-                  </CardContent>
-                </Card>
-                <Card className="border-none shadow-sm bg-white hidden md:block">
-                  <CardContent className="p-4 flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-green-50 flex items-center justify-center text-green-600 shrink-0">
-                      <CheckCircle2 className="w-6 h-6" />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-xs font-medium text-slate-500 uppercase tracking-wider truncate">Traités</p>
-                      <p className="text-xl font-bold text-slate-900">{submissions.filter(s => s.is_read).length}</p>
-                    </div>
-                  </CardContent>
-                </Card>
-                <Card className="border-none shadow-sm bg-white hidden md:block">
-                  <CardContent className="p-4 flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-purple-50 flex items-center justify-center text-purple-600 shrink-0">
-                      <Calendar className="w-6 h-6" />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-xs font-medium text-slate-500 uppercase tracking-wider truncate">Aujourd'hui</p>
-                      <p className="text-xl font-bold text-slate-900">
-                        {submissions.filter(s => new Date(s.created_at).toDateString() === new Date().toDateString()).length}
-                      </p>
-                    </div>
-                  </CardContent>
-                </Card>
+              {/* Modern Stats Cards */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {[
+                  { label: "Total Messages", value: submissions.length, icon: MessageSquare, color: "blue", trend: "+12%" },
+                  { label: "Non lus", value: unreadCount, icon: Mail, color: "amber", trend: "Important" },
+                  { label: "Traités", value: submissions.filter(s => s.is_read).length, icon: CheckCircle2, color: "emerald", trend: "85%" },
+                  { label: "Aujourd'hui", value: submissions.filter(s => new Date(s.created_at).toDateString() === new Date().toDateString()).length, icon: Clock, color: "indigo", trend: "Nouveau" }
+                ].map((stat, i) => (
+                  <Card key={i} className="border-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white overflow-hidden group hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-all duration-300">
+                    <CardContent className="p-6">
+                      <div className="flex justify-between items-start mb-4">
+                        <div className={cn(
+                          "w-12 h-12 rounded-2xl flex items-center justify-center transition-colors duration-300",
+                          stat.color === "blue" ? "bg-blue-50 text-blue-600" :
+                          stat.color === "amber" ? "bg-amber-50 text-amber-600" :
+                          stat.color === "emerald" ? "bg-emerald-50 text-emerald-600" :
+                          "bg-indigo-50 text-indigo-600"
+                        )}>
+                          <stat.icon className="w-6 h-6" />
+                        </div>
+                        <Badge variant="secondary" className={cn(
+                          "bg-transparent text-[10px] font-bold",
+                          stat.color === "blue" ? "text-blue-600" :
+                          stat.color === "amber" ? "text-amber-600" :
+                          stat.color === "emerald" ? "text-emerald-600" :
+                          "text-indigo-600"
+                        )}>
+                          {stat.trend}
+                        </Badge>
+                      </div>
+                      <div className="space-y-1">
+                        <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">{stat.label}</p>
+                        <h3 className="text-3xl font-black text-slate-900">{stat.value}</h3>
+                      </div>
+                    </CardContent>
+                    <div className={cn(
+                      "h-1.5 w-full",
+                      stat.color === "blue" ? "bg-blue-500" :
+                      stat.color === "amber" ? "bg-amber-500" :
+                      stat.color === "emerald" ? "bg-emerald-500" :
+                      "bg-indigo-500"
+                    )} />
+                  </Card>
+                ))}
               </div>
 
-              {/* Controls */}
+              {/* Filters & Actions */}
               <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
-                <div className="relative w-full md:max-w-md">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                <div className="relative w-full md:max-w-md group">
+                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-blue-500 transition-colors" />
                   <Input 
-                    placeholder="Rechercher un message..." 
-                    className="pl-10 h-11 border-slate-200 bg-white shadow-sm rounded-xl"
+                    placeholder="Rechercher par nom, email, sujet..." 
+                    className="pl-12 h-12 border-slate-200 bg-white shadow-sm rounded-2xl focus:ring-blue-500/10 focus:border-blue-500 transition-all text-sm"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                   />
                 </div>
-                <div className="flex gap-2 w-full md:w-auto">
-                  <Button variant="outline" className="h-11 bg-white flex-1 md:flex-none gap-2 rounded-xl" onClick={fetchData}>
-                    Actualiser
+                <div className="flex gap-3 w-full md:w-auto">
+                  <Button 
+                    variant="outline" 
+                    className="h-12 bg-white flex-1 md:flex-none gap-2 rounded-2xl border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold px-6" 
+                    onClick={fetchData}
+                  >
+                    <TrendingUp className="w-4 h-4" /> Actualiser
                   </Button>
                 </div>
               </div>
 
-              {/* Table / List */}
-              <Card className="border-none shadow-sm overflow-hidden bg-white rounded-2xl">
+              {/* Enhanced Table */}
+              <Card className="border-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] overflow-hidden bg-white rounded-3xl">
                 <div className="overflow-x-auto">
                   <Table>
                     <TableHeader className="bg-slate-50/50">
-                      <TableRow>
+                      <TableRow className="hover:bg-transparent border-slate-100">
                         <TableHead className="w-12"></TableHead>
-                        <TableHead className="font-bold text-slate-700">Contact</TableHead>
-                        <TableHead className="font-bold text-slate-700 hidden lg:table-cell">Sujet</TableHead>
-                        <TableHead className="font-bold text-slate-700">Aperçu</TableHead>
-                        <TableHead className="font-bold text-slate-700">Date</TableHead>
-                        <TableHead className="text-right font-bold text-slate-700">Actions</TableHead>
+                        <TableHead className="font-bold text-slate-600 py-6">Expéditeur</TableHead>
+                        <TableHead className="font-bold text-slate-600 hidden lg:table-cell">Sujet</TableHead>
+                        <TableHead className="font-bold text-slate-600">Aperçu</TableHead>
+                        <TableHead className="font-bold text-slate-600">Reçu le</TableHead>
+                        <TableHead className="text-right font-bold text-slate-600 px-8">Actions</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -414,64 +428,77 @@ export function AdminDashboard() {
                         <TableRow 
                           key={sub.id} 
                           className={cn(
-                            "group cursor-pointer transition-colors",
-                            !sub.is_read ? "bg-primary/[0.02] font-medium" : "hover:bg-slate-50"
+                            "group cursor-pointer transition-all duration-200 border-slate-50",
+                            !sub.is_read ? "bg-blue-50/30 font-semibold" : "hover:bg-slate-50"
                           )}
                           onClick={() => setSelectedSubmission(sub)}
                         >
                           <TableCell onClick={(e) => e.stopPropagation()}>
-                            <div 
-                              className={cn(
-                                "w-2.5 h-2.5 rounded-full mx-auto",
-                                !sub.is_read ? "bg-primary animate-pulse" : "bg-slate-200"
-                              )} 
-                            />
-                          </TableCell>
-                          <TableCell>
-                            <div className="flex flex-col min-w-[120px]">
-                              <span className="font-bold text-slate-900 line-clamp-1">{sub.name}</span>
-                              <span className="text-xs text-slate-500 line-clamp-1">{sub.email}</span>
+                            <div className="flex justify-center">
+                              <div 
+                                className={cn(
+                                  "w-2.5 h-2.5 rounded-full transition-transform duration-300",
+                                  !sub.is_read ? "bg-blue-600 scale-125 shadow-[0_0_10px_rgba(37,99,235,0.4)]" : "bg-slate-200"
+                                )} 
+                              />
                             </div>
                           </TableCell>
-                          <TableCell className="hidden lg:table-cell max-w-[200px]">
-                            <span className="text-slate-700 truncate block">{sub.subject}</span>
+                          <TableCell className="py-5">
+                            <div className="flex items-center gap-3">
+                              <div className={cn(
+                                "w-10 h-10 rounded-xl flex items-center justify-center font-bold text-sm border",
+                                !sub.is_read ? "bg-blue-600 text-white border-blue-500" : "bg-slate-100 text-slate-600 border-slate-200"
+                              )}>
+                                {sub.name.charAt(0).toUpperCase()}
+                              </div>
+                              <div className="flex flex-col min-w-[120px]">
+                                <span className="text-slate-900 text-sm truncate">{sub.name}</span>
+                                <span className="text-[10px] text-slate-400 font-medium truncate">{sub.email}</span>
+                              </div>
+                            </div>
                           </TableCell>
-                          <TableCell className="max-w-[300px]">
-                            <span className="text-slate-500 truncate block text-sm">{sub.message}</span>
+                          <TableCell className="hidden lg:table-cell max-w-[180px]">
+                            <span className="text-slate-700 text-sm font-medium truncate block">{sub.subject}</span>
+                          </TableCell>
+                          <TableCell className="max-w-[280px]">
+                            <span className="text-slate-500 truncate block text-xs leading-relaxed">{sub.message}</span>
                           </TableCell>
                           <TableCell className="whitespace-nowrap">
-                            <span className="text-sm text-slate-500">{new Date(sub.created_at).toLocaleDateString()}</span>
+                            <div className="flex flex-col">
+                              <span className="text-xs font-bold text-slate-900">{new Date(sub.created_at).toLocaleDateString()}</span>
+                              <span className="text-[10px] text-slate-400">{new Date(sub.created_at).toLocaleTimeString([], { hour: '2h', minute: '2h' })}</span>
+                            </div>
                           </TableCell>
-                          <TableCell className="text-right" onClick={(e) => e.stopPropagation()}>
+                          <TableCell className="text-right px-8" onClick={(e) => e.stopPropagation()}>
                             <DropdownMenu>
                               <DropdownMenuTrigger asChild>
-                                <Button variant="ghost" size="icon" className="rounded-full">
-                                  <MoreVertical className="w-4 h-4" />
+                                <Button variant="ghost" size="icon" className="rounded-xl hover:bg-white hover:shadow-md transition-all">
+                                  <MoreVertical className="w-4 h-4 text-slate-400" />
                                 </Button>
                               </DropdownMenuTrigger>
-                              <DropdownMenuContent align="end" className="w-48 rounded-xl p-1 shadow-xl border-slate-200">
-                                <DropdownMenuItem onClick={() => setSelectedSubmission(sub)} className="flex gap-2 rounded-lg py-2 cursor-pointer">
-                                  <Eye className="w-4 h-4 text-slate-500" /> Voir les détails
+                              <DropdownMenuContent align="end" className="w-56 rounded-2xl p-2 shadow-2xl border-slate-100 animate-in slide-in-from-top-2 duration-200">
+                                <DropdownMenuItem onClick={() => setSelectedSubmission(sub)} className="flex gap-3 rounded-xl py-2.5 cursor-pointer text-slate-700 font-medium">
+                                  <Eye className="w-4 h-4 text-blue-600" /> Détails du message
                                 </DropdownMenuItem>
-                                <DropdownMenuItem onClick={() => toggleReadStatus(sub.id, sub.is_read)} className="flex gap-2 rounded-lg py-2 cursor-pointer">
+                                <DropdownMenuItem onClick={() => toggleReadStatus(sub.id, sub.is_read)} className="flex gap-3 rounded-xl py-2.5 cursor-pointer text-slate-700 font-medium">
                                   {sub.is_read ? (
                                     <>
-                                      <Mail className="w-4 h-4 text-slate-500" /> Marquer non lu
+                                      <Mail className="w-4 h-4 text-slate-500" /> Marquer comme non lu
                                     </>
                                   ) : (
                                     <>
-                                      <CheckCircle2 className="w-4 h-4 text-green-500" /> Marquer lu
+                                      <CheckCircle2 className="w-4 h-4 text-emerald-500" /> Marquer comme lu
                                     </>
                                   )}
                                 </DropdownMenuItem>
                                 {isAdmin && (
                                   <>
-                                    <div className="h-px bg-slate-100 my-1" />
+                                    <div className="h-px bg-slate-100 my-1 mx-1" />
                                     <DropdownMenuItem 
                                       onClick={() => deleteSubmission(sub.id)}
-                                      className="flex gap-2 text-red-600 rounded-lg py-2 focus:bg-red-50 focus:text-red-700 cursor-pointer"
+                                      className="flex gap-3 text-red-600 rounded-xl py-2.5 focus:bg-red-50 focus:text-red-700 cursor-pointer font-medium"
                                     >
-                                      <Trash2 className="w-4 h-4" /> Supprimer
+                                      <Trash2 className="w-4 h-4" /> Supprimer définitivement
                                     </DropdownMenuItem>
                                   </>
                                 )}
@@ -482,8 +509,13 @@ export function AdminDashboard() {
                       ))}
                       {filteredSubmissions.length === 0 && (
                         <TableRow>
-                          <TableCell colSpan={6} className="text-center py-20 text-slate-400">
-                            Aucun message trouvé.
+                          <TableCell colSpan={6} className="text-center py-32 text-slate-400">
+                            <div className="flex flex-col items-center gap-3">
+                              <div className="bg-slate-100 p-4 rounded-full">
+                                <Search className="w-8 h-8 text-slate-300" />
+                              </div>
+                              <p className="text-sm font-medium">Aucun résultat pour "{searchTerm}"</p>
+                            </div>
                           </TableCell>
                         </TableRow>
                       )}
@@ -493,33 +525,47 @@ export function AdminDashboard() {
               </Card>
             </>
           ) : (
-            <div className="grid lg:grid-cols-3 gap-8">
-              <Card className="lg:col-span-2 border-none shadow-sm bg-white h-fit">
-                <CardHeader>
-                  <CardTitle>Utilisateurs</CardTitle>
+            <div className="grid lg:grid-cols-3 gap-8 items-start">
+              <Card className="lg:col-span-2 border-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white rounded-3xl overflow-hidden">
+                <CardHeader className="bg-slate-50/50 border-b border-slate-100 py-6 px-8">
+                  <div className="flex justify-between items-center">
+                    <CardTitle className="text-xl font-black text-slate-900">Utilisateurs Autorisés</CardTitle>
+                    <Badge className="bg-blue-100 text-blue-700 border-blue-200">{users.length} Comptes</Badge>
+                  </div>
                 </CardHeader>
                 <div className="overflow-x-auto">
                   <Table>
                     <TableHeader>
-                      <TableRow>
-                        <TableHead>Utilisateur</TableHead>
-                        <TableHead>Rôle</TableHead>
-                        <TableHead className="text-right">Actions</TableHead>
+                      <TableRow className="border-slate-100">
+                        <TableHead className="px-8 font-bold text-slate-600">Utilisateur</TableHead>
+                        <TableHead className="font-bold text-slate-600">Rôle</TableHead>
+                        <TableHead className="text-right px-8 font-bold text-slate-600">Actions</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
                       {users.map((user) => (
-                        <TableRow key={user.id}>
-                          <TableCell className="font-bold">{user.username}</TableCell>
+                        <TableRow key={user.id} className="border-slate-50 hover:bg-slate-50/50 transition-colors">
+                          <TableCell className="px-8 py-5">
+                            <div className="flex items-center gap-3">
+                              <div className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 font-bold text-xs">
+                                {user.username.charAt(0).toUpperCase()}
+                              </div>
+                              <span className="font-bold text-slate-900">{user.username}</span>
+                            </div>
+                          </TableCell>
                           <TableCell>
-                            <Badge variant={user.role === "admin" ? "default" : "secondary"}>
+                            <Badge className={cn(
+                              "rounded-lg px-2.5 py-0.5 font-bold text-[10px] uppercase",
+                              user.role === "admin" ? "bg-blue-100 text-blue-700" : "bg-slate-100 text-slate-600"
+                            )}>
                               {user.role}
                             </Badge>
                           </TableCell>
-                          <TableCell className="text-right">
+                          <TableCell className="text-right px-8">
                             <Button 
                               variant="ghost" 
                               size="icon" 
+                              className="rounded-xl text-slate-400 hover:text-red-600 hover:bg-red-50"
                               onClick={() => deleteUser(user.id)}
                               disabled={user.username === "admin"}
                             >
@@ -533,22 +579,35 @@ export function AdminDashboard() {
                 </div>
               </Card>
 
-              <Card className="border-none shadow-sm bg-white h-fit">
-                <CardHeader>
-                  <CardTitle>Créer un accès</CardTitle>
+              <Card className="border-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white rounded-3xl overflow-hidden">
+                <CardHeader className="bg-slate-50/50 border-b border-slate-100 py-6 px-8">
+                  <CardTitle className="text-xl font-black text-slate-900">Nouveau Compte</CardTitle>
                 </CardHeader>
-                <CardContent>
-                  <form onSubmit={createUser} className="space-y-4">
+                <CardContent className="p-8">
+                  <form onSubmit={createUser} className="space-y-6">
                     <div className="space-y-2">
-                      <label className="text-sm font-semibold">Identifiant</label>
-                      <Input value={newUsername} onChange={(e) => setNewUsername(e.target.value)} required />
+                      <label className="text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Identifiant</label>
+                      <Input 
+                        placeholder="ex: jean.dupont" 
+                        className="h-12 border-slate-200 rounded-2xl focus:ring-blue-500/10"
+                        value={newUsername} 
+                        onChange={(e) => setNewUsername(e.target.value)} 
+                        required 
+                      />
                     </div>
                     <div className="space-y-2">
-                      <label className="text-sm font-semibold">Mot de passe</label>
-                      <Input type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} required />
+                      <label className="text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Mot de passe</label>
+                      <Input 
+                        type="password" 
+                        placeholder="••••••••"
+                        className="h-12 border-slate-200 rounded-2xl focus:ring-blue-500/10"
+                        value={newPassword} 
+                        onChange={(e) => setNewPassword(e.target.value)} 
+                        required 
+                      />
                     </div>
-                    <Button type="submit" className="w-full">
-                      Créer l'utilisateur
+                    <Button type="submit" className="w-full h-14 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-2xl shadow-lg shadow-blue-900/20 transition-all active:scale-[0.98]">
+                      <Plus className="w-5 h-5 mr-2" /> Créer le compte
                     </Button>
                   </form>
                 </CardContent>
@@ -558,86 +617,108 @@ export function AdminDashboard() {
         </div>
       </main>
 
-      {/* Manual Modal for Details to avoid Dialog hook issues */}
+      {/* Modern Modal Detail */}
       {selectedSubmission && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-white w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh] animate-in zoom-in duration-200">
-            <div className="bg-primary p-6 md:p-8 text-white relative">
-              <div className="flex justify-between items-start mb-6">
-                <Badge variant="secondary" className="bg-white/20 text-white border-none">
-                  Message #{selectedSubmission.id.slice(0, 8)}
-                </Badge>
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md animate-in fade-in duration-300">
+          <div className="bg-white w-full max-w-2xl rounded-[2.5rem] overflow-hidden shadow-2xl flex flex-col max-h-[90vh] animate-in zoom-in duration-300">
+            <div className="bg-gradient-to-br from-blue-600 to-indigo-700 p-8 md:p-10 text-white relative">
+              <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10" />
+              <div className="flex justify-between items-start mb-8 relative z-10">
+                <div className="flex flex-col gap-2">
+                  <Badge variant="secondary" className="bg-white/20 text-white border-none w-fit px-3 py-1 text-[10px] font-bold uppercase tracking-widest">
+                    Message entrant
+                  </Badge>
+                  <h2 className="text-2xl md:text-3xl font-black leading-tight mt-2">{selectedSubmission.subject}</h2>
+                </div>
                 <button 
                   onClick={() => setSelectedSubmission(null)}
-                  className="p-2 hover:bg-white/20 rounded-full transition-colors"
+                  className="p-3 hover:bg-white/20 rounded-2xl transition-all duration-200 text-white"
                 >
                   <X className="w-6 h-6" />
                 </button>
               </div>
-              <h2 className="text-xl md:text-2xl font-bold mb-2">{selectedSubmission.subject}</h2>
-              <div className="flex items-center gap-2 text-primary-foreground/80 text-sm">
-                <Calendar className="w-4 h-4" />
-                {new Date(selectedSubmission.created_at).toLocaleDateString()}
+              <div className="flex items-center gap-6 relative z-10">
+                <div className="flex items-center gap-2 text-blue-100 text-xs font-bold">
+                  <Calendar className="w-4 h-4" />
+                  {new Date(selectedSubmission.created_at).toLocaleDateString("fr-FR", { day: 'numeric', month: 'long', year: 'numeric' })}
+                </div>
+                <div className="flex items-center gap-2 text-blue-100 text-xs font-bold">
+                  <Clock className="w-4 h-4" />
+                  {new Date(selectedSubmission.created_at).toLocaleTimeString("fr-FR", { hour: '2h', minute: '2h' })}
+                </div>
               </div>
             </div>
 
-            <div className="p-6 md:p-8 space-y-6 overflow-y-auto">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Expéditeur</p>
-                  <p className="text-slate-900 font-bold flex items-center gap-2">
-                    <User className="w-4 h-4 text-primary" /> {selectedSubmission.name}
-                  </p>
+            <div className="p-8 md:p-10 space-y-8 overflow-y-auto flex-1">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div className="space-y-2">
+                  <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] ml-1">Expéditeur</p>
+                  <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100 flex items-center gap-4">
+                    <div className="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white font-bold">
+                      {selectedSubmission.name.charAt(0).toUpperCase()}
+                    </div>
+                    <span className="text-slate-900 font-bold">{selectedSubmission.name}</span>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Email</p>
-                  <a href={`mailto:${selectedSubmission.email}`} className="text-primary font-bold flex items-center gap-2 hover:underline break-all">
-                    <Mail className="w-4 h-4" /> {selectedSubmission.email}
+                <div className="space-y-2">
+                  <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] ml-1">Contact Email</p>
+                  <a href={`mailto:${selectedSubmission.email}`} className="bg-blue-50 p-4 rounded-2xl border border-blue-100 flex items-center gap-4 group hover:bg-blue-100 transition-colors">
+                    <div className="w-10 h-10 rounded-xl bg-blue-100 group-hover:bg-blue-200 flex items-center justify-center text-blue-700 transition-colors">
+                      <Mail className="w-5 h-5" />
+                    </div>
+                    <span className="text-blue-700 font-bold truncate break-all">{selectedSubmission.email}</span>
                   </a>
                 </div>
               </div>
-              <div className="h-px bg-slate-100" />
-              <div>
-                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2 mb-2">
-                  <FileText className="w-4 h-4" /> Message
+
+              <div className="space-y-3">
+                <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] ml-1 flex items-center gap-2">
+                  <FileText className="w-4 h-4 text-blue-600" /> Contenu du Message
                 </p>
-                <div className="bg-slate-50 p-4 md:p-6 rounded-2xl border border-slate-100 text-slate-700 leading-relaxed whitespace-pre-wrap">
+                <div className="bg-[#f8fafc] p-6 md:p-8 rounded-[2rem] border border-slate-100 text-slate-700 leading-relaxed text-sm shadow-inner min-h-[120px]">
                   {selectedSubmission.message}
                 </div>
               </div>
+
               {selectedSubmission.image_url && (
-                <div>
-                  <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Pièce jointe</p>
-                  <a href={selectedSubmission.image_url} target="_blank" rel="noreferrer" className="block rounded-2xl overflow-hidden border border-slate-200">
-                    <img src={selectedSubmission.image_url} alt="Pièce jointe" className="w-full h-auto object-cover" />
+                <div className="space-y-3">
+                  <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] ml-1">Pièce jointe</p>
+                  <a href={selectedSubmission.image_url} target="_blank" rel="noreferrer" className="block group relative rounded-[2rem] overflow-hidden border-2 border-slate-100 shadow-lg">
+                    <img src={selectedSubmission.image_url} alt="Pièce jointe" className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" />
+                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                      <ExternalLink className="w-10 h-10 text-white" />
+                    </div>
                   </a>
                 </div>
               )}
             </div>
 
-            <div className="p-4 md:p-6 bg-slate-50 border-t border-slate-100 flex justify-between items-center">
-              <Button variant="outline" onClick={() => setSelectedSubmission(null)} className="rounded-xl px-6">
-                Fermer
+            <div className="p-8 bg-slate-50 border-t border-slate-100 flex flex-col sm:flex-row justify-between items-center gap-4">
+              <Button variant="outline" onClick={() => setSelectedSubmission(null)} className="rounded-2xl px-8 h-12 w-full sm:w-auto font-bold border-slate-200 text-slate-600">
+                Fermer l'aperçu
               </Button>
-              <div className="flex gap-2">
+              <div className="flex gap-3 w-full sm:w-auto">
                 <Button 
                   variant="outline" 
                   onClick={() => toggleReadStatus(selectedSubmission.id, selectedSubmission.is_read)}
-                  className="rounded-xl"
+                  className={cn(
+                    "rounded-2xl h-12 flex-1 sm:flex-none px-6 font-bold transition-all",
+                    selectedSubmission.is_read ? "border-slate-200" : "bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100"
+                  )}
                 >
-                  {selectedSubmission.is_read ? "Marquer non lu" : "Marquer lu"}
+                  {selectedSubmission.is_read ? "Marquer non lu" : "Valider comme lu"}
                 </Button>
                 {isAdmin && (
                   <Button 
                     variant="destructive" 
-                    className="rounded-xl"
+                    className="rounded-2xl h-12 px-6 shadow-lg shadow-red-900/10"
                     onClick={() => {
-                      if (window.confirm("Supprimer ce message ?")) {
+                      if (window.confirm("Voulez-vous vraiment supprimer définitivement ce message ?")) {
                         deleteSubmission(selectedSubmission.id);
                       }
                     }}
                   >
-                    <Trash2 className="w-4 h-4" />
+                    <Trash2 className="w-5 h-5" />
                   </Button>
                 )}
               </div>
