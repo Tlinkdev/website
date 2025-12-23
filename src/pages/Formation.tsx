@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
-import Header from '@/components/layout/Header';
-import Footer from '@/components/layout/Footer';
+import { Header } from '@/components/layout/Header';
+import { Footer } from '@/components/layout/Footer';
 import HeroSlider from '@/components/sections/hero-slider';
 import StatisticsCounter from '@/components/sections/statistics-counter';
 import TechnicianCourseDetails from '@/components/sections/technician-course-details';

@@ -20,10 +20,22 @@ import Vpn from "./pages/Vpn";
 import PbxStandard from "./pages/PbxStandard";
 import Formation from "./pages/Formation";
 import NotFound from "./pages/NotFound";
-import AdminLogin from "./pages/AdminLogin";
-import AdminDashboard from "./pages/AdminDashboard";
+import { AdminLogin } from "./pages/AdminLogin";
+import { AdminDashboard } from "./pages/AdminDashboard";
 
 const queryClient = new QueryClient();
+
+const PlaceholderPage = () => (
+  <div className="min-h-screen flex items-center justify-center bg-slate-50">
+    <div className="text-center">
+      <h1 className="text-4xl font-bold text-slate-900 mb-4">Page en cours de construction</h1>
+      <p className="text-slate-600">Cette page sera bientôt disponible.</p>
+      <a href="/" className="mt-8 inline-block px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+        Retour à l'accueil
+      </a>
+    </div>
+  </div>
+);
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -64,7 +76,7 @@ const App = () => (
           <Route path="/t-link" element={<PlaceholderPage />} />
           <Route path="/t-link/societe" element={<PlaceholderPage />} />
           <Route path="/t-link/partenaires" element={<PlaceholderPage />} />
-<Route path="/t-link/engagements" element={<PlaceholderPage />} />
+          <Route path="/t-link/engagements" element={<PlaceholderPage />} />
             <Route path="/formation" element={<Formation />} />
             <Route path="/support" element={<PlaceholderPage />} />
             <Route path="/contact" element={<Contact />} />

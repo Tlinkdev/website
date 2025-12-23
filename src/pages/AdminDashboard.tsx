@@ -14,12 +14,10 @@ import {
   Search, 
   Users, 
   MessageSquare, 
-  LayoutDashboard,
-  Menu,
-  X,
   ShieldAlert,
   Calendar,
-  Filter
+  Filter,
+  Menu
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -29,7 +27,7 @@ interface UserSession {
   role: string;
 }
 
-export default function AdminDashboard() {
+export function AdminDashboard() {
   const [submissions, setSubmissions] = useState<any[]>([]);
   const [filteredSubmissions, setFilteredSubmissions] = useState<any[]>([]);
   const [users, setUsers] = useState<any[]>([]);
@@ -46,7 +44,7 @@ export default function AdminDashboard() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const session = localStorage.getItem("admin_session");
+    const session = localStorage.getItem("admin_user");
     if (!session) {
       navigate("/admin/login");
       return;
@@ -89,7 +87,7 @@ export default function AdminDashboard() {
   };
 
   const handleLogout = () => {
-    localStorage.removeItem("admin_session");
+    localStorage.removeItem("admin_user");
     navigate("/admin/login");
   };
 
