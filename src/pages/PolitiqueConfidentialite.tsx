@@ -70,10 +70,15 @@ export const PolitiqueConfidentialite = () => {
     <Layout>
       <div className="min-h-screen bg-slate-50">
         {/* Hero Section */}
-        <div className="bg-gradient-to-r from-tlink-blue to-tlink-dark-blue py-20 text-white -mt-20 pt-32 lg:pt-40 overflow-hidden">
-          <div className="container mx-auto px-4">
+        <div 
+          className="relative py-20 text-white -mt-20 pt-32 lg:pt-40 overflow-hidden bg-cover bg-center"
+          style={{ 
+            backgroundImage: `linear-gradient(to right, rgba(0, 48, 135, 0.95), rgba(0, 24, 69, 0.8)), url('https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/image-1766493814311.png?width=8000&height=8000&resize=contain')` 
+          }}
+        >
+          <div className="container mx-auto px-4 relative z-10">
             <div className="flex flex-col md:flex-row items-center gap-12">
-              <div className="md:w-1/2">
+              <div className="md:w-full">
                 <h1 className="text-4xl md:text-5xl font-bold mb-4">Charte des données personnelles</h1>
                 <p className="text-blue-100 max-w-2xl text-lg mb-8">
                   Votre vie privée est notre priorité. Découvrez comment nous protégeons et gérons vos informations personnelles.
@@ -84,20 +89,11 @@ export const PolitiqueConfidentialite = () => {
                   </span>
                 </div>
               </div>
-              <div className="md:w-1/2 relative">
-                <div className="relative z-10 rounded-2xl overflow-hidden shadow-2xl border border-white/10">
-                  <img 
-                    src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/image-1766493814311.png?width=8000&height=8000&resize=contain" 
-                    alt="Privacy and Security" 
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
-                {/* Decorative elements */}
-                <div className="absolute -top-10 -right-10 w-40 h-40 bg-white/5 rounded-full blur-3xl" />
-                <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-blue-400/10 rounded-full blur-3xl" />
-              </div>
             </div>
           </div>
+          {/* Decorative elements */}
+          <div className="absolute -top-10 -right-10 w-40 h-40 bg-white/5 rounded-full blur-3xl" />
+          <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-blue-400/10 rounded-full blur-3xl" />
         </div>
 
         <div className="container mx-auto px-4 py-12">
