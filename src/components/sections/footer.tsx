@@ -1,125 +1,57 @@
 import React from 'react';
 import Image from 'next/image';
-import { Phone, Mail, MapPin } from 'lucide-react';
 
 const Footer = () => {
-  const currentYear = new Date().getFullYear();
-
   return (
-    <footer className="bg-[#0f172a] text-white pt-20 pb-10">
-      <div className="container mx-auto px-4">
-        {/* Main Footer Content */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 mb-16">
-          
-          {/* Company Information & Contact */}
-          <div className="lg:col-span-4 flex flex-col space-y-8">
-            <div className="flex items-center">
-              <Image 
-                src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/logo-tlink-D5qTB_pD-1.png"
-                alt="T-Link Network Operateur"
-                width={170}
-                height={48}
-                className="h-12 w-auto"
-              />
-            </div>
-            
-            <p className="text-[#94a3b8] text-sm leading-relaxed max-w-sm">
-              Opérateur télécom B2B spécialisé dans les solutions de communication d'entreprise. VoIP, Fibre, Cloud et Communication Unifiée.
-            </p>
-
-            <div className="space-y-4">
-              <a 
-                href="tel:0426787535" 
-                className="flex items-center gap-4 group transition-colors hover:text-[#2dd4bf]"
-              >
-                <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center border border-white/10 group-hover:bg-[#2563eb]/10 group-hover:border-[#2563eb]/30 transition-all">
-                  <Phone className="w-4 h-4 text-[#94a3b8] group-hover:text-[#2563eb]" />
-                </div>
-                <span className="text-sm font-medium">04 26 78 75 35</span>
-              </a>
-
-              <a 
-                href="mailto:contact@t-link.fr" 
-                className="flex items-center gap-4 group transition-colors hover:text-[#2dd4bf]"
-              >
-                <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center border border-white/10 group-hover:bg-[#2563eb]/10 group-hover:border-[#2563eb]/30 transition-all">
-                  <Mail className="w-4 h-4 text-[#94a3b8] group-hover:text-[#2563eb]" />
-                </div>
-                <span className="text-sm font-medium">contact@t-link.fr</span>
-              </a>
-
-              <div className="flex items-start gap-4 group">
-                <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center border border-white/10 flex-shrink-0">
-                  <MapPin className="w-4 h-4 text-[#94a3b8]" />
-                </div>
-                <span className="text-sm font-medium leading-relaxed pt-2">
-                  6 Bd des Monts d'Or, 69580 Sathonay-Camp
-                </span>
-              </div>
-            </div>
+    <footer className="w-full bg-white pt-[60px] pb-[40px] font-sans">
+      <div className="container mx-auto px-[15px] max-w-[1170px]">
+        {/* Certification Section */}
+        <div className="flex flex-col items-center mb-8">
+          <h4 className="text-[18px] font-bold text-[#333333] mb-4 text-center">
+            ACTION DE FORMATION
+          </h4>
+          <div className="relative w-[184px] h-[95px]">
+            <Image
+              src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-tlinkoperateur-com/assets/images/qualiopi-12.png"
+              alt="Qualiopi certification"
+              fill
+              className="object-contain"
+              priority
+            />
           </div>
-
-          {/* Links Sections */}
-          <div className="lg:col-span-2">
-            <h3 className="text-white font-bold text-sm uppercase tracking-wider mb-8">Offres</h3>
-            <ul className="space-y-4">
-              {['Téléphonie', 'Internet', 'Équipements', 'Mobile'].map((item) => (
-                <li key={item}>
-                  <a href="#" className="text-[#94a3b8] text-sm hover:text-white transition-colors">{item}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="lg:col-span-2">
-            <h3 className="text-white font-bold text-sm uppercase tracking-wider mb-8">Solutions</h3>
-            <ul className="space-y-4">
-              {['Fibre', 'WiFi', 'Studio musical', 'Supervision'].map((item) => (
-                <li key={item}>
-                  <a href="#" className="text-[#94a3b8] text-sm hover:text-white transition-colors">{item}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="lg:col-span-2">
-            <h3 className="text-white font-bold text-sm uppercase tracking-wider mb-8">T-Link</h3>
-            <ul className="space-y-4">
-              {['La société', 'Nos partenaires', 'Engagements'].map((item) => (
-                <li key={item}>
-                  <a href="#" className="text-[#94a3b8] text-sm hover:text-white transition-colors">{item}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Opening Hours */}
-          <div className="lg:col-span-2">
-            <h3 className="text-white font-bold text-sm uppercase tracking-wider mb-8">Horaires</h3>
-            <div className="space-y-4">
-              <div>
-                <p className="text-[#94a3b8] text-sm">Lun - Ven : 09:00 - 18:30</p>
-                <p className="text-[#94a3b8] text-sm mt-1">Sam - Dim : Fermé</p>
-              </div>
-            </div>
-          </div>
-
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6">
-          <p className="text-[#64748b] text-xs text-center md:text-left">
-            © {currentYear} T-LINK NETWORK OPERATEUR. Tous droits réservés.
+        {/* Legal and Copyright Info */}
+        <div className="text-center border-t border-[#eeeeee] pt-8">
+          <p className="text-[13px] leading-[1.8] text-[#666666] mb-2 uppercase tracking-wide">
+            T-LINK NETWORK OPERATEUR est un établissement de formation agréé sous le numéro 84692118369 RCS LYON Siret 85152424900014
+            <br className="hidden md:block" />
+            code NAF 4652Z COPYRIGHT 2019- 2025 T-LINK FORMATION. {' '}
+            <a 
+              href="https://www.tlinkoperateur.com" 
+              className="hover:text-[#007abf] transition-colors"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              www.tlinkoperateur.com
+            </a>
           </p>
-          
-          <div className="flex items-center gap-8">
-            <a href="/mentions-legales" className="text-[#64748b] text-xs hover:text-white transition-colors">
-              Mentions légales
-            </a>
-            <a href="/politique-de-confidentialite" className="text-[#64748b] text-xs hover:text-white transition-colors">
-              Politique de confidentialité
-            </a>
-          </div>
+        </div>
+
+        {/* Secondary Navigation */}
+        <div className="flex justify-center gap-6 mt-6">
+          <a 
+            href="#" 
+            className="text-[13px] font-bold text-[#a5c339] uppercase tracking-wider hover:text-[#007abf] transition-colors"
+          >
+            CERTIFICAT-ATTESTATION
+          </a>
+          <a 
+            href="#" 
+            className="text-[13px] font-bold text-[#a5c339] uppercase tracking-wider hover:text-[#007abf] transition-colors"
+          >
+            RECLAMATION
+          </a>
         </div>
       </div>
     </footer>
