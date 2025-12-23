@@ -14,13 +14,15 @@ import {
   LayoutDashboard
 } from 'lucide-react';
 import { Link } from "react-router-dom";
+import telephonieMain from '@/assets/pages/telephonie-overview/main.jpg';
+import telephonieHero from '@/assets/pages/telephonie-overview/hero.jpg';
 
 const Audit = () => {
   const sections = [
     {
       title: "IDENTIFIER LES OBJECTIFS",
       content: "L'audit permet de poser les bases d'un besoin clairement identifié et d'objectif réalistes et ambitieux. Comme toute entreprise vous disposez d'une organisation, d'un budget, de règles et de contraintes, le premier pas sera d'identifier ensemble les objectifs que vous souhaitez atteindre mais aussi les résultats que vous attendez. Un Audit a pour objectif d'apporter du confort de travail, une amélioration des performances, une vue d'ensemble limpide de vos outils de communication et une réduction tarifaire.",
-      image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/AUDIT-1-1766502348496.jpg",
+      image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/AUDIT-1-1766502348496.jpg?width=800&quality=85",
       icon: <Target className="h-6 w-6" />,
       color: "blue",
       step: "01"
@@ -28,7 +30,7 @@ const Audit = () => {
     {
       title: "IDENTIFIER LES RUBRIQUES ET CRITERES STRATEGIQUES",
       content: "Il n'est pas évident de déterminer si la solution de téléphonie mise en œuvre au sein de votre organisation est la plus adaptée à vos besoins. Il est donc essentiel de fixer dans un premier temps les différentes rubriques sur lesquelles intervenir et orienter le processus d'audition selon des critères stratégiques qui correspondent à vos doléances.",
-      image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/AUDIT-2-1766502348491.jpg",
+      image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/AUDIT-2-1766502348491.jpg?width=800&quality=85",
       icon: <ClipboardList className="h-6 w-6" />,
       color: "indigo",
       step: "02"
@@ -36,7 +38,7 @@ const Audit = () => {
     {
       title: "AUDITER VOTRE SITUATION",
       content: "Auditer sa situation télécom est une des premières étapes de la réalisation d'un projet. L'audit passe par plusieurs postes de revue avec les équipements, la partie opérateur télécom, la partie internet ou encore même le réseau et les différents usages nécessaires dans votre structure. Votre chargé de projet vous accompagnera dans l'évaluation de vos équipements téléphoniques et ainsi aura les clefs pour vous orienter au mieux.",
-      image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/AUDIT-3-1766502348507.jpg",
+      image: telephonieHero,
       icon: <Search className="h-6 w-6" />,
       color: "sky",
       step: "03"
@@ -44,7 +46,7 @@ const Audit = () => {
     {
       title: "ANALYSER LES COÛTS ET EXIGENCES",
       content: "Après avoir établi un diagnostic complet de vos besoins, une analyse des coûts et exigences liés à votre téléphonie professionnelle est faite. Ceci vous permettra de comparer les offres du marché qui correspondent le mieux à vos attentes.",
-      image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/AUDIT-4-1766502348495.jpg",
+      image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/AUDIT-4-1766502348495.jpg?width=800&quality=85",
       icon: <BarChart3 className="h-6 w-6" />,
       color: "emerald",
       step: "04"
@@ -52,7 +54,7 @@ const Audit = () => {
     {
       title: "COMMUNIQUER LES RÉSULTATS",
       content: "Un rapport sur l'état des lieux de votre structure sera établi vous aurez alors une visibilité sur l'état général des équipements, de la répartition des coûts de votre téléphonie d'entreprise et sur vos différents états d'usages",
-      image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/AUDIT-5-1766502348495.jpg",
+      image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/AUDIT-5-1766502348495.jpg?width=800&quality=85",
       icon: <FileText className="h-6 w-6" />,
       color: "violet",
       step: "05"
@@ -60,7 +62,7 @@ const Audit = () => {
     {
       title: "PROPOSER UN PLAN D'ACTION",
       content: "Un plan d'action détaillé sera mis en œuvre avec différents axes d'améliorations contextuels, organisationnels et de développement. L'ensemble des résultats déterminera les objectifs financiers, technologiques et de mise en place de politiques télécoms au sein de l'entreprise. Ces objectifs seront suivis via des indicateurs clés identifiés et mesurés. Pour assurer la continuité des actions identifiées pendant l'audit, la mise en place d'une plateforme logicielle s'avèrera nécessaire. Un suivi simple et à la carte tout au long de votre projet d'Audit pour arriver à l'optimisation de votre structure.",
-      image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/AUDIT-6-1766502348492.jpg",
+      image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/AUDIT-6-1766502348492.jpg?width=800&quality=85",
       icon: <CheckCircle2 className="h-6 w-6" />,
       color: "primary",
       step: "06"
@@ -73,7 +75,7 @@ const Audit = () => {
       <section className="relative pt-32 pb-20 overflow-hidden min-h-[70vh] flex items-center -mt-20">
         <div className="absolute inset-0 z-0">
           <img 
-            src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/AUDIT-3-1766502348507.jpg" 
+            src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/AUDIT-3-1766502348507.jpg?width=1600&quality=85" 
             alt="Audit Hero Background" 
             className="w-full h-full object-cover"
           />
@@ -102,6 +104,57 @@ const Audit = () => {
                 Démarrer mon audit
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2️⃣ Intro Section – Comprendre votre environnement (Asymmetric Layout) */}
+      <section className="py-24 bg-white overflow-hidden">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col lg:flex-row items-center gap-16">
+            <div className="w-full lg:w-1/2 relative">
+              <div className="absolute -top-12 -left-12 w-64 h-64 bg-primary/5 rounded-full blur-3xl" />
+              <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl transform lg:-rotate-2">
+                <img 
+                  src={telephonieMain} 
+                  alt="Comprendre votre environnement" 
+                  className="w-full h-[500px] object-cover"
+                />
+              </div>
+              <div className="absolute -bottom-8 -right-8 bg-white p-8 rounded-3xl shadow-xl border border-slate-100 max-w-xs animate-bounce-slow">
+                <Activity className="h-10 w-10 text-primary mb-4" />
+                <p className="text-slate-900 font-bold text-lg">Visibilité Totale</p>
+                <p className="text-slate-500 text-sm">Comprendre l'environnement légal, technique et sociologique de vos télécoms.</p>
+              </div>
+            </div>
+            <div className="w-full lg:w-1/2 space-y-8">
+              <div className="inline-flex items-center gap-2 text-primary text-sm font-bold uppercase tracking-wider">
+                <LayoutDashboard className="h-4 w-4" />
+                Diagnostic Stratégique
+              </div>
+              <h2 className="text-3xl md:text-5xl font-display font-bold text-slate-900 leading-tight">
+                Comprendre votre <span className="text-primary italic">environnement</span> télécom
+              </h2>
+              <p className="text-slate-600 text-lg leading-relaxed">
+                La téléphonie professionnelle peut parfois manquer de transparence et paraître opaque. Notre mission est de vous apporter une clarté totale sur vos usages et vos coûts.
+              </p>
+              <div className="grid gap-6">
+                {[
+                  { title: "Transparence Technique", desc: "Nous démystifions les notions complexes pour une compréhension simple." },
+                  { title: "Maîtrise des Coûts", desc: "Identifiez chaque euro dépensé et optimisez votre budget." }
+                ].map((item, i) => (
+                  <div key={i} className="flex gap-4 p-6 rounded-2xl bg-slate-50 border border-slate-100 items-start">
+                    <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm shrink-0">
+                      <Zap className="h-5 w-5 text-accent" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-slate-900 mb-1">{item.title}</h4>
+                      <p className="text-slate-600 text-sm">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
