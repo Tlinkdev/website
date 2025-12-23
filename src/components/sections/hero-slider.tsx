@@ -18,7 +18,7 @@ const slides: SlideData[] = [
   },
 ];
 
-const HeroSlider = ({ showHeader = true }: { showHeader?: boolean }) => {
+const HeroSlider = ({ showHeader = true, asBackground = false }: { showHeader?: boolean, asBackground?: boolean }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
 
   useEffect(() => {
@@ -27,6 +27,43 @@ const HeroSlider = ({ showHeader = true }: { showHeader?: boolean }) => {
     }, 5000);
     return () => clearInterval(timer);
   }, []);
+
+  if (asBackground) {
+    return (
+      <div className="absolute inset-0 w-full h-full overflow-hidden">
+        {slides.map((slide, index) => (
+          <div
+            key={index}
+            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+              index === currentSlide ? "opacity-100 z-10" : "opacity-0 z-0"
+            }`}
+          >
+            <img
+              src={slide.url}
+              alt={slide.alt}
+              className="w-full h-full object-cover"
+            />
+            {/* Overlay */}
+            <div className="absolute inset-0 bg-gradient-to-r from-[#003d66]/90 to-[#007abf]/70" />
+          </div>
+        ))}
+        
+        {/* Navigation Dots for background mode */}
+        <div className="absolute bottom-8 left-0 right-0 z-20 flex justify-center items-center space-x-2">
+          {slides.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrentSlide(index)}
+              className={`w-[10px] h-[10px] rounded-full transition-all duration-300 ${
+                index === currentSlide ? "bg-white w-[30px]" : "bg-white/50 hover:bg-white/80"
+              }`}
+              aria-label={`Go to slide ${index + 1}`}
+            />
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <section className={`bg-white overflow-hidden ${showHeader ? 'pt-[120px] md:pt-[150px]' : 'pt-0'} pb-5`}>

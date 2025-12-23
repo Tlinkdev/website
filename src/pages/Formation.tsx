@@ -15,30 +15,34 @@ export const Formation = () => {
   return (
     <Layout>
       <div className="min-h-screen bg-slate-50">
-        {/* Hero Section Header */}
-        <div className="bg-gradient-to-r from-tlink-blue to-tlink-dark-blue text-white -mt-20 pt-32 lg:pt-40 pb-20">
-          <div className="container mx-auto px-4">
-            <h1 className="text-[48px] font-extrabold mb-4 uppercase leading-[1.2] tracking-tight">
-              NOS FORMATIONS
-            </h1>
-            <p className="text-blue-100 max-w-2xl text-lg mb-8">
-              Les formations professionnelles : investissez dans votre avenir et développez vos compétences avec T-Link.
-            </p>
-          </div>
-        </div>
+        {/* Hero Section with Slider Background */}
+        <section className="relative min-h-[60vh] flex items-center overflow-hidden -mt-20">
+          {/* Slider as Background */}
+          <HeroSlider asBackground={true} />
 
-        <main className="-mt-12">
-          <div className="container mx-auto px-4">
-             {/* Integrated Hero Slider with shadow and rounded corners */}
-            <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
-              <HeroSlider showHeader={false} />
+          <div className="container mx-auto px-4 relative z-20 pt-32 lg:pt-40 pb-20">
+            <div className="max-w-4xl">
+              <h1 className="text-[40px] md:text-[56px] lg:text-[64px] font-extrabold text-white mb-6 uppercase leading-[1.1] tracking-tight">
+                NOS FORMATIONS
+              </h1>
+              <p className="text-white/80 max-w-2xl text-lg md:text-xl leading-relaxed mb-8">
+                Les formations professionnelles : investissez dans votre avenir et développez vos compétences avec T-Link.
+              </p>
             </div>
           </div>
-          
-          <div className="mt-16">
-            <StatisticsCounter />
-          </div>
 
+          {/* Bottom Gradient Transition */}
+          <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-slate-50 to-transparent z-10" />
+        </section>
+
+        <main>
+          <div className="container mx-auto px-4 -mt-10 relative z-30">
+             {/* Stats can be moved here or kept below */}
+             <div className="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+                <StatisticsCounter />
+             </div>
+          </div>
+          
           <div className="space-y-24 py-16">
             <TechnicianCourseDetails />
             <FormationTLinkInfo />
