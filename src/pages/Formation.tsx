@@ -6,6 +6,7 @@ import StatisticsCounter from '@/components/sections/statistics-counter';
 import TechnicianCourseDetails from '@/components/sections/technician-course-details';
 import FormationTLinkInfo from '@/components/sections/formation-tlink-info';
 import WhyChooseUs from '@/components/sections/why-choose-us';
+import QualiopiSection from '@/components/sections/qualiopi-section';
 
 export const Formation = () => {
   useEffect(() => {
@@ -21,6 +22,7 @@ export const Formation = () => {
           <TechnicianCourseDetails />
           <FormationTLinkInfo />
           <WhyChooseUs />
+          <QualiopiSection />
         </main>
         <Footer />
       </div>
