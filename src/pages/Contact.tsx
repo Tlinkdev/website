@@ -6,13 +6,23 @@ import {
   Send, 
   MapPin,
   Clock,
-  CheckCircle2
+  CheckCircle2,
+  Image as ImageIcon,
+  Upload
 } from "lucide-react";
 import { toast } from "sonner";
+import { supabase } from "@/lib/supabase";
 
 export function Contact() {
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [isSuccess, setIsSuccess] = React.useState(false);
+  const [imageFile, setImageFile] = React.useState<File | null>(null);
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      setImageFile(e.target.files[0]);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -21,32 +31,61 @@ export function Contact() {
     const formData = new FormData(e.currentTarget);
     const data = Object.fromEntries(formData);
     
-    // Web3Forms configuration
-    data.access_key = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || "0b26ed92-9b5e-4395-bb82-006dec1f94a9";
-    data.from_name = "Site Web Architecte Réseau";
-    data.subject = `Nouveau message de ${data.nom}: ${data.objet}`;
-    // data.to_email is not needed if the access_key is linked to the correct email
-
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
+      let image_url = "";
+
+      // 1. Upload image to Supabase Storage if exists
+      if (imageFile) {
+        const fileExt = imageFile.name.split('.').pop();
+        const fileName = `${Math.random()}.${fileExt}`;
+        const filePath = `submissions/${fileName}`;
+
+        const { error: uploadError, data: uploadData } = await supabase.storage
+          .from('submissions')
+          .upload(filePath, imageFile);
+
+        if (uploadError) {
+          console.error("Upload error:", uploadError);
+          // Continue without image or stop? Let's notify but try to save data
+          toast.error("Erreur lors de l'envoi de l'image");
+        } else {
+          const { data: { publicUrl } } = supabase.storage
+            .from('submissions')
+            .getPublicUrl(filePath);
+          image_url = publicUrl;
+        }
+      }
+
+      // 2. Save to Supabase Table
+      const { error: dbError } = await supabase.from("submissions").insert([{
+        name: data.nom,
+        email: data.email,
+        subject: data.objet,
+        message: `${data.message}\n\nEntreprise: ${data.entreprise}\nFonction: ${data.fonction}\nSecteur: ${data.secteur}\nTéléphone: ${data.telephone}`,
+        image_url: image_url
+      }]);
+
+      if (dbError) throw dbError;
+
+      // 3. Optional: Web3Forms submission (as requested/fallback)
+      const web3Data = {
+        ...data,
+        access_key: import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || "0b26ed92-9b5e-4395-bb82-006dec1f94a9",
+        from_name: "Site Web Architecte Réseau",
+        subject: `Nouveau message de ${data.nom}: ${data.objet}`,
+        image_url: image_url // Include Supabase image link in Web3Forms too
+      };
+
+      await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(data),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(web3Data),
       });
 
-      const result = await response.json();
-      if (result.success) {
-        setIsSuccess(true);
-        toast.success("Message envoyé avec succès !");
-      } else {
-        toast.error("Une erreur est survenue. Veuillez réessayer.");
-        console.error("Web3Forms Error:", result);
-      }
+      setIsSuccess(true);
+      toast.success("Message envoyé avec succès !");
     } catch (error) {
-      toast.error("Erreur de connexion au serveur.");
+      toast.error("Une erreur est survenue lors de l'envoi.");
       console.error("Submission Error:", error);
     } finally {
       setIsSubmitting(false);
@@ -293,6 +332,31 @@ export function Contact() {
                           placeholder="Dites-nous en plus sur votre projet..."
                           className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 ring-[#2DD4BF]/10 focus:border-[#2DD4BF] transition-all resize-none"
                         ></textarea>
+                      </div>
+
+                      <div className="space-y-2">
+                        <label className="text-sm font-semibold text-slate-700 ml-1 flex items-center gap-2">
+                          <ImageIcon className="w-4 h-4" />
+                          Image / Capture d'écran (optionnel)
+                        </label>
+                        <div className="relative group">
+                          <input 
+                            type="file"
+                            accept="image/*"
+                            onChange={handleFileChange}
+                            className="hidden"
+                            id="image-upload"
+                          />
+                          <label 
+                            htmlFor="image-upload"
+                            className="flex items-center gap-3 w-full bg-slate-50 border-2 border-dashed border-slate-200 rounded-2xl px-6 py-4 cursor-pointer hover:border-[#2DD4BF] hover:bg-[#2DD4BF]/5 transition-all"
+                          >
+                            <Upload className="w-5 h-5 text-slate-400 group-hover:text-[#2DD4BF]" />
+                            <span className="text-slate-500 group-hover:text-[#2DD4BF]">
+                              {imageFile ? imageFile.name : "Cliquez pour ajouter une image"}
+                            </span>
+                          </label>
+                        </div>
                       </div>
 
                       <div className="pt-4 flex flex-col md:flex-row items-center justify-between gap-6">

@@ -20,6 +20,8 @@ import Vpn from "./pages/Vpn";
 import PbxStandard from "./pages/PbxStandard";
 import PlaceholderPage from "./pages/PlaceholderPage";
 import NotFound from "./pages/NotFound";
+import AdminLogin from "./pages/AdminLogin";
+import AdminDashboard from "./pages/AdminDashboard";
 
 const queryClient = new QueryClient();
 
@@ -66,8 +68,11 @@ const App = () => (
           <Route path="/formation" element={<PlaceholderPage />} />
           <Route path="/support" element={<PlaceholderPage />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/admin/login" element={<AdminLogin />} />
+            <Route path="/admin/dashboard" element={<AdminDashboard />} />
 
-          <Route path="/mentions-legales" element={<PlaceholderPage />} />
+            <Route path="/mentions-legales" element={<PlaceholderPage />} />
+
           <Route path="/politique-confidentialite" element={<PlaceholderPage />} />
           
           <Route path="*" element={<NotFound />} />
