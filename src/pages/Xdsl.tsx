@@ -63,13 +63,15 @@ export function Xdsl() {
           {/* Hero Section */}
           <section className="relative pt-32 pb-20 overflow-hidden min-h-[50vh] flex items-center -mt-20">
             <div className="absolute inset-0 z-0">
-              <img 
-                src={heroImg} 
-                alt="" 
-                className="w-full h-full object-cover"
-                loading="eager"
-                fetchpriority="high"
-              />
+                <img 
+                  src={heroImg} 
+                  alt="" 
+                  className="w-full h-full object-cover"
+                  width="1200"
+                  height="600"
+                  loading="eager"
+                  fetchpriority="high"
+                />
             </div>
             {/* Dark Gradient Overlay */}
             <div className="absolute inset-0 bg-gradient-to-br from-[#0F172A]/95 via-[#0F172A]/85 to-[#2563EB]/40 z-[1]" />

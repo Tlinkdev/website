@@ -191,14 +191,17 @@ const Audit = () => {
                 className={`flex flex-col lg:flex-row items-center gap-16 ${index % 2 === 1 ? 'lg:flex-row-reverse' : ''}`}
               >
                 <div className="w-full lg:w-1/2 relative">
-                  <div className="relative z-10 bg-white/5 backdrop-blur-xl border border-white/10 p-2 rounded-[3rem]">
-                    <img 
-                      src={section.image} 
-                      alt={section.title} 
-                      className="rounded-[2.8rem] w-full h-[450px] object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent rounded-[2.8rem]" />
-                  </div>
+                    <div className="relative z-10 bg-white/5 backdrop-blur-xl border border-white/10 p-2 rounded-[3rem]">
+                      <img 
+                        src={section.image} 
+                        alt={section.title} 
+                        className="rounded-[2.8rem] w-full h-[450px] object-cover"
+                        width="800"
+                        height="450"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent rounded-[2.8rem]" />
+                    </div>
                   <div className="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110%] h-[110%] bg-blue-600/10 blur-[100px] rounded-full" />
                 </div>
 

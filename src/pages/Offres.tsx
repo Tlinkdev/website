@@ -56,11 +56,15 @@ export function Offres() {
       {/* 1️⃣ Hero Section */}
       <section className="relative pt-32 pb-20 overflow-hidden min-h-[70vh] flex items-center -mt-20">
         <div className="absolute inset-0 z-0">
-          <img 
-            src={heroBg} 
-            alt="Offres Background" 
-            className="w-full h-full object-cover"
-          />
+            <img 
+              src={heroBg} 
+              alt="Offres Background" 
+              className="w-full h-full object-cover"
+              width="1920"
+              height="1080"
+              loading="eager"
+              fetchpriority="high"
+            />
         </div>
         <div className="absolute inset-0 bg-gradient-to-br from-[#0F172A]/95 via-[#0F172A]/85 to-[#2563EB]/40 z-[1]" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#2DD4BF]/20 via-transparent to-transparent z-[1]" />
