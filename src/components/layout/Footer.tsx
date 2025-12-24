@@ -85,16 +85,22 @@ export const Footer = () => {
             </ul>
           </div>
 
-          <div className="lg:col-span-2">
-            <h3 className="text-white font-bold text-sm uppercase tracking-wider mb-8">T-Link</h3>
-            <ul className="space-y-4">
-              {['La société', 'Nos partenaires', 'Engagements'].map((item) => (
-                <li key={item}>
-                  <Link to={`/t-link/${item.toLowerCase().replace(' ', '-')}`} className="text-[#94a3b8] text-sm hover:text-white transition-colors">{item}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+            <div className="lg:col-span-2">
+              <h3 className="text-white font-bold text-sm uppercase tracking-wider mb-8">T-Link</h3>
+              <ul className="space-y-4">
+                {[
+                  { label: 'La société', href: '/t-link/societe' },
+                  { label: 'Nos partenaires', href: '/t-link/partenaires' },
+                  { label: 'Engagements', href: '/t-link/engagements' },
+                  { label: 'Téléchargements', href: '/telechargements' }
+                ].map((item) => (
+                  <li key={item.label}>
+                    <Link to={item.href} className="text-[#94a3b8] text-sm hover:text-white transition-colors">{item.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
 
           {/* Opening Hours */}
           <div className="lg:col-span-2">

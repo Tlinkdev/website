@@ -72,6 +72,7 @@ export const Header = () => {
       ],
     },
     { title: "Formation", href: "/formation" },
+    { title: "Téléchargements", href: "/telechargements" },
     { title: "Support", href: "https://support.tlinkoperateur.com/support/" },
     { title: "Contactez-nous", href: "/contact" },
   ];
