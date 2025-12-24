@@ -50,40 +50,41 @@ export const SolutionFibre = () => {
   return (
     <Layout>
       {/* Dynamic Hero Section */}
-      <section className="relative pt-32 pb-20 overflow-hidden bg-deep-navy">
+      <section className="relative min-h-[70vh] flex items-center pt-40 pb-24 overflow-hidden bg-deep-navy -mt-20">
         <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(37,99,235,0.1),transparent_70%)]" />
-          <div className="absolute top-0 left-0 w-full h-full opacity-[0.03]" 
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(37,99,235,0.2),transparent_70%)]" />
+          <div className="absolute top-0 left-0 w-full h-full opacity-[0.05]" 
                style={{ backgroundImage: 'radial-gradient(#fff 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
+          <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-white via-white/40 to-transparent" />
         </div>
         
         <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8 animate-fade-in">
+          <div className="max-w-4xl">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 mb-8 animate-fade-in">
               <span className="relative flex h-3 w-3">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-cyan opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-3 w-3 bg-accent-cyan"></span>
               </span>
-              <span className="text-white/80 text-sm font-medium tracking-wider uppercase">Solutions Connectivité</span>
+              <span className="text-white/90 text-[14px] font-semibold tracking-wider uppercase">Solutions Connectivité</span>
             </div>
             
-            <h1 className="text-5xl md:text-7xl font-display font-bold text-white mb-8 leading-tight">
+            <h1 className="text-[2.75rem] md:text-6xl lg:text-7xl font-display font-bold text-white mb-8 leading-[1.1] tracking-tight">
               La Fibre Optique <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent-cyan to-primary-blue">
                 Le Cordon Ombilical de l'Entreprise
               </span>
             </h1>
             
-            <p className="text-xl text-white/60 leading-relaxed mb-12 max-w-3xl mx-auto">
+            <p className="text-xl text-white/70 leading-relaxed mb-12 max-w-2xl">
               Technologie de connexion par excellence, la fibre est devenue le lien vital par lequel transitent tous vos flux : téléphonie, messagerie, cloud et dématérialisation.
             </p>
 
-            <div className="flex flex-wrap justify-center gap-4">
-              <Link to="/contact" className="px-8 py-4 bg-primary-blue hover:bg-primary-blue/90 text-white rounded-xl font-bold transition-all transform hover:scale-105 shadow-xl shadow-primary-blue/20 flex items-center gap-2">
+            <div className="flex flex-wrap gap-4">
+              <Link to="/contact" className="px-8 py-4 bg-primary-blue hover:bg-primary-blue/90 text-white rounded-xl font-semibold transition-all transform hover:scale-105 shadow-xl shadow-primary-blue/20 flex items-center gap-2">
                 Demander une étude
                 <ArrowRight className="h-5 w-5" />
               </Link>
-              <button className="px-8 py-4 bg-white/5 hover:bg-white/10 text-white border border-white/10 rounded-xl font-bold transition-all">
+              <button className="px-8 py-4 bg-white/5 hover:bg-white/10 text-white border border-white/20 backdrop-blur-md rounded-xl font-semibold transition-all hover:-translate-y-1">
                 Voir les usages
               </button>
             </div>
