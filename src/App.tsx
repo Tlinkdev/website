@@ -26,6 +26,7 @@ import NotFound from "./pages/NotFound";
 import { AdminLogin } from "./pages/AdminLogin";
 import { AdminDashboard } from "./pages/AdminDashboard";
 import PolitiqueConfidentialite from "./pages/PolitiqueConfidentialite";
+import { ScrollToTop } from "./components/layout/ScrollToTop";
 
 const queryClient = new QueryClient();
 
@@ -46,8 +47,10 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <BrowserRouter>
-        <Routes>
+        <BrowserRouter>
+          <ScrollToTop />
+          <Routes>
+
           <Route path="/" element={<Index />} />
           
           {/* Offres */}
