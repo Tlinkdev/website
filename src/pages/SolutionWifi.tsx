@@ -79,12 +79,12 @@ export const SolutionWifi = () => {
               Solutions Wifi sur-mesure pour infrastructures collectives, adaptées aux usages intensifs et maîtrisées de l'étude à l'exploitation.
             </p>
 
-            <div className="flex flex-wrap gap-4">
-              <Link to="/contact" className="px-8 py-4 bg-primary-blue hover:bg-primary-blue/90 text-white rounded-xl font-semibold transition-all transform hover:scale-105 shadow-xl shadow-primary-blue/20 flex items-center gap-2">
-                Démarrer votre audit
-                <ArrowRight className="h-5 w-5" />
-              </Link>
-            </div>
+              <div className="flex flex-wrap gap-4">
+                <Link to="/contact?subject=Audit%20Wifi%20Professionnel" className="px-8 py-4 bg-primary-blue hover:bg-primary-blue/90 text-white rounded-xl font-semibold transition-all transform hover:scale-105 shadow-xl shadow-primary-blue/20 flex items-center gap-2">
+                  Démarrer votre audit
+                  <ArrowRight className="h-5 w-5" />
+                </Link>
+              </div>
           </div>
         </div>
       </section>
@@ -223,10 +223,10 @@ export const SolutionWifi = () => {
             <p className="text-xl text-muted-gray mb-12">
               Contactez nos experts pour une étude technique personnalisée de votre site.
             </p>
-            <Link to="/contact" className="inline-flex items-center gap-3 px-10 py-5 bg-primary-blue text-white rounded-2xl font-bold hover:bg-primary-blue/90 transition-all shadow-xl shadow-primary-blue/20">
-              Demander un audit gratuit
-              <ArrowRight className="h-5 w-5" />
-            </Link>
+              <Link to="/contact?subject=Audit%20Wifi%20Professionnel" className="inline-flex items-center gap-3 px-10 py-5 bg-primary-blue text-white rounded-2xl font-bold hover:bg-primary-blue/90 transition-all shadow-xl shadow-primary-blue/20">
+                Demander un audit gratuit
+                <ArrowRight className="h-5 w-5" />
+              </Link>
           </div>
         </div>
       </section>

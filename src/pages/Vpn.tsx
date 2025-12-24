@@ -243,10 +243,10 @@ export function Vpn() {
               <p className="text-slate-900/70 text-lg mb-12 leading-relaxed font-medium">
                 Libérez-vous des contraintes géographiques. Nos experts conçoivent pour vous le réseau privé dont votre organisation a besoin pour croître sereinement.
               </p>
-              <div className="flex flex-wrap gap-6">
-                <Link to="/contact" className="bg-slate-900 text-white px-10 py-5 rounded-2xl font-bold hover:scale-105 transition-all shadow-xl">
-                  Demander une étude VPN
-                </Link>
+                <div className="flex flex-wrap gap-6">
+                  <Link to="/contact?subject=Étude%20VPN%20IP%20MPLS" className="bg-slate-900 text-white px-10 py-5 rounded-2xl font-bold hover:scale-105 transition-all shadow-xl">
+                    Demander une étude VPN
+                  </Link>
                 <div className="flex items-center gap-4 text-slate-900">
                   <div className="w-12 h-12 rounded-full border border-slate-900/20 flex items-center justify-center">
                     <Network className="h-5 w-5" />

@@ -209,10 +209,10 @@ export function PbxStandard() {
                     ))}
                   </ul>
                 </div>
-                <Link to="/contact" className="inline-flex items-center gap-2 bg-accent text-slate-900 px-8 py-4 rounded-xl font-bold hover:scale-105 transition-all">
-                  Découvrir la gamme
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
+                  <Link to="/contact?subject=Gamme%20Terminaux%20IP" className="inline-flex items-center gap-2 bg-accent text-slate-900 px-8 py-4 rounded-xl font-bold hover:scale-105 transition-all">
+                    Découvrir la gamme
+                    <ArrowUpRight className="h-4 w-4" />
+                  </Link>
               </div>
 
               <div className="relative">
@@ -242,9 +242,9 @@ export function PbxStandard() {
                 Nos conseillers experts sont à votre disposition pour réaliser une étude gratuite de vos besoins et vous proposer la solution PBX la plus adaptée.
               </p>
               <div className="flex flex-wrap justify-center gap-6">
-                <Link to="/contact" className="bg-primary text-slate-900 px-10 py-5 rounded-2xl font-bold hover:scale-105 transition-all shadow-xl shadow-primary/20">
-                  Demander un devis personnalisé
-                </Link>
+                  <Link to="/contact?subject=Devis%20PBX%20Standard" className="bg-primary text-slate-900 px-10 py-5 rounded-2xl font-bold hover:scale-105 transition-all shadow-xl shadow-primary/20">
+                    Demander un devis personnalisé
+                  </Link>
                 <div className="flex items-center gap-4 text-slate-900">
                   <div className="w-12 h-12 rounded-full border border-slate-200 flex items-center justify-center">
                     <MessageSquare className="h-5 w-5 text-accent" />

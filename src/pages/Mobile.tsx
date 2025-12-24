@@ -53,12 +53,12 @@ export function Mobile() {
             <p className="text-xl text-white/90 leading-relaxed max-w-2xl font-medium">
               Mettez la mobilité au cœur de la collaboration avec des solutions connectées pensées pour l'agilité et la performance des entreprises modernes.
             </p>
-            <div className="mt-10 flex flex-wrap gap-6">
-               <Link to="/contact" className="inline-flex items-center gap-3 bg-[#2DD4BF] text-[#0F172A] px-10 py-5 rounded-2xl font-black hover:scale-105 transition-all shadow-2xl shadow-[#2DD4BF]/20 active:scale-95">
-                Consulter un expert mobile
-                <ArrowUpRight className="h-5 w-5" />
-              </Link>
-            </div>
+              <div className="mt-10 flex flex-wrap gap-6">
+                 <Link to="/contact?subject=Expertise%20Mobile%20Entreprise" className="inline-flex items-center gap-3 bg-[#2DD4BF] text-[#0F172A] px-10 py-5 rounded-2xl font-black hover:scale-105 transition-all shadow-2xl shadow-[#2DD4BF]/20 active:scale-95">
+                  Consulter un expert mobile
+                  <ArrowUpRight className="h-5 w-5" />
+                </Link>
+              </div>
           </div>
         </div>
       </section>
@@ -369,9 +369,9 @@ export function Mobile() {
                     <p className="text-white/50 italic leading-relaxed">Facturation simplifiée et uniformisée. Fini les frais cachés et les hors-forfaits imprévus.</p>
                   </div>
                </div>
-               <Link to="/contact" className="bg-white text-[#0F172A] px-10 py-5 rounded-2xl font-black hover:scale-105 transition-all shadow-xl whitespace-nowrap active:scale-95">
-                  Analyser ma facture
-               </Link>
+                 <Link to="/contact?subject=Analyse%20Facture%20Mobile" className="bg-white text-[#0F172A] px-10 py-5 rounded-2xl font-black hover:scale-105 transition-all shadow-xl whitespace-nowrap active:scale-95">
+                    Analyser ma facture
+                 </Link>
             </div>
           </div>
         </div>
@@ -399,10 +399,10 @@ export function Mobile() {
                   <p className="text-xl text-white/70 italic leading-relaxed mb-12">
                     Prenez contact avec un expert pour auditer vos besoins et bâtir ensemble une offre sur mesure, adaptée à la réalité de votre entreprise.
                   </p>
-                  <div className="flex flex-wrap gap-10">
-                    <Link to="/contact" className="bg-[#2DD4BF] text-[#0F172A] px-12 py-6 rounded-2xl font-black hover:scale-105 transition-all shadow-2xl shadow-[#2DD4BF]/20 active:scale-95">
-                      Contacter un expert mobile
-                    </Link>
+                    <div className="flex flex-wrap gap-10">
+                      <Link to="/contact?subject=Contact%20Expert%20Mobile" className="bg-[#2DD4BF] text-[#0F172A] px-12 py-6 rounded-2xl font-black hover:scale-105 transition-all shadow-2xl shadow-[#2DD4BF]/20 active:scale-95">
+                        Contacter un expert mobile
+                      </Link>
                     <div className="flex items-center gap-5">
                       <div className="w-14 h-14 rounded-full border border-white/20 flex items-center justify-center">
                         <ShieldCheck className="h-6 w-6 text-[#2DD4BF]" />

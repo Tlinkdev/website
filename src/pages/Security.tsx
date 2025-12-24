@@ -49,12 +49,12 @@ export function Security() {
             <p className="text-xl text-white/70 leading-relaxed max-w-2xl">
               Un système de protection informatique adapté à vos besoins, au bureau comme en déplacement.
             </p>
-            <div className="mt-10">
-               <Link to="/contact" className="inline-flex items-center gap-2 bg-[#2DD4BF] text-[#0F172A] px-8 py-4 rounded-xl font-bold hover:scale-105 transition-all shadow-lg">
-                Sécuriser mon réseau
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </div>
+              <div className="mt-10">
+                 <Link to="/contact?subject=Sécurisation%20Réseau%20Informatique" className="inline-flex items-center gap-2 bg-[#2DD4BF] text-[#0F172A] px-8 py-4 rounded-xl font-bold hover:scale-105 transition-all shadow-lg">
+                  Sécuriser mon réseau
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+              </div>
           </div>
         </div>
       </section>
@@ -280,9 +280,9 @@ export function Security() {
                            <p className="text-slate-500 text-sm">Nos ingénieurs vous assistent 24/7</p>
                         </div>
                      </div>
-                     <Link to="/contact" className="p-4 bg-white text-primary rounded-xl hover:bg-primary hover:text-white transition-all shadow-sm border border-slate-100">
-                        <ArrowUpRight className="h-5 w-5" />
-                     </Link>
+                       <Link to="/contact?subject=Configuration%20Sécurité%20Réseau" className="p-4 bg-white text-primary rounded-xl hover:bg-primary hover:text-white transition-all shadow-sm border border-slate-100">
+                          <ArrowUpRight className="h-5 w-5" />
+                       </Link>
                   </div>
                 </div>
              </div>
@@ -311,10 +311,10 @@ export function Security() {
               <p className="text-white/70 text-lg mb-12 leading-relaxed">
                 Ne laissez pas votre croissance devenir une vulnérabilité. Adoptez une protection intelligente qui grandit avec vous.
               </p>
-              <div className="flex flex-wrap gap-6">
-                <Link to="/contact" className="bg-[#2DD4BF] text-[#0F172A] px-10 py-5 rounded-2xl font-bold hover:scale-105 transition-all shadow-xl">
-                  Parler à un expert sécurité
-                </Link>
+                <div className="flex flex-wrap gap-6">
+                  <Link to="/contact?subject=Expert%20Sécurité%20Informatique" className="bg-[#2DD4BF] text-[#0F172A] px-10 py-5 rounded-2xl font-bold hover:scale-105 transition-all shadow-xl">
+                    Parler à un expert sécurité
+                  </Link>
                 <div className="flex items-center gap-4 text-white">
                   <div className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center">
                     <ShieldCheck className="h-5 w-5 text-[#2DD4BF]" />

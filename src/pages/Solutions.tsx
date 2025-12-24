@@ -75,12 +75,12 @@ export const Solutions = () => {
               L'accès à un service de gestion autonome et des solutions techniques à forte valeur ajoutée pour vous accompagner dans votre transformation digitale.
             </p>
 
-            <div className="flex flex-wrap gap-4">
-              <Link to="/contact" className="px-8 py-4 bg-primary-blue hover:bg-primary-blue/90 text-white rounded-xl font-semibold transition-all transform hover:scale-105 shadow-xl shadow-primary-blue/20 flex items-center gap-2">
-                Démarrer votre projet
-                <ArrowRight className="h-5 w-5" />
-              </Link>
-            </div>
+              <div className="flex flex-wrap gap-4">
+                <Link to="/contact?subject=Projet%20Solutions%20Réseau" className="px-8 py-4 bg-primary-blue hover:bg-primary-blue/90 text-white rounded-xl font-semibold transition-all transform hover:scale-105 shadow-xl shadow-primary-blue/20 flex items-center gap-2">
+                  Démarrer votre projet
+                  <ArrowRight className="h-5 w-5" />
+                </Link>
+              </div>
           </div>
         </div>
       </section>
@@ -181,10 +181,10 @@ export const Solutions = () => {
               <p className="text-white/80 text-xl mb-12">
                 Nos experts vous accompagnent dans la définition et la mise en place de vos solutions connectées.
               </p>
-              <Link to="/contact" className="inline-flex items-center gap-3 px-10 py-5 bg-deep-navy text-white rounded-2xl font-bold hover:scale-105 transition-all shadow-xl">
-                Demander une étude personnalisée
-                <ArrowRight className="h-5 w-5 text-accent-cyan" />
-              </Link>
+                <Link to="/contact?subject=Étude%20Solutions%20Personnalisée" className="inline-flex items-center gap-3 px-10 py-5 bg-deep-navy text-white rounded-2xl font-bold hover:scale-105 transition-all shadow-xl">
+                  Demander une étude personnalisée
+                  <ArrowRight className="h-5 w-5 text-accent-cyan" />
+                </Link>
             </div>
           </div>
         </div>

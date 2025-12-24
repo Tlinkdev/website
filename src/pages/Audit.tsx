@@ -101,12 +101,12 @@ const Audit = () => {
             <p className="text-xl text-white/70 leading-relaxed max-w-2xl">
               Un état des lieux limpide de votre situation dans le but de réussir à dégager des objectifs simples, réalistes et ambitieux.
             </p>
-            <div className="mt-10">
-               <Link to="/contact" className="inline-flex items-center gap-2 bg-[#2DD4BF] text-[#0F172A] px-8 py-4 rounded-xl font-bold hover:scale-105 transition-all shadow-lg">
-                Démarrer mon audit
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </div>
+              <div className="mt-10">
+                 <Link to="/contact?subject=Démarrer%20Audit%20Télécom" className="inline-flex items-center gap-2 bg-[#2DD4BF] text-[#0F172A] px-8 py-4 rounded-xl font-bold hover:scale-105 transition-all shadow-lg">
+                  Démarrer mon audit
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+              </div>
           </div>
         </div>
       </section>
@@ -248,12 +248,12 @@ const Audit = () => {
               <p className="text-white/70 text-lg mb-12 leading-relaxed">
                 Un suivi simple et à la carte tout au long de votre projet d'Audit pour arriver à l'optimisation de votre structure.
               </p>
-              <div className="flex justify-center flex-wrap gap-6">
-                <Link to="/contact" className="bg-[#2DD4BF] text-[#0F172A] px-10 py-5 rounded-2xl font-bold hover:scale-105 transition-all shadow-xl inline-flex items-center gap-2">
-                  Demander mon audit gratuit
-                  <ArrowRight className="h-5 w-5" />
-                </Link>
-              </div>
+                <div className="flex justify-center flex-wrap gap-6">
+                  <Link to="/contact?subject=Audit%20Gratuit%20Télécom" className="bg-[#2DD4BF] text-[#0F172A] px-10 py-5 rounded-2xl font-bold hover:scale-105 transition-all shadow-xl inline-flex items-center gap-2">
+                    Demander mon audit gratuit
+                    <ArrowRight className="h-5 w-5" />
+                  </Link>
+                </div>
             </div>
           </div>
         </div>

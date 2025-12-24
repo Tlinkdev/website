@@ -231,10 +231,10 @@ export function Fibre() {
               <p className="text-white/70 text-lg mb-12 leading-relaxed">
                 Nos experts vous accompagnent pour définir l'offre fibre la plus adaptée à vos besoins et à l'évolution de votre entreprise. 
               </p>
-              <div className="flex flex-wrap gap-6">
-                <Link to="/contact" className="bg-[#2DD4BF] text-[#0F172A] px-10 py-5 rounded-2xl font-bold hover:scale-105 transition-all shadow-xl">
-                  Demander une étude gratuite
-                </Link>
+                <div className="flex flex-wrap gap-6">
+                  <Link to="/contact?subject=Étude%20Éligibilité%20Fibre" className="bg-[#2DD4BF] text-[#0F172A] px-10 py-5 rounded-2xl font-bold hover:scale-105 transition-all shadow-xl">
+                    Demander une étude gratuite
+                  </Link>
                 <div className="flex items-center gap-4 text-white">
                   <div className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center">
                     <Activity className="h-5 w-5 text-[#2DD4BF]" />

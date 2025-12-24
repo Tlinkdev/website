@@ -35,21 +35,21 @@ const Hero = () => {
             Accompagnez votre entreprise dans sa transition digitale avec un partenaire télécom expert et dédié aux professionnels.
           </p>
 
-          <div className="flex flex-wrap gap-4 mb-16">
-            <a 
-              href="/offres" 
-              className="group inline-flex items-center gap-2 bg-[#2563EB] text-white px-8 py-4 rounded-xl font-semibold hover:bg-[#2563EB]/90 transition-all shadow-[0_20px_25px_-5px_rgba(37,99,235,0.3)] hover:-translate-y-1"
-            >
-                Nos Offres
-                <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
-            </a>
-            <a 
-              href="/devis" 
-              className="inline-flex items-center px-8 py-4 rounded-xl font-semibold border border-white/20 bg-white/5 backdrop-blur-md text-white hover:bg-white/10 transition-all hover:-translate-y-1"
-            >
-              Demander un devis
-            </a>
-          </div>
+            <div className="flex flex-wrap gap-4 mb-16">
+              <Link 
+                to="/offres" 
+                className="group inline-flex items-center gap-2 bg-[#2563EB] text-white px-8 py-4 rounded-xl font-semibold hover:bg-[#2563EB]/90 transition-all shadow-[0_20px_25px_-5px_rgba(37,99,235,0.3)] hover:-translate-y-1"
+              >
+                  Nos Offres
+                  <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
+              </Link>
+              <Link 
+                to="/contact?subject=Demande%20de%20devis" 
+                className="inline-flex items-center px-8 py-4 rounded-xl font-semibold border border-white/20 bg-white/5 backdrop-blur-md text-white hover:bg-white/10 transition-all hover:-translate-y-1"
+              >
+                Demander un devis
+              </Link>
+            </div>
 
           <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-12 pt-10 border-t border-white/10">
             <div className="text-center md:text-left">

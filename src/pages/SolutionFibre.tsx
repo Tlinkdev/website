@@ -79,15 +79,15 @@ export const SolutionFibre = () => {
               Technologie de connexion par excellence, la fibre est devenue le lien vital par lequel transitent tous vos flux : téléphonie, messagerie, cloud et dématérialisation.
             </p>
 
-            <div className="flex flex-wrap gap-4">
-              <Link to="/contact" className="px-8 py-4 bg-primary-blue hover:bg-primary-blue/90 text-white rounded-xl font-semibold transition-all transform hover:scale-105 shadow-xl shadow-primary-blue/20 flex items-center gap-2">
-                Demander une étude
-                <ArrowRight className="h-5 w-5" />
-              </Link>
-              <button className="px-8 py-4 bg-white/5 hover:bg-white/10 text-white border border-white/20 backdrop-blur-md rounded-xl font-semibold transition-all hover:-translate-y-1">
-                Voir les usages
-              </button>
-            </div>
+              <div className="flex flex-wrap gap-4">
+                <Link to="/contact?subject=Étude%20Fibre%20Optique" className="px-8 py-4 bg-primary-blue hover:bg-primary-blue/90 text-white rounded-xl font-semibold transition-all transform hover:scale-105 shadow-xl shadow-primary-blue/20 flex items-center gap-2">
+                  Demander une étude
+                  <ArrowRight className="h-5 w-5" />
+                </Link>
+                <button className="px-8 py-4 bg-white/5 hover:bg-white/10 text-white border border-white/20 backdrop-blur-md rounded-xl font-semibold transition-all hover:-translate-y-1">
+                  Voir les usages
+                </button>
+              </div>
           </div>
         </div>
       </section>
@@ -174,10 +174,10 @@ export const SolutionFibre = () => {
               <p className="text-white/80 text-xl mb-12">
                 Découvrez comment nos solutions fibre peuvent booster votre activité.
               </p>
-              <Link to="/contact" className="inline-flex items-center gap-3 px-10 py-5 bg-deep-navy text-white rounded-2xl font-bold hover:scale-105 transition-all shadow-xl">
-                Demander un devis gratuit
-                <ArrowRight className="h-5 w-5 text-accent-cyan" />
-              </Link>
+                <Link to="/contact?subject=Devis%20Fibre%20Optique" className="inline-flex items-center gap-3 px-10 py-5 bg-deep-navy text-white rounded-2xl font-bold hover:scale-105 transition-all shadow-xl">
+                  Demander un devis gratuit
+                  <ArrowRight className="h-5 w-5 text-accent-cyan" />
+                </Link>
             </div>
           </div>
         </div>

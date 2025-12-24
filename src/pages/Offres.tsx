@@ -85,12 +85,12 @@ export function Offres() {
             <p className="text-xl text-white/70 leading-relaxed max-w-2xl">
               Découvrez notre gamme complète de services télécoms conçus pour booster la performance de votre entreprise.
             </p>
-            <div className="mt-10">
-               <Link to="/contact" className="inline-flex items-center gap-2 bg-[#2DD4BF] text-[#0F172A] px-8 py-4 rounded-xl font-bold hover:scale-105 transition-all shadow-lg">
-                Demander une démo
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </div>
+              <div className="mt-10">
+                 <Link to="/contact?subject=Démo%20Offres%20Solutions" className="inline-flex items-center gap-2 bg-[#2DD4BF] text-[#0F172A] px-8 py-4 rounded-xl font-bold hover:scale-105 transition-all shadow-lg">
+                  Demander une démo
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+              </div>
           </div>
         </div>
       </section>
@@ -153,14 +153,14 @@ export function Offres() {
           <p className="text-slate-600 mb-12 max-w-2xl mx-auto text-lg leading-relaxed">
             Nos experts sont là pour vous accompagner et construire avec vous la solution qui correspond exactement à vos besoins.
           </p>
-          <div className="flex flex-wrap justify-center gap-6">
-            <Link 
-              to="/contact" 
-              className="bg-primary text-white px-10 py-5 rounded-2xl font-bold hover:scale-105 transition-all shadow-xl shadow-primary/20 flex items-center gap-2"
-            >
-              Nous contacter
-              <ArrowRight className="h-5 w-5" />
-            </Link>
+            <div className="flex flex-wrap justify-center gap-6">
+              <Link 
+                to="/contact?subject=Contact%20Offres%20Sur%20Mesure" 
+                className="bg-primary text-white px-10 py-5 rounded-2xl font-bold hover:scale-105 transition-all shadow-xl shadow-primary/20 flex items-center gap-2"
+              >
+                Nous contacter
+                <ArrowRight className="h-5 w-5" />
+              </Link>
             <a 
               href="tel:0102030405" 
               className="bg-white text-slate-900 border border-slate-200 px-10 py-5 rounded-2xl font-bold hover:bg-slate-50 transition-all shadow-sm flex items-center gap-2"

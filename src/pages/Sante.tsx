@@ -48,12 +48,12 @@ export function Sante() {
             <p className="text-xl text-white/70 leading-relaxed max-w-2xl">
               Une offre dédiée aux professionnels de santé pour les accompagner au quotidien dans leur transformation digitale.
             </p>
-            <div className="mt-10">
-               <Link to="/contact" className="inline-flex items-center gap-2 bg-[#2DD4BF] text-[#0F172A] px-8 py-4 rounded-xl font-bold hover:scale-105 transition-all shadow-lg">
-                Contacter un expert santé
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </div>
+              <div className="mt-10">
+                 <Link to="/contact?subject=Expertise%20Télécom%20Santé" className="inline-flex items-center gap-2 bg-[#2DD4BF] text-[#0F172A] px-8 py-4 rounded-xl font-bold hover:scale-105 transition-all shadow-lg">
+                  Contacter un expert santé
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+              </div>
           </div>
         </div>
       </section>
@@ -363,10 +363,10 @@ export function Sante() {
             </h2>
             
             <div className="flex flex-col sm:flex-row items-center justify-center gap-6 mt-12">
-               <Link 
-                 to="/contact" 
-                 className="group relative px-10 py-5 bg-primary text-white rounded-2xl font-bold overflow-hidden transition-all hover:scale-105 active:scale-95 shadow-xl shadow-primary/20"
-               >
+                 <Link 
+                   to="/contact?subject=Contact%20Expert%20Santé" 
+                   className="group relative px-10 py-5 bg-primary text-white rounded-2xl font-bold overflow-hidden transition-all hover:scale-105 active:scale-95 shadow-xl shadow-primary/20"
+                 >
                  <span className="relative z-10">Parler à un expert santé</span>
                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
                </Link>
