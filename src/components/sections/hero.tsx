@@ -1,7 +1,6 @@
-import React, { Suspense } from 'react';
+import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import heroBg from '@/assets/home/hero-bg.png';
-import { VortexBackground } from '../ui/vortex-background';
 
 const Hero = () => {
   return (
@@ -14,11 +13,6 @@ const Hero = () => {
       />
       
       <div className="absolute inset-0 bg-gradient-to-br from-[#0F172A]/95 via-[#0F172A]/85 to-[#2563EB]/40" />
-      
-      {/* Vortex Background Animation - Temporarily disabled for stability */}
-      {/* <Suspense fallback={<div className="absolute inset-0 bg-[#0F172A]/40" />}>
-        <VortexBackground />
-      </Suspense> */}
       
       <div className="container mx-auto px-4 relative z-10 pt-32 lg:pt-40">
         <div className="max-w-4xl">

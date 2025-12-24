@@ -1,6 +1,5 @@
-import React, { Suspense } from 'react';
+import React from 'react';
 import { Shield, Zap, Network, Globe, Cpu, Headphones } from 'lucide-react';
-import { Globe3D } from '../ui/globe-3d';
 
 const TechnicalExpertise = () => {
   const bentoItems = [
@@ -9,14 +8,6 @@ const TechnicalExpertise = () => {
       description: "Depuis notre création, la qualité de l'expérience de connexion est au cœur de notre développement. Nos équipes innovent sans cesse pour anticiper vos besoins.",
       icon: <Cpu className="h-6 w-6 text-[#2dd4bf]" />,
       className: "md:col-span-2 md:row-span-2 bg-gradient-to-br from-[#1e293b] to-[#0f172a] border-white/10 shadow-2xl",
-      customContent: (
-        <div className="absolute inset-0 opacity-40 group-hover:opacity-60 transition-opacity">
-          <Suspense fallback={<div className="h-full w-full bg-[#1e293b]" />}>
-            <Globe3D className="h-full w-full" />
-          </Suspense>
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-transparent to-transparent" />
-        </div>
-      )
     },
     {
       title: "Performance Réseau",
@@ -59,7 +50,6 @@ const TechnicalExpertise = () => {
                 key={index}
                 className={`relative overflow-hidden p-8 rounded-[2rem] border transition-all duration-300 group ${item.className}`}
               >
-                {item.customContent}
                 <div className="relative z-10 h-full flex flex-col">
                   <div className="mb-6 p-3 bg-white/5 rounded-2xl w-fit border border-white/10 group-hover:border-[#2dd4bf]/50 group-hover:bg-[#2dd4bf]/10 transition-colors">
                     {item.icon}

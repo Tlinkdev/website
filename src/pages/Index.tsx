@@ -9,41 +9,20 @@ import ManagementIdentity from "@/components/sections/management-identity";
 import InternetEvolution from "@/components/sections/internet-evolution";
 import TrustLogos from "@/components/sections/trust-logos";
 import BlueCtaInfrastructure from "@/components/sections/blue-cta-infrastructure";
-import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 const Index = () => {
   return (
     <Layout>
-      <ScrollReveal>
-        <Hero />
-      </ScrollReveal>
-      <ScrollReveal delay={0.3}>
-        <AboutDedicated />
-      </ScrollReveal>
-      <ScrollReveal>
-        <SolutionsOverview />
-      </ScrollReveal>
-      <ScrollReveal>
-        <TechnicalExpertise />
-      </ScrollReveal>
-      <ScrollReveal>
-        <CustomizableOffers />
-      </ScrollReveal>
-      <ScrollReveal>
-        <ServicesCarousel />
-      </ScrollReveal>
-      <ScrollReveal>
-        <ManagementIdentity />
-      </ScrollReveal>
-      <ScrollReveal>
-        <InternetEvolution />
-      </ScrollReveal>
-      <ScrollReveal>
-        <TrustLogos />
-      </ScrollReveal>
-      <ScrollReveal>
-        <BlueCtaInfrastructure />
-      </ScrollReveal>
+      <Hero />
+      <AboutDedicated />
+      <SolutionsOverview />
+      <TechnicalExpertise />
+      <CustomizableOffers />
+      <ServicesCarousel />
+      <ManagementIdentity />
+      <InternetEvolution />
+      <TrustLogos />
+      <BlueCtaInfrastructure />
     </Layout>
   );
 };
