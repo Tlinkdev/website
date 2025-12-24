@@ -3,7 +3,7 @@ import { ShieldCheck, Zap, Users } from 'lucide-react';
 
 const PartnersHero = () => {
   return (
-    <section className="relative overflow-hidden bg-[#0f172a] py-24 lg:py-32">
+    <section className="relative overflow-hidden bg-[#0f172a] py-24 lg:py-32 -mt-20">
       {/* Background abstract elements */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
         <div className="absolute top-[-10%] right-[-10%] w-[40%] h-[60%] bg-[#2563eb]/10 blur-[120px] rounded-full" />
@@ -12,7 +12,7 @@ const PartnersHero = () => {
              style={{ backgroundImage: 'radial-gradient(#ffffff 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
       </div>
 
-      <div className="container relative z-10 mx-auto px-4">
+      <div className="container relative z-10 mx-auto px-4 pt-32 lg:pt-40 pb-12">
         <div className="max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[#2dd4bf] text-xs font-bold uppercase tracking-wider mb-8">
             <Users className="w-3 h-3" />
