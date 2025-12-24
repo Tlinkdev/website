@@ -21,7 +21,6 @@ import Vpn from "./pages/Vpn";
 import PbxStandard from "./pages/PbxStandard";
 import Formation from "./pages/Formation";
 import Audit from "./pages/Audit";
-import Downloads from "./pages/Downloads";
 import NotFound from "./pages/NotFound";
 import { AdminLogin } from "./pages/AdminLogin";
 import { AdminDashboard } from "./pages/AdminDashboard";
@@ -85,7 +84,6 @@ const App = () => (
           <Route path="/t-link/partenaires" element={<PlaceholderPage />} />
           <Route path="/t-link/engagements" element={<PlaceholderPage />} />
             <Route path="/formation" element={<Formation />} />
-            <Route path="/telechargements" element={<Downloads />} />
             <Route path="/support" element={<PlaceholderPage />} />
 
           <Route path="/contact" element={<Contact />} />
