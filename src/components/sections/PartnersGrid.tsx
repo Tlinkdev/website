@@ -11,31 +11,31 @@ const partnersData = [
   },
   {
     name: 'Ruckus',
-    src: 'https://logo.clearbit.com/ruckusnetworks.com?size=200',
+    src: '/partners/ruckus.svg',
     category: 'Wi-Fi Professionnel',
     description: 'Spécialiste des infrastructures réseau filaires et sans fil.'
   },
   {
     name: 'Aerohive',
-    src: 'https://logo.clearbit.com/extremenetworks.com?size=200',
+    src: '/partners/aerohive.svg',
     category: 'Cloud Networking',
     description: 'Pionnier des solutions Wi-Fi sans contrôleur gérées par le cloud.'
   },
   {
     name: 'Ascom',
-    src: 'https://logo.clearbit.com/ascom.com?size=200',
+    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/ascom-1766588014561.png?width=800&height=800&resize=contain',
     category: 'Communication Santé',
     description: 'Solutions de communication mobile et de flux de travail.'
   },
   {
     name: 'Google Cloud',
-    src: 'https://logo.clearbit.com/google.com?size=200',
+    src: '/partners/google.svg',
     category: 'Cloud & Collaboration',
     description: 'Solutions cloud et outils de collaboration pour entreprises.'
   },
   {
     name: 'Yealink',
-    src: 'https://logo.clearbit.com/yealink.com?size=200',
+    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/PARTENAIRE-5-1766588014609.jpg?width=800&height=800&resize=contain',
     category: 'Terminaux IP',
     description: 'Fournisseur mondial de solutions de terminal de communication unifiée.'
   },
@@ -47,31 +47,31 @@ const partnersData = [
   },
   {
     name: 'Samsung',
-    src: 'https://logo.clearbit.com/samsung.com?size=200',
+    src: '/partners/samsung.svg',
     category: 'Mobilité',
     description: 'Leader technologique en terminaux mobiles et affichage.'
   },
   {
     name: 'Mitel',
-    src: 'https://logo.clearbit.com/mitel.com?size=200',
+    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/mitel-1766588014568.png?width=800&height=800&resize=contain',
     category: 'Téléphonie IP',
     description: 'Expert en communications d\'entreprise et collaboration.'
   },
   {
     name: 'Alcatel-Lucent',
-    src: 'https://logo.clearbit.com/al-enterprise.com?size=200',
+    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/alcatel-lucent-1766588014726.jpg?width=800&height=800&resize=contain',
     category: 'Infrastructures Télécom',
     description: 'Solutions de réseau et de communication pour entreprises.'
   },
   {
     name: 'Kosc Telecom',
-    src: 'https://logo.clearbit.com/kosc-telecom.fr?size=200',
+    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/kosc-1766588014548.png?width=800&height=800&resize=contain',
     category: 'Opérateur de Gros',
     description: 'Réseau de connectivity très haut débit pour entreprises.'
   },
   {
     name: 'OVHcloud',
-    src: 'https://logo.clearbit.com/ovhcloud.com?size=200',
+    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/OVH-1766588014616.png?width=800&height=800&resize=contain',
     category: 'Cloud & Hébergement',
     description: 'Leader européen du cloud et des infrastructures internet.'
   },
