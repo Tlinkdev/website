@@ -5,61 +5,61 @@ import { Link } from 'react-router-dom';
 const partnersData = [
   {
     name: 'Cisco Meraki',
-    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-tlinkoperateur-com/assets/svgs/logo_cisco_meraki-1.svg',
+    src: 'https://upload.wikimedia.org/wikipedia/commons/0/03/Cisco_Meraki_logo.svg',
     category: 'Réseau & Sécurité',
     description: 'Leader mondial des solutions de réseau gérées dans le cloud.'
   },
   {
     name: 'Ruckus',
-    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-tlinkoperateur-com/assets/svgs/logos_ruckus-2.svg',
+    src: 'https://upload.wikimedia.org/wikipedia/commons/c/c5/Ruckus_Networks_logo.svg',
     category: 'Wi-Fi Professionnel',
     description: 'Spécialiste des infrastructures réseau filaires et sans fil.'
   },
   {
     name: 'Aerohive',
-    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-tlinkoperateur-com/assets/svgs/logo_20Aerohive_Networks-3.svg',
+    src: 'https://upload.wikimedia.org/wikipedia/commons/5/52/Aerohive_Networks_logo.svg',
     category: 'Cloud Networking',
     description: 'Pionnier des solutions Wi-Fi sans contrôleur gérées par le cloud.'
   },
   {
     name: 'Ascom',
-    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-tlinkoperateur-com/assets/images/PARTENAIRE-1-3.png',
+    src: 'https://upload.wikimedia.org/wikipedia/commons/b/b8/Ascom_logo.svg',
     category: 'Communication Santé',
     description: 'Solutions de communication mobile et de flux de travail.'
   },
   {
     name: 'Google',
-    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-tlinkoperateur-com/assets/svgs/logo_google-4.svg',
+    src: 'https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_Cloud_Logo.svg',
     category: 'Cloud & Collaboration',
     description: 'Solutions cloud et outils de collaboration pour entreprises.'
   },
   {
     name: 'Yealink',
-    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-tlinkoperateur-com/assets/images/PARTENAIRE-2-6.png',
+    src: 'https://upload.wikimedia.org/wikipedia/commons/2/20/Yealink_logo.svg',
     category: 'Terminaux IP',
     description: 'Fournisseur mondial de solutions de terminal de communication unifiée.'
   },
   {
     name: 'Fortinet',
-    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-tlinkoperateur-com/assets/images/PARTENAIRE-4-7.jpg',
+    src: 'https://upload.wikimedia.org/wikipedia/commons/7/7b/Fortinet_logo.svg',
     category: 'Cybersécurité',
     description: 'Solutions de cybersécurité larges, intégrées et automatisées.'
   },
   {
     name: 'Samsung',
-    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-tlinkoperateur-com/assets/svgs/logo_samsung-5.svg',
+    src: 'https://upload.wikimedia.org/wikipedia/commons/2/24/Samsung_Logo.svg',
     category: 'Mobilité',
     description: 'Leader technologique en terminaux mobiles et affichage.'
   },
   {
     name: 'Mitel',
-    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-tlinkoperateur-com/assets/images/images_5.png',
+    src: 'https://upload.wikimedia.org/wikipedia/commons/a/a2/Mitel_logo.svg',
     category: 'Téléphonie IP',
     description: 'Expert en communications d\'entreprise et collaboration.'
   },
   {
     name: 'Alcatel-Lucent',
-    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-tlinkoperateur-com/assets/images/PARTENAIRE-7-9.png',
+    src: 'https://upload.wikimedia.org/wikipedia/commons/a/a2/Alcatel_Lucent_Enterprise_Logo.svg',
     category: 'Infrastructures Télécom',
     description: 'Solutions de réseau et de communication pour entreprises.'
   },
@@ -71,7 +71,7 @@ const partnersData = [
   },
   {
     name: 'OVH',
-    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-tlinkoperateur-com/assets/images/PARTENAIRE-5-4.jpg',
+    src: 'https://upload.wikimedia.org/wikipedia/commons/b/b6/Logo_OVH.svg',
     category: 'Cloud & Hébergement',
     description: 'Leader européen du cloud et des infrastructures internet.'
   },
@@ -105,13 +105,13 @@ const PartnersGrid = () => {
               key={index} 
               className="group relative bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all duration-500 border border-slate-100 flex flex-col items-center text-center"
             >
-              <div className="h-20 flex items-center justify-center mb-6 transition-transform duration-500 group-hover:scale-110">
-                <img
-                  src={partner.src}
-                  alt={partner.name}
-                  className="max-h-full max-w-full object-contain"
-                />
-              </div>
+                <div className="h-24 w-full flex items-center justify-center mb-6 transition-transform duration-500 group-hover:scale-110 p-4 bg-slate-50/50 rounded-2xl">
+                  <img
+                    src={partner.src}
+                    alt={partner.name}
+                    className="max-h-full max-w-full object-contain filter drop-shadow-sm"
+                  />
+                </div>
               
               <div className="mt-auto">
                 <span className="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-[10px] font-bold uppercase tracking-wider mb-3">
