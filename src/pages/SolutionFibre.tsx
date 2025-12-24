@@ -184,6 +184,6 @@ export const SolutionFibre = () => {
       </section>
     </Layout>
   );
-}
+};
 
 export default SolutionFibre;
