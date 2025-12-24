@@ -14,6 +14,7 @@ import {
   Smartphone,
   ArrowRight
 } from "lucide-react";
+import { Tilt } from "@/components/ui/micro-interactions";
 
 interface ServiceCardProps {
   title: string;
@@ -188,49 +189,51 @@ const ServicesCarousel = () => {
                 key={index} 
                 className="flex-[0_0_85%] md:flex-[0_0_45%] lg:flex-[0_0_31%] min-w-0"
               >
-                <a 
-                  href={service.href}
-                  className="group block relative bg-white/5 backdrop-blur-sm rounded-[2rem] overflow-hidden border border-white/10 hover:border-[#2563EB]/50 transition-all duration-500 h-full flex flex-col hover:-translate-y-2 hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.5)]"
-                >
-                  {/* Top Image Part */}
-                  <div className="relative h-64 overflow-hidden">
-                    <img
-                      src={service.image}
-                      alt={service.title}
-                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 group-hover:rotate-1"
-                    />
-                    {/* Gradient Overlay */}
-                    <div className={`absolute inset-0 bg-gradient-to-t ${service.overlayColor} opacity-40 group-hover:opacity-60 transition-opacity duration-500`}></div>
-                    
-                    {/* Floating Icon Wrapper */}
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="w-20 h-20 rounded-3xl bg-[#0F172A]/80 backdrop-blur-xl flex items-center justify-center border border-white/20 group-hover:scale-110 group-hover:bg-[#2563EB] group-hover:border-[#2563EB] transition-all duration-500 shadow-2xl">
-                        <service.icon className="h-10 w-10 text-white" strokeWidth={1.5} />
+                <Tilt className="h-full">
+                  <a 
+                    href={service.href}
+                    className="group block relative bg-white/5 backdrop-blur-sm rounded-[2rem] overflow-hidden border border-white/10 hover:border-[#2563EB]/50 transition-all duration-500 h-full flex flex-col hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.5)]"
+                  >
+                    {/* Top Image Part */}
+                    <div className="relative h-64 overflow-hidden">
+                      <img
+                        src={service.image}
+                        alt={service.title}
+                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 group-hover:rotate-1"
+                      />
+                      {/* Gradient Overlay */}
+                      <div className={`absolute inset-0 bg-gradient-to-t ${service.overlayColor} opacity-40 group-hover:opacity-60 transition-opacity duration-500`}></div>
+                      
+                      {/* Floating Icon Wrapper */}
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="w-20 h-20 rounded-3xl bg-[#0F172A]/80 backdrop-blur-xl flex items-center justify-center border border-white/20 group-hover:scale-110 group-hover:bg-[#2563EB] group-hover:border-[#2563EB] transition-all duration-500 shadow-2xl">
+                          <service.icon className="h-10 w-10 text-white" strokeWidth={1.5} />
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  {/* Content Part */}
-                  <div className="p-10 flex flex-col flex-1">
-                    <h3 className="font-heading font-bold text-2xl text-white mb-4 group-hover:text-[#2563EB] transition-colors">
-                      {service.title}
-                    </h3>
-                    <p className="text-slate-400 text-[15px] leading-relaxed mb-8 flex-1">
-                      {service.description}
-                    </p>
-                    
-                    {/* Interactive Link */}
-                    <div className="flex items-center text-white text-sm font-bold group/link">
-                      <span className="relative overflow-hidden inline-flex">
-                        <span className="transition-transform duration-300 group-hover:translate-y-[-120%]">Découvrir l'offre</span>
-                        <span className="absolute inset-0 transition-transform duration-300 translate-y-[120%] group-hover:translate-y-0 text-[#2563EB]">Découvrir l'offre</span>
-                      </span>
-                      <div className="ml-3 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-[#2563EB] transition-colors duration-300">
-                        <ArrowRight className="h-4 w-4" />
+                    {/* Content Part */}
+                    <div className="p-10 flex flex-col flex-1">
+                      <h3 className="font-heading font-bold text-2xl text-white mb-4 group-hover:text-[#2563EB] transition-colors">
+                        {service.title}
+                      </h3>
+                      <p className="text-slate-400 text-[15px] leading-relaxed mb-8 flex-1">
+                        {service.description}
+                      </p>
+                      
+                      {/* Interactive Link */}
+                      <div className="flex items-center text-white text-sm font-bold group/link">
+                        <span className="relative overflow-hidden inline-flex">
+                          <span className="transition-transform duration-300 group-hover:translate-y-[-120%]">Découvrir l'offre</span>
+                          <span className="absolute inset-0 transition-transform duration-300 translate-y-[120%] group-hover:translate-y-0 text-[#2563EB]">Découvrir l'offre</span>
+                        </span>
+                        <div className="ml-3 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-[#2563EB] transition-colors duration-300">
+                          <ArrowRight className="h-4 w-4" />
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </a>
+                  </a>
+                </Tilt>
               </div>
             ))}
           </div>

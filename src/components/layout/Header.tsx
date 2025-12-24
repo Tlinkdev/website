@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ChevronDown, ChevronRight, Menu, X, Phone, Globe, Laptop } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { motion, AnimatePresence } from "framer-motion";
 
 export const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -77,18 +78,21 @@ export const Header = () => {
   ];
 
   return (
-    <header
+    <motion.header
+      initial={{ y: -100 }}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-500 h-20 flex items-center",
         isScrolled 
-          ? "bg-white/95 backdrop-blur-md shadow-lg border-b border-slate-100" 
+          ? "bg-white/80 backdrop-blur-xl shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] border-b border-white/20" 
           : "bg-transparent"
       )}
     >
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-            <Link to="/" className="flex items-center">
+            <Link to="/" className="flex items-center group">
               <img
                 src={isScrolled 
                   ? "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/tlink-network-operateur-1766144646278.png?width=8000&height=8000&resize=contain"
@@ -96,7 +100,7 @@ export const Header = () => {
                 }
                 alt="T-Link Télécom"
                 className={cn(
-                  "h-10 md:h-12 w-auto transition-all duration-300",
+                  "h-10 md:h-12 w-auto transition-all duration-500 group-hover:scale-105",
                   !isScrolled && "brightness-0 invert"
                 )}
               />
@@ -111,8 +115,8 @@ export const Header = () => {
                       <Link
                         to={link.href}
                         className={cn(
-                          "flex items-center gap-1 px-3 py-2.5 rounded-xl font-medium text-[13px] xl:text-[14px] transition-all duration-300",
-                          isScrolled ? "text-slate-700 hover:bg-slate-50 hover:text-primary" : "text-white hover:bg-white/10"
+                          "flex items-center gap-1 px-4 py-2 rounded-full font-medium text-[13px] xl:text-[14px] transition-all duration-300",
+                          isScrolled ? "text-slate-700 hover:bg-slate-100 hover:text-[#2563EB]" : "text-white hover:bg-white/10"
                         )}
                       >
                         {link.title}
@@ -120,31 +124,27 @@ export const Header = () => {
                       </Link>
 
                     {/* Dropdown Menu */}
-                      <div className="absolute top-[100%] left-0 w-[260px] opacity-0 invisible group-hover:opacity-100 group-hover:visible translate-y-2 group-hover:translate-y-0 transition-all duration-300 pt-2">
-                        <div className="bg-white rounded-2xl shadow-2xl border border-slate-100 py-3">
+                      <div className="absolute top-[100%] left-0 w-[280px] opacity-0 invisible group-hover:opacity-100 group-hover:visible translate-y-2 group-hover:translate-y-0 transition-all duration-300 pt-2">
+                        <div className="bg-white/95 backdrop-blur-xl rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-slate-100 p-4">
                             {link.submenu.map((sub, sIdx) => (
                             <div key={sIdx} className="relative group/sub">
                               {"items" in sub ? (
                                 <>
-                                    <Link 
-                                      to="/offres/telephonie"
-                                      className="flex items-center justify-between px-5 py-3 text-[14px] text-slate-700 hover:bg-slate-50 hover:text-primary transition-colors"
-                                      onClick={() => setIsMobileMenuOpen(false)}
-                                    >
+                                    <div className="flex items-center justify-between px-4 py-3 text-[14px] text-slate-700 hover:bg-slate-50 hover:text-[#2563EB] rounded-xl transition-all cursor-pointer">
                                       <span className="flex items-center gap-3">
-                                        {sub.icon && <span className="text-slate-400 group-hover/sub:text-primary transition-colors">{sub.icon}</span>}
+                                        {sub.icon && <span className="text-slate-400 group-hover/sub:text-[#2563EB] transition-colors">{sub.icon}</span>}
                                         {sub.title}
                                       </span>
                                       <ChevronRight className="h-4 w-4 opacity-30 group-hover/sub:opacity-100 transition-opacity" />
-                                    </Link>
+                                    </div>
                                   {/* Sub-submenu */}
                                   <div className="absolute left-full top-0 w-[240px] opacity-0 invisible group-hover/sub:opacity-100 group-hover/sub:visible -translate-x-2 group-hover/sub:translate-x-0 transition-all duration-300 pl-2">
-                                    <div className="bg-white rounded-xl shadow-xl border border-slate-100 py-2 overflow-hidden">
+                                    <div className="bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-slate-100 p-2">
                                       {sub.items.map((item, iIdx) => (
                                         <Link
                                           key={iIdx}
                                           to={item.href}
-                                          className="block px-5 py-2.5 text-[14px] text-slate-600 hover:text-primary hover:bg-slate-50 transition-colors"
+                                          className="block px-4 py-2.5 text-[14px] text-slate-600 hover:text-[#2563EB] hover:bg-slate-50 rounded-lg transition-colors"
                                         >
                                           {item.label}
                                         </Link>
@@ -155,9 +155,9 @@ export const Header = () => {
                               ) : (
                                 <Link
                                   to={sub.href}
-                                  className="flex items-center gap-3 px-5 py-3 text-[14px] text-slate-700 hover:bg-slate-50 hover:text-primary transition-colors"
+                                  className="flex items-center gap-3 px-4 py-3 text-[14px] text-slate-700 hover:bg-slate-50 hover:text-[#2563EB] rounded-xl transition-all"
                                 >
-                                  {sub.icon && <span className="text-slate-400 hover:text-primary transition-colors">{sub.icon}</span>}
+                                  {sub.icon && <span className="text-slate-400 group-hover/sub:text-[#2563EB] transition-colors">{sub.icon}</span>}
                                   {sub.title || sub.label}
                                 </Link>
                               )}
@@ -170,8 +170,8 @@ export const Header = () => {
                   <Link
                     to={link.href}
                     className={cn(
-                      "px-3 py-2.5 rounded-xl font-medium text-[13px] xl:text-[14px] transition-all duration-300",
-                      isScrolled ? "text-slate-700 hover:bg-slate-50 hover:text-primary" : "text-white hover:bg-white/10"
+                      "px-4 py-2 rounded-full font-medium text-[13px] xl:text-[14px] transition-all duration-300",
+                      isScrolled ? "text-slate-700 hover:bg-slate-100 hover:text-[#2563EB]" : "text-white hover:bg-white/10"
                     )}
                   >
                     {link.title}
@@ -186,7 +186,7 @@ export const Header = () => {
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className={cn(
-                "p-2.5 rounded-xl transition-all duration-200",
+                "p-2.5 rounded-2xl transition-all duration-200",
                 isScrolled 
                   ? "bg-slate-100 text-slate-900" 
                   : "bg-white/10 text-white hover:bg-white/20"
@@ -199,78 +199,87 @@ export const Header = () => {
       </div>
 
       {/* Mobile Menu Overlay */}
-      <div
-        className={cn(
-          "lg:hidden fixed inset-x-0 top-20 bg-white border-b border-slate-100 shadow-2xl transition-all duration-300 ease-out z-40 overflow-hidden",
-          isMobileMenuOpen ? "max-h-[85vh] opacity-100 translate-y-0" : "max-h-0 opacity-0 -translate-y-4 pointer-events-none"
-        )}
-      >
-        <div className="container mx-auto px-4 py-4 max-h-[calc(100vh-5rem)] overflow-y-auto">
-          {navLinks.map((link, idx) => (
-            <div key={idx} className="border-b border-slate-50 last:border-0">
-              <div className="flex items-center justify-between">
-                <Link
-                  to={link.href}
-                  className="flex-1 py-4 text-slate-900 font-semibold text-[15px] hover:text-primary transition-colors"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  {link.title}
-                </Link>
-                {link.submenu && (
-                  <button
-                    onClick={() => setActiveMobileSubmenu(activeMobileSubmenu === link.title ? null : link.title)}
-                    className="p-4 text-slate-400 hover:text-primary transition-colors"
-                  >
-                    <ChevronDown
-                      className={cn(
-                        "h-4 w-4 transition-transform duration-300",
-                        activeMobileSubmenu === link.title && "rotate-180"
-                      )}
-                    />
-                  </button>
-                )}
-              </div>
-              
-              {link.submenu && activeMobileSubmenu === link.title && (
-                <div className="bg-slate-50/50 rounded-xl mb-4 px-4 py-2">
-                  {link.submenu.map((sub, sIdx) => (
-                    <div key={sIdx} className="py-2">
-                      {"items" in sub ? (
-                        <>
-                          <div className="text-[14px] font-semibold text-slate-800 mb-1 flex items-center gap-2">
-                            {sub.icon && <span className="text-slate-400">{sub.icon}</span>}
-                            {sub.title}
-                          </div>
-                          <div className="pl-4 space-y-1">
-                            {sub.items.map((item, iIdx) => (
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="lg:hidden fixed inset-x-0 top-20 bg-white/95 backdrop-blur-xl border-b border-slate-100 shadow-2xl z-40 overflow-hidden"
+          >
+            <div className="container mx-auto px-4 py-6 max-h-[80vh] overflow-y-auto">
+              {navLinks.map((link, idx) => (
+                <div key={idx} className="mb-2">
+                  <div className="flex items-center justify-between">
+                    <Link
+                      to={link.href}
+                      className="flex-1 py-3 text-slate-900 font-bold text-[16px] hover:text-[#2563EB] transition-colors"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                    >
+                      {link.title}
+                    </Link>
+                    {link.submenu && (
+                      <button
+                        onClick={() => setActiveMobileSubmenu(activeMobileSubmenu === link.title ? null : link.title)}
+                        className="p-3 text-slate-400 hover:text-[#2563EB] transition-colors"
+                      >
+                        <ChevronDown
+                          className={cn(
+                            "h-5 w-5 transition-transform duration-300",
+                            activeMobileSubmenu === link.title && "rotate-180"
+                          )}
+                        />
+                      </button>
+                    )}
+                  </div>
+                  
+                  {link.submenu && activeMobileSubmenu === link.title && (
+                    <motion.div 
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      className="bg-slate-50/80 rounded-2xl px-4 py-2 mt-2"
+                    >
+                      {link.submenu.map((sub, sIdx) => (
+                        <div key={sIdx} className="py-2">
+                          {"items" in sub ? (
+                            <>
+                              <div className="text-[14px] font-bold text-slate-800 mb-2 flex items-center gap-2">
+                                {sub.icon && <span className="text-[#2563EB]">{sub.icon}</span>}
+                                {sub.title}
+                              </div>
+                              <div className="pl-6 space-y-1">
+                                {sub.items.map((item, iIdx) => (
+                                  <Link
+                                    key={iIdx}
+                                    to={item.href}
+                                    className="block py-2 text-[14px] text-slate-500 hover:text-[#2563EB] transition-colors"
+                                    onClick={() => setIsMobileMenuOpen(false)}
+                                  >
+                                    {item.label}
+                                  </Link>
+                                ))}
+                              </div>
+                            </>
+                          ) : (
                               <Link
-                                key={iIdx}
-                                to={item.href}
-                                className="block py-2 text-[14px] text-slate-500 hover:text-primary transition-colors"
+                                to={sub.href}
+                                className="flex items-center gap-2 py-2 text-[14px] text-slate-700 font-semibold hover:text-[#2563EB] transition-colors"
                                 onClick={() => setIsMobileMenuOpen(false)}
                               >
-                                {item.label}
+                                {sub.icon && <span className="text-[#2563EB]">{sub.icon}</span>}
+                                {sub.title || sub.label}
                               </Link>
-                            ))}
-                          </div>
-                        </>
-                      ) : (
-                          <Link
-                            to={sub.href}
-                            className="block py-2 text-[14px] text-slate-600 font-medium hover:text-primary transition-colors"
-                            onClick={() => setIsMobileMenuOpen(false)}
-                          >
-                            {sub.title || sub.label}
-                          </Link>
-                      )}
-                    </div>
-                  ))}
+                          )}
+                        </div>
+                      ))}
+                    </motion.div>
+                  )}
                 </div>
-              )}
+              ))}
             </div>
-          ))}
-          </div>
-        </div>
-      </header>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.header>
   );
 };

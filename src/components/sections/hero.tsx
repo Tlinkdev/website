@@ -1,18 +1,25 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import heroBg from '@/assets/home/hero-bg.png';
 
 const Hero = () => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollY } = useScroll();
+  
+  // Parallax effect for the background
+  const y1 = useTransform(scrollY, [0, 500], [0, 200]);
+  const opacity = useTransform(scrollY, [0, 300], [1, 0]);
+
   return (
-    <section className="relative min-h-[100vh] flex items-center justify-center overflow-hidden -mt-20">
-      {/* Background Image */}
-      <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+    <section ref={containerRef} className="relative min-h-[100vh] flex items-center justify-center overflow-hidden -mt-20">
+      {/* Background Image with Parallax */}
+      <motion.div 
         style={{ 
           backgroundImage: `url(${heroBg})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center'
+          y: y1,
         }}
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-110"
       />
       
       {/* Dark Gradient Overlay */}
@@ -24,61 +31,87 @@ const Hero = () => {
       <div className="container mx-auto px-4 relative z-10 pt-32 lg:pt-40">
         <div className="max-w-4xl">
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 mb-8 animate-in fade-in duration-700">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-2 mb-8"
+          >
             <span className="w-2 h-2 bg-[#2DD4BF] rounded-full animate-pulse shadow-[0_0_8px_rgba(45,212,191,0.8)]"></span>
             <span className="text-white/90 text-[14px] font-semibold tracking-wide">Opérateur Télécom B2B</span>
-          </div>
+          </motion.div>
 
           {/* Main Headline */}
-          <h1 className="text-[2.5rem] md:text-[3.5rem] lg:text-[4rem] xl:text-[4.5rem] font-heading font-extrabold text-white mb-6 leading-[1.1] tracking-tight animate-in slide-in-from-bottom-8 duration-700">
-            VoIP, Fibre, Cloud &amp;
+          <motion.h1 
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2, ease: [0.21, 0.47, 0.32, 0.98] }}
+            className="text-[2.75rem] md:text-[4rem] lg:text-[4.5rem] xl:text-[5rem] font-display font-extrabold text-white mb-6 leading-[1.05] tracking-tight"
+          >
+            VoIP, Fibre, Cloud &
             <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#2DD4BF] to-[#2563EB]">
               Communication Unifiée
             </span>
-          </h1>
+          </motion.h1>
 
           {/* Subheadline */}
-          <p className="text-[1.125rem] lg:text-[1.25rem] text-white/70 mb-10 max-w-2xl leading-relaxed animate-in slide-in-from-bottom-10 duration-700">
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.4, ease: "easeOut" }}
+            className="text-[1.125rem] lg:text-[1.25rem] text-white/70 mb-10 max-w-2xl leading-relaxed font-sans"
+          >
             Accompagnez votre entreprise dans sa transition digitale avec un partenaire télécom expert et dédié aux professionnels.
-          </p>
+          </motion.p>
 
           {/* CTA Buttons */}
-          <div className="flex flex-wrap gap-4 mb-16 animate-in slide-in-from-bottom-12 duration-700">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.6, ease: "easeOut" }}
+            className="flex flex-wrap gap-4 mb-16"
+          >
             <a 
               href="/offres" 
-              className="inline-flex items-center gap-2 bg-[#2563EB] text-white px-8 py-4 rounded-xl font-semibold hover:bg-[#2563EB]/90 transition-all shadow-[0_20px_25px_-5px_rgba(37,99,235,0.3)] hover:-translate-y-1"
+              className="group inline-flex items-center gap-2 bg-[#2563EB] text-white px-8 py-4 rounded-xl font-semibold hover:bg-[#2563EB]/90 transition-all shadow-[0_20px_25px_-5px_rgba(37,99,235,0.3)] hover:-translate-y-1"
             >
                 Nos Offres
-                <ArrowRight className="h-5 w-5" />
+                <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
             </a>
             <a 
               href="/devis" 
-              className="inline-flex items-center px-8 py-4 rounded-xl font-semibold border border-white/20 bg-white/5 backdrop-blur-sm text-white hover:bg-white/10 transition-all hover:-translate-y-1"
+              className="inline-flex items-center px-8 py-4 rounded-xl font-semibold border border-white/20 bg-white/5 backdrop-blur-md text-white hover:bg-white/10 transition-all hover:-translate-y-1"
             >
               Demander un devis
             </a>
-          </div>
+          </motion.div>
 
           {/* Statistics Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-12 pt-10 border-t border-white/10 animate-in slide-in-from-bottom-14 duration-700">
-            <div className="text-center md:text-left">
-              <div className="text-3xl md:text-[40px] font-heading font-bold text-white mb-1">15+</div>
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.8 }}
+            className="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-12 pt-10 border-t border-white/10"
+          >
+            <div className="text-center md:text-left group">
+              <div className="text-3xl md:text-[44px] font-display font-bold text-white mb-1 group-hover:text-[#2DD4BF] transition-colors">15+</div>
               <div className="text-white/70 text-[14px] font-medium uppercase tracking-wider">Années d'expertise</div>
             </div>
-            <div className="text-center md:text-left">
-              <div className="text-3xl md:text-[40px] font-heading font-bold text-white mb-1">500+</div>
+            <div className="text-center md:text-left group">
+              <div className="text-3xl md:text-[44px] font-display font-bold text-white mb-1 group-hover:text-[#2DD4BF] transition-colors">500+</div>
               <div className="text-white/70 text-[14px] font-medium uppercase tracking-wider">Entreprises connectées</div>
             </div>
-            <div className="text-center md:text-left">
-              <div className="text-3xl md:text-[40px] font-heading font-bold text-white mb-1">99.9%</div>
+            <div className="text-center md:text-left group">
+              <div className="text-3xl md:text-[44px] font-display font-bold text-white mb-1 group-hover:text-[#2DD4BF] transition-colors">99.9%</div>
               <div className="text-white/70 text-[14px] font-medium uppercase tracking-wider">Disponibilité réseau</div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
 
       {/* Bottom Gradient Transition */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-white to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-white via-white/40 to-transparent" />
     </section>
   );
 };
