@@ -87,12 +87,12 @@ export const SolutionStudio = () => {
               Capter l'attention de vos clients au téléphone avec des annonces personnalisées et une identité sonore haute-fidélité.
             </p>
 
-            <div className="flex flex-wrap gap-4">
-              <Link to="/contact" className="px-8 py-4 bg-primary-blue hover:bg-primary-blue/90 text-white rounded-xl font-semibold transition-all transform hover:scale-105 shadow-xl shadow-primary-blue/20 flex items-center gap-2">
-                Écouter nos démos
-                <ArrowRight className="h-5 w-5" />
-              </Link>
-            </div>
+              <div className="flex flex-wrap gap-4">
+                <Link to="/contact?subject=Démos%20Studio%20Musical" className="px-8 py-4 bg-primary-blue hover:bg-primary-blue/90 text-white rounded-xl font-semibold transition-all transform hover:scale-105 shadow-xl shadow-primary-blue/20 flex items-center gap-2">
+                  Écouter nos démos
+                  <ArrowRight className="h-5 w-5" />
+                </Link>
+              </div>
           </div>
         </div>
       </section>
@@ -235,7 +235,7 @@ export const SolutionStudio = () => {
               <p className="text-white/80 text-xl mb-12">
                 Confiez votre image téléphonique à nos experts studio pour un accueil irréprochable.
               </p>
-              <Link to="/contact" className="inline-flex items-center gap-3 px-10 py-5 bg-deep-navy text-white rounded-2xl font-bold hover:scale-105 transition-all shadow-xl">
+              <Link to="/contact?subject=Devis%20Studio%20Musical" className="inline-flex items-center gap-3 px-10 py-5 bg-deep-navy text-white rounded-2xl font-bold hover:scale-105 transition-all shadow-xl">
                 Demander un devis studio
                 <ArrowRight className="h-5 w-5 text-accent-cyan" />
               </Link>
