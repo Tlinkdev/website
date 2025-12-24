@@ -1,38 +1,24 @@
 import React from 'react';
 
-/**
- * HeroRelationClient Component
- * 
- * Clones the main title section of the "RELATION CLIENT" page including:
- * - Centered H1 "RELATION CLIENT"
- * - Subtitle "LA VOIX DU CLIENT AU CŒUR DE LA DEMARCHE DE T-LINK"
- * - Introductory paragraph
- * - Horizontal blue decorative divider
- */
 const HeroRelationClient: React.FC = () => {
   return (
-    <section className="bg-white pt-[80px] pb-[40px] px-[15px]">
-      <div className="max-w-[1170px] mx-auto">
-        {/* Main Section Header */}
-        <div className="flex flex-col items-center">
-          <h1 className="font-display text-[36px] font-bold text-[#4a4a4a] text-center uppercase tracking-[1px] mb-[30px] leading-tight">
-            RELATION CLIENT
-          </h1>
+    <section className="bg-white pt-24 pb-16 px-4">
+      <div className="max-w-5xl mx-auto">
+        <div className="flex flex-col items-center text-center">
+          <div className="w-20 h-1 bg-primary-blue rounded-full mb-8"></div>
           
-          <h4 className="font-display text-[14px] font-normal text-[#999999] text-center uppercase tracking-[0.5px] mb-[15px]">
-            LA VOIX DU CLIENT AU CŒUR DE LA DEMARCHE DE T-LINK
-          </h4>
+          <h2 className="text-sm font-bold text-primary-blue uppercase tracking-[0.2em] mb-4">
+            La voix du client au cœur de la démarche
+          </h2>
+          
+          <h3 className="text-3xl md:text-4xl font-display font-bold text-deep-navy mb-8 leading-tight">
+            Une approche agile et personnalisée pour chaque entreprise
+          </h3>
 
-          {/* Introductory Paragraph */}
-          <div className="max-w-[800px] mx-auto mt-[30px]">
-            <p className="font-display text-[14px] font-normal text-[#999999] text-center leading-[1.8]">
+          <div className="max-w-3xl mx-auto">
+            <p className="text-lg text-slate-600 leading-relaxed">
               Opérateur agile exclusivement dédié aux professionnels, notre métier est de bâtir des solutions adaptées à la taille et aux enjeux de chaque entreprise. Nous adaptons nos réponses à leurs besoins et fournissons des solutions packagées ou sur-mesure, complétées de services haut de gamme à valeur ajoutée.
             </p>
-          </div>
-
-          {/* Accent Divider Line */}
-          <div className="mt-[40px]">
-            <div className="w-[60px] h-[2px] bg-[#0099cc] mx-auto"></div>
           </div>
         </div>
       </div>

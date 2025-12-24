@@ -5,9 +5,7 @@ import ClientUnique from "@/components/sections/client-unique";
 import EquipeLocale from "@/components/sections/equipe-locale";
 import PreparerInstallation from "@/components/sections/preparer-installation";
 import InstallationMaitrisee from "@/components/sections/installation-maitrisee";
-import SuiviMesure from "@/components/sections/suivi-mesure";
-import EspaceClient from "@/components/sections/espace-client";
-import FacturationPersonnalisee from "@/components/sections/facturation-personnalisee";
+import RelationClientServices from "@/components/sections/relation-client-services";
 import AgregateurReseaux from "@/components/sections/agregateur-reseaux";
 import { ArrowRight } from "lucide-react";
 import { Link } from 'react-router-dom';
@@ -54,9 +52,7 @@ export default function RelationClient() {
       <EquipeLocale />
       <PreparerInstallation />
       <InstallationMaitrisee />
-      <SuiviMesure />
-      <EspaceClient />
-      <FacturationPersonnalisee />
+      <RelationClientServices />
       <AgregateurReseaux />
 
       {/* CTA Section */}
