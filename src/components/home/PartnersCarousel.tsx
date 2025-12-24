@@ -102,17 +102,20 @@ export const PartnersCarousel = () => {
           {/* Three sets of logos for seamless infinite loop */}
           {[...Array(3)].map((_, setIndex) => (
             partners.map((partner, index) => (
-              <div
-                key={`set-${setIndex}-${index}`}
-                className="flex-shrink-0 mx-8 flex items-center justify-center h-24 w-48"
-              >
-                <img
-                  src={partner.logo}
-                  alt={partner.name}
-                  className="max-h-16 max-w-full object-contain hover:scale-110 transition-transform duration-300"
-                  draggable={false}
-                />
-              </div>
+                <div
+                  key={`set-${setIndex}-${index}`}
+                  className="flex-shrink-0 mx-8 flex items-center justify-center h-24 w-48"
+                >
+                  <img
+                    src={partner.logo}
+                    alt={partner.name}
+                    className="max-h-16 max-w-full object-contain hover:scale-110 transition-transform duration-300"
+                    draggable={false}
+                    width="160"
+                    height="64"
+                    loading="lazy"
+                  />
+                </div>
             ))
           ))}
         </div>

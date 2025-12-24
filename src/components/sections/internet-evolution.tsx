@@ -15,13 +15,16 @@ const InternetEvolution = () => {
             {/* Glow Effect behind the graphic */}
             <div className="absolute -inset-10 bg-gradient-to-br from-primary/20 to-accent/20 rounded-full blur-3xl opacity-30 animate-pulse"></div>
             
-            <div className="relative">
-              <img
-                src={evolutionImg}
-                alt="L'Évolution des Usages d'Internet - Graphique de connectivité"
-                className="w-full max-w-[480px] h-auto object-contain transition-transform duration-700 hover:scale-105"
-              />
-            </div>
+              <div className="relative">
+                <img
+                  src={evolutionImg}
+                  alt="L'Évolution des Usages d'Internet - Graphique de connectivité"
+                  className="w-full max-w-[480px] h-auto object-contain transition-transform duration-700 hover:scale-105"
+                  width="480"
+                  height="480"
+                  loading="lazy"
+                />
+              </div>
           </div>
 
           {/* Right Column: Detailed Text Explanation */}

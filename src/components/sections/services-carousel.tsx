@@ -29,7 +29,7 @@ const services: ServiceCardProps[] = [
   {
     title: "VoIP / SIP",
     description: "Migration vers l'IP avec qualité HD",
-    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/voip-0iR5zpLi-11.png",
+    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/voip-0iR5zpLi-11.png?width=600&quality=75&format=webp",
     icon: Phone,
     href: "/offres/telephonie/voip-sip",
     overlayColor: "from-blue-600/80 to-blue-800/80"
@@ -37,7 +37,7 @@ const services: ServiceCardProps[] = [
   {
     title: "Hébergée",
     description: "PBX virtualisé clé en main",
-    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/hebergee-DKkp8Ops-12.png",
+    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/hebergee-DKkp8Ops-12.png?width=600&quality=75&format=webp",
     icon: Database,
     href: "/offres/telephonie/hebergee",
     overlayColor: "from-indigo-600/80 to-indigo-800/80"
@@ -45,7 +45,7 @@ const services: ServiceCardProps[] = [
   {
     title: "Unifiée",
     description: "Communication multi-supports intégrée",
-    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/unifiee-C1qY_pcP-13.png",
+    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/unifiee-C1qY_pcP-13.png?width=600&quality=75&format=webp",
     icon: MonitorSmartphone,
     href: "/offres/telephonie/unifiee",
     overlayColor: "from-purple-600/80 to-purple-800/80"
@@ -53,7 +53,7 @@ const services: ServiceCardProps[] = [
   {
     title: "xDSL",
     description: "Accès Internet professionnel fiable",
-    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/xdsl-BoNstIkd-14.png",
+    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/xdsl-BoNstIkd-14.png?width=600&quality=75&format=webp",
     icon: Wifi,
     href: "/offres/internet/xdsl",
     overlayColor: "from-sky-600/80 to-sky-800/80"
@@ -61,7 +61,7 @@ const services: ServiceCardProps[] = [
   {
     title: "Fibre",
     description: "Très haut débit pour entreprises",
-    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/fibre-Bw4Zyhhu-15.png",
+    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/fibre-Bw4Zyhhu-15.png?width=600&quality=75&format=webp",
     icon: Zap,
     href: "/offres/internet/fibre",
     overlayColor: "from-cyan-600/80 to-cyan-800/80"
@@ -69,7 +69,7 @@ const services: ServiceCardProps[] = [
   {
     title: "VPN",
     description: "Interconnexion sécurisée sur mesure",
-    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/vpn-CSVtXSwL-16.png",
+    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/vpn-CSVtXSwL-16.png?width=600&quality=75&format=webp",
     icon: ShieldCheck,
     href: "/offres/internet/vpn",
     overlayColor: "from-slate-700/80 to-slate-900/80"
@@ -77,7 +77,7 @@ const services: ServiceCardProps[] = [
   {
     title: "PBX / Standards",
     description: "Équipements téléphoniques performants",
-    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/pbx-CPgV9ypE-17.png",
+    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/pbx-CPgV9ypE-17.png?width=600&quality=75&format=webp",
     icon: Cpu,
     href: "/offres/equipements/pbx",
     overlayColor: "from-blue-700/80 to-blue-900/80"
@@ -85,7 +85,7 @@ const services: ServiceCardProps[] = [
   {
     title: "Santé",
     description: "Solutions connectées pour le médical",
-    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/sante-k4jF5nH0-18.png",
+    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/sante-k4jF5nH0-18.png?width=600&quality=75&format=webp",
     icon: Activity,
     href: "/offres/equipements/sante",
     overlayColor: "from-emerald-600/80 to-emerald-800/80"
@@ -93,7 +93,7 @@ const services: ServiceCardProps[] = [
   {
     title: "Mobile",
     description: "Réseau mobile partout en France",
-    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/mobile-DP6kD18e-19.png",
+    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/mobile-DP6kD18e-19.png?width=600&quality=75&format=webp",
     icon: Smartphone,
     href: "/offres/mobile",
     overlayColor: "from-blue-600/80 to-blue-700/80"

@@ -22,11 +22,14 @@ const SolutionsOverview = () => {
               {/* Soft background glow for the image */}
               <div className="absolute -inset-10 bg-primary/5 rounded-full blur-3xl opacity-60"></div>
               
-              <img 
-                src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/telecom-illustration-CwsPpRHn-2.png" 
-                alt="Solutions de télécommunications T-Link" 
-                className="w-full max-w-lg mx-auto animate-float relative z-10 drop-shadow-2xl"
-              />
+                <img 
+                  src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/telecom-illustration-CwsPpRHn-2.png?width=800&quality=75&format=webp" 
+                  alt="Solutions de télécommunications T-Link" 
+                  className="w-full max-w-lg mx-auto animate-float relative z-10 drop-shadow-2xl"
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                />
             </div>
           </div>
 
