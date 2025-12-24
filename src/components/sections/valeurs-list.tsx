@@ -1,5 +1,4 @@
 import React from 'react';
-import Image from 'next/image';
 
 interface ValeurItem {
   title: string;
@@ -48,13 +47,12 @@ const ValeurRow = ({ item, index }: { item: ValeurItem; index: number }) => {
           </div>
           <div className="w-full md:w-[30%] flex justify-center items-center mt-10 md:mt-0">
             <div className="relative w-[180px] h-auto flex items-center justify-center">
-              <Image
+              <img
                 src={item.icon}
                 alt={item.title}
                 width={180}
                 height={180}
                 className="object-contain"
-                priority={index < 2}
               />
             </div>
           </div>

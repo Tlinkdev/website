@@ -1,5 +1,4 @@
 import React from 'react';
-import Image from 'next/image';
 
 const engagementsData = [
   {
@@ -55,16 +54,15 @@ const EngagementsList = () => {
                   </p>
                 </div>
 
-                {/* Icon Side */}
+                  {/* Icon Side */}
                 <div className="w-full md:flex-[0_0_30%] flex justify-center items-center">
                   <div className="relative w-[180px] h-[180px] flex items-center justify-center">
-                    <Image
+                    <img
                       src={item.icon}
                       alt={item.title}
                       width={180}
                       height={180}
                       className="object-contain"
-                      priority={index === 0}
                     />
                   </div>
                 </div>
