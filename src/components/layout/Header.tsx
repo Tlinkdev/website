@@ -62,9 +62,10 @@ export const Header = () => {
         { label: "Supervision", href: "/solutions/supervision" },
       ],
     },
-    { title: "Audit", href: "/audit" },
-    {
-      title: "T-Link",
+      { title: "Audit", href: "/audit" },
+      { title: "Relation Clients", href: "/relation-clients" },
+      {
+        title: "T-Link",
       href: "/t-link",
       submenu: [
         { label: "La société", href: "/t-link/societe" },

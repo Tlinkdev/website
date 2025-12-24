@@ -29,6 +29,7 @@ import Audit from "./pages/Audit";
 import NotFound from "./pages/NotFound";
 import { AdminLogin } from "./pages/AdminLogin";
 import { AdminDashboard } from "./pages/AdminDashboard";
+import RelationClient from "./pages/RelationClient";
 import MentionsLegales from "./pages/MentionsLegales";
 import PolitiqueConfidentialite from "./pages/PolitiqueConfidentialite";
 import { ScrollToTop } from "./components/layout/ScrollToTop";
@@ -84,9 +85,9 @@ const App = () => (
           <Route path="/solutions/supervision" element={<Supervision />} />
           
           {/* Other pages */}
-          <Route path="/audit" element={<Audit />} />
-          <Route path="/relation-clients" element={<PlaceholderPage />} />
-          <Route path="/t-link" element={<PlaceholderPage />} />
+            <Route path="/audit" element={<Audit />} />
+            <Route path="/relation-clients" element={<RelationClient />} />
+            <Route path="/t-link" element={<PlaceholderPage />} />
           <Route path="/t-link/societe" element={<PlaceholderPage />} />
           <Route path="/t-link/partenaires" element={<PlaceholderPage />} />
           <Route path="/t-link/engagements" element={<PlaceholderPage />} />

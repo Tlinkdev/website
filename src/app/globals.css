@@ -1,0 +1,216 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:wght@700&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-background: #ffffff;
+  --color-foreground: #4a4a4a;
+
+  --color-card: #ffffff;
+  --color-card-foreground: #4a4a4a;
+
+  --color-popover: #ffffff;
+  --color-popover-foreground: #4a4a4a;
+
+  --color-primary: #4a4a4a;
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #0099cc;
+  --color-secondary-foreground: #ffffff;
+
+  --color-muted: #f5f5f5;
+  --color-muted-foreground: #999999;
+
+  --color-accent: #0099cc;
+  --color-accent-foreground: #ffffff;
+
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #fafafa;
+
+  --color-border: #e5e5e5;
+  --color-input: #e5e5e5;
+  --color-ring: #0099cc;
+
+  --color-chart-1: #0099cc;
+  --color-chart-2: #4a4a4a;
+  --color-chart-3: #999999;
+  --color-chart-4: #e5e5e5;
+  --color-chart-5: #333333;
+
+  --color-sidebar: #ffffff;
+  --color-sidebar-foreground: #333333;
+  --color-sidebar-primary: #0099cc;
+  --color-sidebar-primary-foreground: #ffffff;
+  --color-sidebar-accent: #f5f5f5;
+  --color-sidebar-accent-foreground: #0099cc;
+  --color-sidebar-border: #e5e5e5;
+  --color-sidebar-ring: #0099cc;
+
+  --font-display: "Montserrat", sans-serif;
+  --font-body: "Montserrat", sans-serif;
+  --font-nav: "Open Sans", sans-serif;
+
+  --radius-lg: 0rem;
+  --radius-md: 0rem;
+  --radius-sm: 0rem;
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: #e5e5e5;
+  }
+
+  :root {
+    --background: #ffffff;
+    --foreground: #4a4a4a;
+    --card: #ffffff;
+    --card-foreground: #4a4a4a;
+    --popover: #ffffff;
+    --popover-foreground: #4a4a4a;
+    --primary: #4a4a4a;
+    --primary-foreground: #ffffff;
+    --secondary: #0099cc;
+    --secondary-foreground: #ffffff;
+    --muted: #f5f5f5;
+    --muted-foreground: #999999;
+    --accent: #0099cc;
+    --accent-foreground: #ffffff;
+    --destructive: #ef4444;
+    --destructive-foreground: #fafafa;
+    --border: #e5e5e5;
+    --input: #e5e5e5;
+    --ring: #0099cc;
+    --radius: 0rem;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    text-align: center;
+    font-weight: 700;
+    color: var(--color-primary);
+    letter-spacing: 1px;
+  }
+
+  h1 {
+    font-size: 36px;
+    margin-bottom: 30px;
+  }
+
+  h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  p {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.8;
+    color: var(--color-muted-foreground);
+    text-align: center;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .container {
+    max-width: 1170px;
+    margin: 0 auto;
+    padding: 0 15px;
+  }
+
+  .nav-link {
+    font-family: var(--font-nav);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #333333;
+    transition: color 0.3s ease;
+  }
+
+  .nav-link:hover {
+    color: var(--color-secondary);
+  }
+
+  .section-padding {
+    padding: 80px 0;
+  }
+
+  .accent-line {
+    width: 60px;
+    height: 2px;
+    background-color: var(--color-secondary);
+    margin: 20px auto;
+  }
+
+  .sub-header {
+    font-size: 14px;
+    font-weight: 400;
+    text-transform: uppercase;
+    color: var(--color-muted-foreground);
+    text-align: center;
+    margin-bottom: 15px;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 40px auto;
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid #eeeeee;
+    margin: 40px 0;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
