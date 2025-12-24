@@ -167,7 +167,7 @@ export const SolutionStudio = () => {
             <div className="inline-flex p-3 rounded-2xl bg-accent-cyan/20 border border-accent-cyan/30 mb-8">
               <Sparkles className="h-6 w-6 text-accent-cyan" />
             </div>
-            <h2 className="text-4xl md:text-5xl font-display font-bold mb-8">
+              <h2 className="text-4xl md:text-5xl font-display font-bold mb-8 text-white">
               Votre Identité Sonore <br />
               <span className="text-accent-cyan">sur-mesure</span>
             </h2>
