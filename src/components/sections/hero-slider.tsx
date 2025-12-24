@@ -9,14 +9,14 @@ interface SlideData {
 }
 
 const slides: SlideData[] = [
-  {
-    url: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/image-1766483360541.png",
-    alt: "Formation Technicien Installation Telecom Slide 1",
-  },
-  {
-    url: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/image-1766483417624.png",
-    alt: "Formation Technicien Installation Telecom Slide 2",
-  },
+    {
+      url: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/image-1766483360541.png?width=1200&quality=80&format=webp",
+      alt: "Formation Technicien Installation Telecom Slide 1",
+    },
+    {
+      url: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/image-1766483417624.png?width=1200&quality=80&format=webp",
+      alt: "Formation Technicien Installation Telecom Slide 2",
+    },
 ];
 
 const HeroSlider = () => {
