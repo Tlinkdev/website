@@ -1,30 +1,26 @@
 import React from 'react';
-import heroBg from '@/assets/home/hero-bg.png';
+import { Sparkles } from 'lucide-react';
 
 const HeroSociete = () => {
   return (
-    <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden -mt-20">
-      <img 
-        src={heroBg}
-        alt=""
-        className="absolute inset-0 w-full h-full object-cover"
-        loading="eager"
-        fetchpriority="high"
-        aria-hidden="true"
-      />
-      
-      <div className="absolute inset-0 bg-gradient-to-br from-[#0F172A]/95 via-[#0F172A]/85 to-[#2563EB]/40" />
+    <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden bg-deep-navy -mt-20">
+      <div className="absolute inset-0 z-0">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(37,99,235,0.2),transparent_70%)]" />
+        <div className="absolute top-0 left-0 w-full h-full opacity-[0.05]" 
+             style={{ backgroundImage: 'radial-gradient(#fff 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
+        <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-white via-white/40 to-transparent" />
+      </div>
       
       <div className="container mx-auto px-4 relative z-10 pt-32 lg:pt-40">
         <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-2 mb-8">
-            <span className="w-2 h-2 bg-[#2DD4BF] rounded-full"></span>
-            <span className="text-white/90 text-[14px] font-semibold tracking-wide">La Société T-Link</span>
+          <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-2 mb-8 animate-fade-in">
+            <Sparkles className="h-4 w-4 text-accent-cyan" />
+            <span className="text-white/90 text-[14px] font-semibold tracking-wider uppercase">La Société T-Link</span>
           </div>
 
           <h1 className="text-[2.75rem] md:text-[4rem] lg:text-[4.5rem] font-display font-extrabold text-white mb-6 leading-[1.05] tracking-tight">
             Une Autre Idée du
-            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#2DD4BF] to-[#2563EB]">
+            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-accent-cyan to-primary-blue">
               Télécom de Proximité
             </span>
           </h1>
@@ -39,8 +35,6 @@ const HeroSociete = () => {
           </div>
         </div>
       </div>
-
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-white via-white/40 to-transparent" />
     </section>
   );
 };
