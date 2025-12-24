@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Shield, Zap, Network, Globe, Cpu, Headphones } from 'lucide-react';
-import { Globe3D } from '@/components/ui/globe-3d';
+import { Globe3D } from '../ui/globe-3d';
 
 const TechnicalExpertise = () => {
   const containerVariants = {
@@ -34,7 +34,9 @@ const TechnicalExpertise = () => {
       className: "md:col-span-2 md:row-span-2 bg-gradient-to-br from-[#1e293b] to-[#0f172a] border-white/10 shadow-2xl",
       customContent: (
         <div className="absolute inset-0 opacity-40 group-hover:opacity-60 transition-opacity">
-          <Globe3D className="h-full w-full" />
+          <React.Suspense fallback={<div className="h-full w-full bg-[#1e293b]" />}>
+            <Globe3D className="h-full w-full" />
+          </React.Suspense>
           <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-transparent to-transparent" />
         </div>
       )
