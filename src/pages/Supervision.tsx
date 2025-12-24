@@ -64,13 +64,13 @@ export default function Supervision() {
         </div>
         
         <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-4xl mx-auto text-center">
+          <div className="max-w-4xl">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 mb-8 animate-fade-in">
               <span className="relative flex h-3 w-3">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-cyan opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-3 w-3 bg-accent-cyan"></span>
               </span>
-              <span className="text-white/90 text-[14px] font-semibold tracking-wider uppercase tracking-widest">Extranet & Supervision</span>
+              <span className="text-white/90 text-[14px] font-semibold tracking-wider uppercase">Extranet & Supervision</span>
             </div>
             
             <h1 className="text-[2.75rem] md:text-6xl lg:text-7xl font-display font-bold text-white mb-8 leading-[1.1] tracking-tight">
@@ -80,15 +80,18 @@ export default function Supervision() {
               </span>
             </h1>
             
-            <p className="text-xl text-white/70 leading-relaxed mb-12 max-w-2xl mx-auto">
+            <p className="text-xl text-white/70 leading-relaxed mb-12 max-w-2xl">
               Mieux vous connaître pour mieux vous gérer. Accédez à une plateforme de surveillance réseau ultra-performante pour un contrôle total de votre infrastructure.
             </p>
 
-            <div className="flex flex-wrap gap-4 justify-center">
+            <div className="flex flex-wrap gap-4">
               <Link to="/contact?subject=Demande%20accès%20Extranet" className="px-8 py-4 bg-primary-blue hover:bg-primary-blue/90 text-white rounded-xl font-semibold transition-all transform hover:scale-105 shadow-xl shadow-primary-blue/20 flex items-center gap-2">
                 Accéder à mon espace
                 <ArrowRight className="h-5 w-5" />
               </Link>
+              <button className="px-8 py-4 bg-white/5 hover:bg-white/10 text-white border border-white/20 backdrop-blur-md rounded-xl font-semibold transition-all hover:-translate-y-1">
+                Découvrir l'outil
+              </button>
             </div>
           </div>
         </div>
