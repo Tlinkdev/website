@@ -20,6 +20,7 @@ import Fibre from "./pages/Fibre";
 import SolutionFibre from "./pages/SolutionFibre.tsx";
 import SolutionWifi from "./pages/SolutionWifi.tsx";
 import SolutionStudio from "./pages/SolutionStudio.tsx";
+import Supervision from "./pages/Supervision";
 import Solutions from "./pages/Solutions";
 import Vpn from "./pages/Vpn";
 import PbxStandard from "./pages/PbxStandard";
@@ -79,10 +80,10 @@ const App = () => (
           <Route path="/solutions" element={<Solutions />} />
           <Route path="/solutions/fibre" element={<SolutionFibre />} />
           <Route path="/solutions/wifi" element={<SolutionWifi />} />
-          <Route path="/solutions/studio-musical" element={<SolutionStudio />} />
-          <Route path="/solutions/supervision" element={<PlaceholderPage />} />
-          
-          {/* Other pages */}
+            <Route path="/solutions/studio-musical" element={<SolutionStudio />} />
+            <Route path="/solutions/supervision" element={<Supervision />} />
+            
+            {/* Other pages */}
           <Route path="/audit" element={<Audit />} />
           <Route path="/relation-clients" element={<PlaceholderPage />} />
           <Route path="/t-link" element={<PlaceholderPage />} />
