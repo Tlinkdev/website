@@ -3,41 +3,55 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import React, { Suspense, lazy } from "react";
 import "./index.css";
-import Security from "./pages/Security";
-import Sante from "./pages/Sante";
-import Mobile from "./pages/Mobile";
-import Contact from "./pages/Contact";
-import Index from "./pages/Index";
-import Offres from "./pages/Offres";
-import TelephonieOverview from "./pages/TelephonieOverview";
-import VoipSip from "./pages/VoipSip";
-import CentreAppel from "./pages/CentreAppel";
-import TelephonieHebergee from "./pages/TelephonieHebergee";
-import TelephonieUnifiee from "./pages/TelephonieUnifiee";
-import Xdsl from "./pages/Xdsl";
-import Fibre from "./pages/Fibre";
-import SolutionFibre from "./pages/SolutionFibre";
-import SolutionWifi from "./pages/SolutionWifi";
-import SolutionStudio from "./pages/SolutionStudio";
-import Supervision from "./pages/Supervision";
-import Solutions from "./pages/Solutions";
-import Vpn from "./pages/Vpn";
-import PbxStandard from "./pages/PbxStandard";
-import Formation from "./pages/Formation";
-import Audit from "./pages/Audit";
-import NotFound from "./pages/NotFound";
-import { AdminLogin } from "./pages/AdminLogin";
-import { AdminDashboard } from "./pages/AdminDashboard";
-import RelationClient from "./pages/RelationClient";
-import Societe from "./pages/Societe";
-import Partenaires from "./pages/Partenaires";
-import MentionsLegales from "./pages/MentionsLegales";
-import PolitiqueConfidentialite from "./pages/PolitiqueConfidentialite";
 import { ScrollToTop } from "./components/layout/ScrollToTop";
 import { CookieConsent } from "./components/layout/CookieConsent";
 
+// Lazy loading pages
+const Security = lazy(() => import("./pages/Security"));
+const Sante = lazy(() => import("./pages/Sante"));
+const Mobile = lazy(() => import("./pages/Mobile"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Index = lazy(() => import("./pages/Index"));
+const Offres = lazy(() => import("./pages/Offres"));
+const TelephonieOverview = lazy(() => import("./pages/TelephonieOverview"));
+const VoipSip = lazy(() => import("./pages/VoipSip"));
+const CentreAppel = lazy(() => import("./pages/CentreAppel"));
+const TelephonieHebergee = lazy(() => import("./pages/TelephonieHebergee"));
+const TelephonieUnifiee = lazy(() => import("./pages/TelephonieUnifiee"));
+const Xdsl = lazy(() => import("./pages/Xdsl"));
+const Fibre = lazy(() => import("./pages/Fibre"));
+const SolutionFibre = lazy(() => import("./pages/SolutionFibre"));
+const SolutionWifi = lazy(() => import("./pages/SolutionWifi"));
+const SolutionStudio = lazy(() => import("./pages/SolutionStudio"));
+const Supervision = lazy(() => import("./pages/Supervision"));
+const Solutions = lazy(() => import("./pages/Solutions"));
+const Vpn = lazy(() => import("./pages/Vpn"));
+const PbxStandard = lazy(() => import("./pages/PbxStandard"));
+const Formation = lazy(() => import("./pages/Formation"));
+const Audit = lazy(() => import("./pages/Audit"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const AdminLogin = lazy(() => import("./pages/AdminLogin").then(module => ({ default: module.AdminLogin })));
+const AdminDashboard = lazy(() => import("./pages/AdminDashboard").then(module => ({ default: module.AdminDashboard })));
+const RelationClient = lazy(() => import("./pages/RelationClient"));
+const Societe = lazy(() => import("./pages/Societe"));
+const Partenaires = lazy(() => import("./pages/Partenaires"));
+const MentionsLegales = lazy(() => import("./pages/MentionsLegales"));
+const PolitiqueConfidentialite = lazy(() => import("./pages/PolitiqueConfidentialite"));
+
 const queryClient = new QueryClient();
+
+const PageLoader = () => (
+  <div className="min-h-screen flex items-center justify-center bg-slate-50/50 backdrop-blur-sm fixed inset-0 z-50">
+    <div className="relative">
+      <div className="w-16 h-16 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin"></div>
+      <div className="absolute inset-0 flex items-center justify-center">
+        <div className="w-8 h-8 bg-blue-600 rounded-full animate-pulse"></div>
+      </div>
+    </div>
+  </div>
+);
 
 const PlaceholderPage = () => (
   <div className="min-h-screen flex items-center justify-center bg-slate-50">
@@ -59,53 +73,55 @@ const App = () => (
       <BrowserRouter>
         <ScrollToTop />
         <CookieConsent />
-        <Routes>
-          <Route path="/" element={<Index />} />
-          
-          {/* Offres */}
-          <Route path="/offres" element={<Offres />} />
-          <Route path="/offres/telephonie" element={<TelephonieOverview />} />
-          <Route path="/offres/telephonie/voip-sip" element={<VoipSip />} />
-          <Route path="/offres/telephonie/hebergee" element={<TelephonieHebergee />} />
-          <Route path="/offres/telephonie/unifiee" element={<TelephonieUnifiee />} />
-          <Route path="/offres/internet" element={<PlaceholderPage />} />
-          <Route path="/offres/internet/xdsl" element={<Xdsl />} />
-          <Route path="/offres/internet/fibre" element={<Fibre />} />
-          <Route path="/offres/internet/vpn" element={<Vpn />} />
-          <Route path="/offres/equipements" element={<PlaceholderPage />} />
-          <Route path="/offres/equipements/pbx-standard" element={<PbxStandard />} />
-          <Route path="/offres/equipements/centre-appel" element={<CentreAppel />} />
-          <Route path="/offres/equipements/sante" element={<Sante />} />
-          <Route path="/offres/equipements/securite" element={<Security />} />
-          <Route path="/offres/mobile" element={<Mobile />} />
-          
-          {/* Solutions */}
-          <Route path="/solutions" element={<Solutions />} />
-          <Route path="/solutions/fibre" element={<SolutionFibre />} />
-          <Route path="/solutions/wifi" element={<SolutionWifi />} />
-          <Route path="/solutions/studio-musical" element={<SolutionStudio />} />
-          <Route path="/solutions/supervision" element={<Supervision />} />
-          
-          {/* Other pages */}
-            <Route path="/audit" element={<Audit />} />
-            <Route path="/relation-clients" element={<RelationClient />} />
-            <Route path="/t-link" element={<PlaceholderPage />} />
-            <Route path="/t-link/societe" element={<Societe />} />
-          <Route path="/t-link/partenaires" element={<Partenaires />} />
-          <Route path="/t-link/engagements" element={<PlaceholderPage />} />
-          <Route path="/formation" element={<Formation />} />
-          <Route path="/support" element={<PlaceholderPage />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/mentions-legales" element={<MentionsLegales />} />
-          <Route path="/politique-confidentialite" element={<PolitiqueConfidentialite />} />
-          
-          {/* Admin */}
-          <Route path="/admin" element={<Navigate to="/admin/login" replace />} />
-          <Route path="/admin/login" element={<AdminLogin />} />
-          <Route path="/admin/dashboard" element={<AdminDashboard />} />
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
+            <Route path="/" element={<Index />} />
+            
+            {/* Offres */}
+            <Route path="/offres" element={<Offres />} />
+            <Route path="/offres/telephonie" element={<TelephonieOverview />} />
+            <Route path="/offres/telephonie/voip-sip" element={<VoipSip />} />
+            <Route path="/offres/telephonie/hebergee" element={<TelephonieHebergee />} />
+            <Route path="/offres/telephonie/unifiee" element={<TelephonieUnifiee />} />
+            <Route path="/offres/internet" element={<PlaceholderPage />} />
+            <Route path="/offres/internet/xdsl" element={<Xdsl />} />
+            <Route path="/offres/internet/fibre" element={<Fibre />} />
+            <Route path="/offres/internet/vpn" element={<Vpn />} />
+            <Route path="/offres/equipements" element={<PlaceholderPage />} />
+            <Route path="/offres/equipements/pbx-standard" element={<PbxStandard />} />
+            <Route path="/offres/equipements/centre-appel" element={<CentreAppel />} />
+            <Route path="/offres/equipements/sante" element={<Sante />} />
+            <Route path="/offres/equipements/securite" element={<Security />} />
+            <Route path="/offres/mobile" element={<Mobile />} />
+            
+            {/* Solutions */}
+            <Route path="/solutions" element={<Solutions />} />
+            <Route path="/solutions/fibre" element={<SolutionFibre />} />
+            <Route path="/solutions/wifi" element={<SolutionWifi />} />
+            <Route path="/solutions/studio-musical" element={<SolutionStudio />} />
+            <Route path="/solutions/supervision" element={<Supervision />} />
+            
+            {/* Other pages */}
+              <Route path="/audit" element={<Audit />} />
+              <Route path="/relation-clients" element={<RelationClient />} />
+              <Route path="/t-link" element={<PlaceholderPage />} />
+              <Route path="/t-link/societe" element={<Societe />} />
+            <Route path="/t-link/partenaires" element={<Partenaires />} />
+            <Route path="/t-link/engagements" element={<PlaceholderPage />} />
+            <Route path="/formation" element={<Formation />} />
+            <Route path="/support" element={<PlaceholderPage />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/mentions-legales" element={<MentionsLegales />} />
+            <Route path="/politique-confidentialite" element={<PolitiqueConfidentialite />} />
+            
+            {/* Admin */}
+            <Route path="/admin" element={<Navigate to="/admin/login" replace />} />
+            <Route path="/admin/login" element={<AdminLogin />} />
+            <Route path="/admin/dashboard" element={<AdminDashboard />} />
 
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

@@ -1,8 +1,9 @@
-import React, { useState, useMemo, forwardRef } from 'react';
+import React, { useState, useMemo, forwardRef, useEffect } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence, useMotionValue, useTransform, useSpring } from 'framer-motion';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const partnersData = [
   {
@@ -25,7 +26,7 @@ const partnersData = [
   },
   {
     name: 'Ascom',
-    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/ascom-1766588014561.png?width=800&height=800&resize=contain',
+    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/ascom-1766588014561.png?width=400&height=400&resize=contain&format=webp&quality=80',
     category: 'Communications',
     description: 'Solutions de communication mobile et de flux de travail.'
   },
@@ -37,13 +38,13 @@ const partnersData = [
   },
   {
     name: 'Yealink',
-    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/PARTENAIRE-5-1766588014609.jpg?width=800&height=800&resize=contain',
+    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/PARTENAIRE-5-1766588014609.jpg?width=400&height=400&resize=contain&format=webp&quality=80',
     category: 'Communications',
     description: 'Fournisseur mondial de solutions de terminal de communication unifiée.'
   },
   {
     name: 'Fortinet',
-    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/image-1766588478658.png?width=8000&height=8000&resize=contain',
+    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/image-1766588478658.png?width=400&height=400&resize=contain&format=webp&quality=80',
     category: 'Cloud & Sécurité',
     description: 'Solutions de cybersécurité larges, intégrées et automatisées.'
   },
@@ -55,31 +56,50 @@ const partnersData = [
   },
   {
     name: 'Mitel',
-    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/mitel-1766588014568.png?width=800&height=800&resize=contain',
+    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/mitel-1766588014568.png?width=400&height=400&resize=contain&format=webp&quality=80',
     category: 'Communications',
     description: 'Expert en communications d\'entreprise et collaboration.'
   },
   {
     name: 'Alcatel-Lucent',
-    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/alcatel-lucent-1766588014726.jpg?width=800&height=800&resize=contain',
+    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/alcatel-lucent-1766588014726.jpg?width=400&height=400&resize=contain&format=webp&quality=80',
     category: 'Réseau & Connectivité',
     description: 'Solutions de réseau et de communication pour entreprises.'
   },
   {
     name: 'Kosc Telecom',
-    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/kosc-1766588014548.png?width=800&height=800&resize=contain',
+    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/kosc-1766588014548.png?width=400&height=400&resize=contain&format=webp&quality=80',
     category: 'Réseau & Connectivité',
     description: 'Réseau de connectivity très haut débit pour entreprises.'
   },
   {
     name: 'OVHcloud',
-    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/OVH-1766588014616.png?width=800&height=800&resize=contain',
+    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/OVH-1766588014616.png?width=400&height=400&resize=contain&format=webp&quality=80',
     category: 'Cloud & Sécurité',
     description: 'Leader européen du cloud et des infrastructures internet.'
   },
 ];
 
+const PartnerCardSkeleton = () => (
+  <div className="relative h-full bg-white/80 backdrop-blur-xl rounded-3xl p-8 border border-white/20 shadow-xl flex flex-col items-center text-center overflow-hidden">
+    <div className="h-24 w-full flex items-center justify-center mb-6 bg-white/50 rounded-2xl border border-white/50 shadow-sm p-4">
+      <Skeleton className="h-16 w-32 bg-slate-200" />
+    </div>
+    <div className="mt-auto w-full space-y-3">
+      <div className="flex justify-center">
+        <Skeleton className="h-5 w-24 rounded-full bg-slate-200" />
+      </div>
+      <Skeleton className="h-6 w-32 mx-auto bg-slate-200" />
+      <div className="space-y-2">
+        <Skeleton className="h-4 w-full bg-slate-100" />
+        <Skeleton className="h-4 w-5/6 mx-auto bg-slate-100" />
+      </div>
+    </div>
+  </div>
+);
+
 const PartnerCard = forwardRef<HTMLDivElement, { partner: any; index: number }>(({ partner, index }, ref) => {
+  const [imageLoaded, setImageLoaded] = useState(false);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
@@ -113,7 +133,7 @@ const PartnerCard = forwardRef<HTMLDivElement, { partner: any; index: number }>(
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.9 }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
+      transition={{ duration: 0.5, delay: index * 0.05 }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{
@@ -132,16 +152,21 @@ const PartnerCard = forwardRef<HTMLDivElement, { partner: any; index: number }>(
         
         <div 
           style={{ transform: "translateZ(50px)" }}
-          className="h-24 w-full flex items-center justify-center mb-6 transition-all duration-500 p-2 bg-white/50 rounded-2xl border border-white/50 shadow-sm overflow-hidden"
+          className="h-24 w-full flex items-center justify-center mb-6 transition-all duration-500 p-2 bg-white/50 rounded-2xl border border-white/50 shadow-sm overflow-hidden relative"
         >
+          {!imageLoaded && (
+            <Skeleton className="absolute inset-4 bg-slate-200/50" />
+          )}
           <img
             src={partner.src}
             alt={partner.name}
-            className="max-h-[80%] max-w-[80%] object-contain transition-all duration-700 grayscale group-hover:grayscale-0 group-hover:scale-110"
+            onLoad={() => setImageLoaded(true)}
+            className={`max-h-[80%] max-w-[80%] object-contain transition-all duration-700 ${imageLoaded ? 'opacity-100 grayscale group-hover:grayscale-0 group-hover:scale-110' : 'opacity-0'}`}
             loading="lazy"
             onError={(e) => {
               const target = e.target as HTMLImageElement;
               target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(partner.name)}&background=f1f5f9&color=2563eb&bold=true&size=200`;
+              setImageLoaded(true);
             }}
           />
         </div>
@@ -165,6 +190,14 @@ PartnerCard.displayName = 'PartnerCard';
 
 const PartnersGrid = () => {
   const [activeTab, setActiveTab] = useState('Tous');
+  const [isInitialLoading, setIsInitialLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsInitialLoading(false);
+    }, 800);
+    return () => clearTimeout(timer);
+  }, []);
 
   const categories = useMemo(() => {
     return ['Tous', 'Réseau & Connectivité', 'Cloud & Sécurité', 'Communications'];
@@ -219,9 +252,22 @@ const PartnersGrid = () => {
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"
         >
           <AnimatePresence mode="popLayout">
-            {filteredPartners.map((partner, index) => (
-              <PartnerCard key={partner.name} partner={partner} index={index} />
-            ))}
+            {isInitialLoading ? (
+              Array.from({ length: 8 }).map((_, i) => (
+                <motion.div
+                  key={`skeleton-${i}`}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                >
+                  <PartnerCardSkeleton />
+                </motion.div>
+              ))
+            ) : (
+              filteredPartners.map((partner, index) => (
+                <PartnerCard key={partner.name} partner={partner} index={index} />
+              ))
+            )}
           </AnimatePresence>
         </motion.div>
 
