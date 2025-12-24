@@ -1,102 +1,118 @@
 import React from 'react';
-import { Mail, Phone, MapPin, Linkedin, Facebook, Twitter } from 'lucide-react';
+import Image from 'next/image';
 
 const Footer = () => {
-  const currentYear = new Date().getFullYear();
-
   return (
-    <footer className="w-full bg-[#1a1a1a] text-[#888888] font-body text-[14px]">
-      {/* Main Footer Content */}
-      <div className="container mx-auto max-w-[1170px] px-[15px] pt-[60px] pb-[40px]">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[30px]">
-          
-          {/* Company Identity */}
-          <div className="flex flex-col space-y-[20px]">
-            <div className="mb-[10px]">
-              <img 
-                src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-tlinkoperateur-com/assets/images/tlink-network-operateur-blanc-1.png"
-                alt="T-Link Network Opérateur"
-                width={150}
-                height={42}
+    <footer className="w-full bg-white pt-[60px] pb-[40px] border-t border-[#e5e5e5]">
+      <div className="container mx-auto px-[15px] max-w-[1170px]">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+          {/* Company Info Column */}
+          <div className="flex flex-col items-center md:items-start text-center md:text-left">
+            <div className="mb-6">
+              <Image 
+                src="https://www.t-link.fr/hubfs/Logos/tlink-network-operateur.png" 
+                alt="T-link Network Operateur" 
+                width={135} 
+                height={38}
                 className="h-auto"
               />
             </div>
-            <p className="leading-[1.6]">
-              T-LINK network est un opérateur télécom de proximité dédié au monde professionnel. Nous accompagnons les entreprises dans la transformation digitale de leur téléphonie.
+            <p className="text-[14px] leading-[1.6] text-[#777777] mb-4 max-w-full mx-0 text-left md:text-left">
+              T-Link Network est un opérateur et intégrateur de solutions télécoms innovantes pour les entreprises.
             </p>
-            <div className="flex gap-[15px]">
-              <a href="#" className="hover:text-primary transition-colors">
-                <Linkedin size={20} />
-              </a>
-              <a href="#" className="hover:text-primary transition-colors">
-                <Facebook size={20} />
-              </a>
-              <a href="#" className="hover:text-primary transition-colors">
-                <Twitter size={20} />
-              </a>
-            </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h4 className="font-display font-bold text-white text-[16px] uppercase tracking-wider mb-[25px] relative pb-[15px] after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-[30px] after:height-[2px] after:bg-primary">
-              Nos Solutions
+          {/* Quick Links Column */}
+          <div className="flex flex-col items-center md:items-start text-center md:text-left">
+            <h4 className="text-[16px] font-bold uppercase tracking-[1px] text-[#444444] mb-6 text-left w-full">
+              Nos Offres
             </h4>
-            <ul className="space-y-[12px]">
-              <li><a href="/sip_voip.php" className="hover:text-primary transition-colors">Téléphonie Fixe VoIP</a></li>
-              <li><a href="/net_fibre.php" className="hover:text-primary transition-colors">Fibre Optique</a></li>
-              <li><a href="/mobile.php" className="hover:text-primary transition-colors">Solutions Mobiles</a></li>
-              <li><a href="/securite.php" className="hover:text-primary transition-colors">Sécurité Réseaux</a></li>
-              <li><a href="/solution_wifi.php" className="hover:text-primary transition-colors">WiFi Professionnel</a></li>
+            <ul className="space-y-3">
+              <li>
+                <a href="/sip_voip.php" className="text-[13px] font-semibold text-[#777777] hover:text-[#0088cc] transition-colors duration-300 uppercase">
+                  Téléphonie Fixe
+                </a>
+              </li>
+              <li>
+                <a href="/net_fibre.php" className="text-[13px] font-semibold text-[#777777] hover:text-[#0088cc] transition-colors duration-300 uppercase">
+                  Internet Fibre
+                </a>
+              </li>
+              <li>
+                <a href="/mobile.php" className="text-[13px] font-semibold text-[#777777] hover:text-[#0088cc] transition-colors duration-300 uppercase">
+                  Offres Mobile
+                </a>
+              </li>
+              <li>
+                <a href="/securite.php" className="text-[13px] font-semibold text-[#777777] hover:text-[#0088cc] transition-colors duration-300 uppercase">
+                  Sécurité Réseau
+                </a>
+              </li>
             </ul>
           </div>
 
-          {/* Support Links */}
-          <div>
-            <h4 className="font-display font-bold text-white text-[16px] uppercase tracking-wider mb-[25px] relative pb-[15px] after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-[30px] after:height-[2px] after:bg-primary">
-              Assistance
+          {/* Solutions Column */}
+          <div className="flex flex-col items-center md:items-start text-center md:text-left">
+            <h4 className="text-[16px] font-bold uppercase tracking-[1px] text-[#444444] mb-6 text-left w-full">
+              Solutions
             </h4>
-            <ul className="space-y-[12px]">
-              <li><a href="/contact.php" className="hover:text-primary transition-colors">Contactez-nous</a></li>
-              <li><a href="https://support.tlinkoperateur.com/support/" className="hover:text-primary transition-colors">Support Technique</a></li>
-              <li><a href="/audit.php" className="hover:text-primary transition-colors">Demander un Audit</a></li>
-              <li><a href="/societe.php" className="hover:text-primary transition-colors">À propos de T-Link</a></li>
-              <li><a href="/formations.php" className="hover:text-primary transition-colors">Formations</a></li>
+            <ul className="space-y-3">
+              <li>
+                <a href="/solution_wifi.php" className="text-[13px] font-semibold text-[#777777] hover:text-[#0088cc] transition-colors duration-300 uppercase">
+                  WiFi Professionnel
+                </a>
+              </li>
+              <li>
+                <a href="/audit.php" className="text-[13px] font-semibold text-[#777777] hover:text-[#0088cc] transition-colors duration-300 uppercase">
+                  Audit & Conseil
+                </a>
+              </li>
+              <li>
+                <a href="/partenaires.php" className="text-[13px] font-semibold text-[#777777] hover:text-[#0088cc] transition-colors duration-300 uppercase">
+                  Nos Partenaires
+                </a>
+              </li>
+              <li>
+                <a href="/engagements.php" className="text-[13px] font-semibold text-[#777777] hover:text-[#0088cc] transition-colors duration-300 uppercase">
+                  Engagements
+                </a>
+              </li>
             </ul>
           </div>
 
-          {/* Contact Info */}
-          <div className="flex flex-col space-y-[15px]">
-            <h4 className="font-display font-bold text-white text-[16px] uppercase tracking-wider mb-[25px] relative pb-[15px] after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-[30px] after:height-[2px] after:bg-primary">
+          {/* Contact Column */}
+          <div className="flex flex-col items-center md:items-start text-center md:text-left">
+            <h4 className="text-[16px] font-bold uppercase tracking-[1px] text-[#444444] mb-6 text-left w-full">
               Contact
             </h4>
-            <div className="flex items-start gap-[12px]">
-              <MapPin size={18} className="text-primary mt-[3px] shrink-0" />
-              <span>Immeuble le Rhône<br />40 quai Charles de Gaulle<br />69006 Lyon - France</span>
-            </div>
-            <div className="flex items-center gap-[12px]">
-              <Phone size={18} className="text-primary shrink-0" />
-              <a href="tel:0482531000" className="hover:text-white transition-colors">04 82 53 10 00</a>
-            </div>
-            <div className="flex items-center gap-[12px]">
-              <Mail size={18} className="text-primary shrink-0" />
-              <a href="mailto:contact@tlink-network.com" className="hover:text-white transition-colors">contact@tlink-network.com</a>
-            </div>
+            <p className="text-[14px] leading-[1.6] text-[#777777] mb-4 max-w-full mx-0 text-left">
+              Besoin d&apos;un expert ? <br />
+              Nous sommes à votre écoute pour tous vos projets.
+            </p>
+            <a 
+              href="/contact.php" 
+              className="mt-2 inline-block px-6 py-2 border-2 border-[#0088cc] text-[#0088cc] font-bold text-[12px] uppercase tracking-[1px] hover:bg-[#0088cc] hover:text-white transition-all duration-300"
+            >
+              Contactez-nous
+            </a>
           </div>
-
         </div>
-      </div>
 
-      {/* Bottom Bar */}
-      <div className="border-t border-[#333333] py-[25px]">
-        <div className="container mx-auto max-w-[1170px] px-[15px] flex flex-col md:flex-row justify-between items-center gap-[15px]">
-          <p className="mb-0 text-[13px]">
-            &copy; {currentYear} T-Link Network Opérateur. Tous droits réservés.
-          </p>
-          <div className="flex gap-[20px] text-[13px]">
-            <a href="#" className="hover:text-white transition-colors">Mentions Légales</a>
-            <a href="#" className="hover:text-white transition-colors">Politique de Confidentialité</a>
-            <a href="#" className="hover:text-white transition-colors">Cookies</a>
+        {/* Bottom Bar */}
+        <div className="mt-12 pt-8 border-t border-[#f0f0f0] flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0 text-center md:text-left">
+          <div className="text-[12px] text-[#aaaaaa] font-medium tracking-[0.5px]">
+            &copy; {new Date().getFullYear()} T-LINK NETWORK OPÉRATEUR. TOUS DROITS RÉSERVÉS.
+          </div>
+          <div className="flex space-x-6">
+            <a href="#" className="text-[11px] font-bold text-[#aaaaaa] hover:text-[#0088cc] uppercase transition-colors">
+              Mentions Légales
+            </a>
+            <a href="#" className="text-[11px] font-bold text-[#aaaaaa] hover:text-[#0088cc] uppercase transition-colors">
+              Politique de Confidentialité
+            </a>
+            <a href="#" className="text-[11px] font-bold text-[#aaaaaa] hover:text-[#0088cc] uppercase transition-colors">
+              CGV
+            </a>
           </div>
         </div>
       </div>

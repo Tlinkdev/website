@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -6,22 +6,22 @@
 
 @theme {
   --color-background: #ffffff;
-  --color-foreground: #4a4a4a;
+  --color-foreground: #444444;
 
   --color-card: #ffffff;
-  --color-card-foreground: #4a4a4a;
+  --color-card-foreground: #444444;
 
   --color-popover: #ffffff;
-  --color-popover-foreground: #4a4a4a;
+  --color-popover-foreground: #444444;
 
   --color-primary: #0088cc;
   --color-primary-foreground: #ffffff;
 
-  --color-secondary: #005580;
+  --color-secondary: #00a651;
   --color-secondary-foreground: #ffffff;
 
   --color-muted: #f5f5f5;
-  --color-muted-foreground: #888888;
+  --color-muted-foreground: #777777;
 
   --color-accent: #0088cc;
   --color-accent-foreground: #ffffff;
@@ -34,10 +34,10 @@
   --color-ring: #0088cc;
 
   --color-chart-1: #0088cc;
-  --color-chart-2: #005580;
-  --color-chart-3: #4a4a4a;
-  --color-chart-4: #888888;
-  --color-chart-5: #e5e5e5;
+  --color-chart-2: #00a651;
+  --color-chart-3: #444444;
+  --color-chart-4: #777777;
+  --color-chart-5: #333333;
 
   --color-sidebar: #f7f7f7;
   --color-sidebar-foreground: #404040;
@@ -49,7 +49,7 @@
   --color-sidebar-ring: #0088cc;
 
   --font-display: "Montserrat", sans-serif;
-  --font-body: "Open Sans", sans-serif;
+  --font-body: "Montserrat", sans-serif;
 
   --radius-lg: 0.5rem;
   --radius-md: calc(0.5rem - 2px);
@@ -89,17 +89,17 @@
 @layer base {
   :root {
     --background: #ffffff;
-    --foreground: #4a4a4a;
+    --foreground: #444444;
     --card: #ffffff;
-    --card-foreground: #4a4a4a;
+    --card-foreground: #444444;
     --popover: #ffffff;
-    --popover-foreground: #4a4a4a;
+    --popover-foreground: #444444;
     --primary: #0088cc;
     --primary-foreground: #ffffff;
-    --secondary: #005580;
+    --secondary: #00a651;
     --secondary-foreground: #ffffff;
     --muted: #f5f5f5;
-    --muted-foreground: #888888;
+    --muted-foreground: #777777;
     --accent: #0088cc;
     --accent-foreground: #ffffff;
     --destructive: #ef4444;
@@ -123,6 +123,8 @@
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -130,39 +132,31 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
     text-transform: uppercase;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: inherit;
+    text-align: center;
+    color: #444444;
   }
 
   h1 {
-    font-size: 42px;
+    font-size: 48px;
+    font-weight: 700;
     line-height: 1.2;
+    margin-bottom: 2rem;
   }
 
-  h2 {
-    font-size: 32px;
-    line-height: 1.3;
-    position: relative;
-    padding-bottom: 20px;
-    margin-bottom: 30px;
-  }
-
-  h2::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 40px;
-    height: 3px;
-    background-color: var(--color-primary);
+  h4 {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 1.5rem;
   }
 
   p {
-    font-size: 15px;
-    line-height: 1.6;
-    margin-bottom: 1.25rem;
+    color: #777777;
+    text-align: center;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 1.5rem;
   }
 
   .container {
@@ -176,27 +170,54 @@
 
   .nav-link {
     font-family: var(--font-display);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    transition: color 0.3s ease;
+    letter-spacing: 0.5px;
+    color: #333333;
+    transition: color 0.3s ease-in-out;
   }
 
-  .section-padding {
-    padding-top: 80px;
-    padding-bottom: 80px;
+  .section-divider {
+    width: 40px;
+    height: 3px;
+    background-color: #0088cc;
+    margin: 2rem auto;
   }
 
-  .icon-circle {
+  .partner-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    align-items: center;
+    justify-items: center;
+    padding: 40px 0;
+  }
+
+  .partner-logo {
+    padding: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 50%;
+    width: 100%;
+  }
+
+  .partner-logo img {
+    max-width: 100%;
+    height: auto;
+    filter: grayscale(0);
+  }
+}
+
+@layer utilities {
+  .corporate-header {
+    padding-top: 20px;
+    padding-bottom: 20px;
     background-color: #ffffff;
-    color: var(--color-primary);
-    width: 60px;
-    height: 60px;
-    margin-bottom: 1rem;
+  }
+
+  .section-spacing {
+    margin-top: 80px;
+    margin-bottom: 80px;
   }
 }
