@@ -1,10 +1,10 @@
 import React, { Suspense, lazy } from "react";
 import { Layout } from "@/components/layout/Layout";
 import Hero from "@/components/sections/hero";
+import AboutDedicated from "@/components/sections/about-dedicated";
+import SolutionsOverview from "@/components/sections/solutions-overview";
 
-// Lazy load sections below the fold for better performance
-const AboutDedicated = lazy(() => import("@/components/sections/about-dedicated"));
-const SolutionsOverview = lazy(() => import("@/components/sections/solutions-overview"));
+// Lazy load sections further down the fold
 const TechnicalExpertise = lazy(() => import("@/components/sections/technical-expertise"));
 const CustomizableOffers = lazy(() => import("@/components/sections/customizable-offers"));
 const ServicesCarousel = lazy(() => import("@/components/sections/services-carousel"));
