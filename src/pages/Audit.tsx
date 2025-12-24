@@ -71,15 +71,17 @@ const Audit = () => {
 
   return (
     <Layout>
-      {/* 1️⃣ Hero Section (Aligned with other pages) */}
-      <section className="relative pt-32 pb-20 overflow-hidden min-h-[70vh] flex items-center -mt-20">
-        <div className="absolute inset-0 z-0">
-          <img 
-            src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/AUDIT-3-1766502348507.jpg?width=1600&quality=85" 
-            alt="Audit Hero Background" 
-            className="w-full h-full object-cover"
-          />
-        </div>
+        {/* 1️⃣ Hero Section (Aligned with other pages) */}
+        <section className="relative pt-32 pb-20 overflow-hidden min-h-[70vh] flex items-center -mt-20">
+          <div className="absolute inset-0 z-0">
+            <img 
+              src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/AUDIT-3-1766502348507.jpg?width=1600&quality=85" 
+              alt="Audit Hero Background" 
+              className="w-full h-full object-cover"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
         <div className="absolute inset-0 bg-gradient-to-br from-[#0F172A]/95 via-[#0F172A]/85 to-[#2563EB]/40 z-[1]" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#2DD4BF]/20 via-transparent to-transparent z-[1]" />
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white to-transparent z-[2]" />

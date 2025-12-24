@@ -34,18 +34,20 @@ const HeroSlider = () => {
       {/* Background Slideshow */}
       <div className="absolute inset-0 z-0">
         {slides.map((slide, index) => (
-          <div
-            key={index}
-            className={`absolute inset-0 transition-opacity duration-1500 ease-in-out ${
-              index === currentSlide ? "opacity-100 scale-105" : "opacity-0 scale-100"
-            } transition-transform duration-[10000ms]`}
-          >
-            <img
-              src={slide.url}
-              alt={slide.alt}
-              className="w-full h-full object-cover"
-            />
-          </div>
+            <div
+              key={index}
+              className={`absolute inset-0 transition-opacity duration-1500 ease-in-out ${
+                index === currentSlide ? "opacity-100 scale-105" : "opacity-0 scale-100"
+              } transition-transform duration-[10000ms]`}
+            >
+              <img
+                src={slide.url}
+                alt={slide.alt}
+                className="w-full h-full object-cover"
+                loading={index === 0 ? "eager" : "lazy"}
+                fetchpriority={index === 0 ? "high" : "low"}
+              />
+            </div>
         ))}
       </div>
 
