@@ -1,16 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ChevronDown, ChevronRight, Menu, X, Phone, Globe, Laptop, Moon, Sun } from "lucide-react";
+import { ChevronDown, ChevronRight, Menu, X, Phone, Globe, Laptop } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useTheme } from "next-themes";
-import { useTranslation } from "react-i18next";
 
 export const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeMobileSubmenu, setActiveMobileSubmenu] = useState<string | null>(null);
-  const { theme, setTheme } = useTheme();
-  const { t, i18n } = useTranslation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,14 +16,9 @@ export const Header = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const toggleLanguage = () => {
-    const newLang = i18n.language === 'fr' ? 'en' : 'fr';
-    i18n.changeLanguage(newLang);
-  };
-
   const navLinks = [
     {
-      title: t('nav.offers'),
+      title: "Offres",
       href: "/offres",
       submenu: [
         {
@@ -62,7 +53,7 @@ export const Header = () => {
       ],
     },
     {
-      title: t('nav.solutions'),
+      title: "Solutions",
       href: "/solutions",
       submenu: [
         { label: "Fibre", href: "/solutions/fibre" },
@@ -71,7 +62,7 @@ export const Header = () => {
         { label: "Supervision", href: "/solutions/supervision" },
       ],
     },
-    { title: t('nav.audit'), href: "/audit" },
+    { title: "Audit", href: "/audit" },
     {
       title: "T-Link",
       href: "/t-link",
@@ -80,9 +71,9 @@ export const Header = () => {
         { label: "Engagements et valeurs", href: "/t-link/engagements" },
       ],
     },
-    { title: t('nav.formation'), href: "/formation" },
+    { title: "Formation", href: "/formation" },
     { title: "Support", href: "https://support.tlinkoperateur.com/support/" },
-    { title: t('nav.contact'), href: "/contact" },
+    { title: "Contactez-nous", href: "/contact" },
   ];
 
   return (
@@ -90,7 +81,7 @@ export const Header = () => {
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-500 h-20 flex items-center",
         isScrolled 
-          ? "bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shadow-lg border-b border-slate-100 dark:border-slate-800" 
+          ? "bg-white/95 backdrop-blur-md shadow-lg border-b border-slate-100" 
           : "bg-transparent"
       )}
     >
@@ -121,7 +112,7 @@ export const Header = () => {
                         to={link.href}
                         className={cn(
                           "flex items-center gap-1 px-3 py-2.5 rounded-xl font-medium text-[13px] xl:text-[14px] transition-all duration-300",
-                          isScrolled ? "text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-primary" : "text-white hover:bg-white/10"
+                          isScrolled ? "text-slate-700 hover:bg-slate-50 hover:text-primary" : "text-white hover:bg-white/10"
                         )}
                       >
                         {link.title}
@@ -130,14 +121,14 @@ export const Header = () => {
 
                     {/* Dropdown Menu */}
                       <div className="absolute top-[100%] left-0 w-[260px] opacity-0 invisible group-hover:opacity-100 group-hover:visible translate-y-2 group-hover:translate-y-0 transition-all duration-300 pt-2">
-                        <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-100 dark:border-slate-800 py-3">
+                        <div className="bg-white rounded-2xl shadow-2xl border border-slate-100 py-3">
                             {link.submenu.map((sub, sIdx) => (
                             <div key={sIdx} className="relative group/sub">
                               {"items" in sub ? (
                                 <>
                                     <Link 
                                       to="/offres/telephonie"
-                                      className="flex items-center justify-between px-5 py-3 text-[14px] text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-primary transition-colors"
+                                      className="flex items-center justify-between px-5 py-3 text-[14px] text-slate-700 hover:bg-slate-50 hover:text-primary transition-colors"
                                       onClick={() => setIsMobileMenuOpen(false)}
                                     >
                                       <span className="flex items-center gap-3">
@@ -148,12 +139,12 @@ export const Header = () => {
                                     </Link>
                                   {/* Sub-submenu */}
                                   <div className="absolute left-full top-0 w-[240px] opacity-0 invisible group-hover/sub:opacity-100 group-hover/sub:visible -translate-x-2 group-hover/sub:translate-x-0 transition-all duration-300 pl-2">
-                                    <div className="bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-100 dark:border-slate-800 py-2 overflow-hidden">
+                                    <div className="bg-white rounded-xl shadow-xl border border-slate-100 py-2 overflow-hidden">
                                       {sub.items.map((item, iIdx) => (
                                         <Link
                                           key={iIdx}
                                           to={item.href}
-                                          className="block px-5 py-2.5 text-[14px] text-slate-600 dark:text-slate-400 hover:text-primary hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                                          className="block px-5 py-2.5 text-[14px] text-slate-600 hover:text-primary hover:bg-slate-50 transition-colors"
                                         >
                                           {item.label}
                                         </Link>
@@ -164,7 +155,7 @@ export const Header = () => {
                               ) : (
                                 <Link
                                   to={sub.href}
-                                  className="flex items-center gap-3 px-5 py-3 text-[14px] text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-primary transition-colors"
+                                  className="flex items-center gap-3 px-5 py-3 text-[14px] text-slate-700 hover:bg-slate-50 hover:text-primary transition-colors"
                                 >
                                   {sub.icon && <span className="text-slate-400 hover:text-primary transition-colors">{sub.icon}</span>}
                                   {sub.title || sub.label}
@@ -180,7 +171,7 @@ export const Header = () => {
                     to={link.href}
                     className={cn(
                       "px-3 py-2.5 rounded-xl font-medium text-[13px] xl:text-[14px] transition-all duration-300",
-                      isScrolled ? "text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-primary" : "text-white hover:bg-white/10"
+                      isScrolled ? "text-slate-700 hover:bg-slate-50 hover:text-primary" : "text-white hover:bg-white/10"
                     )}
                   >
                     {link.title}
@@ -188,54 +179,16 @@ export const Header = () => {
                 )}
               </div>
             ))}
-            
-            {/* Theme & Language Switchers */}
-            <div className="flex items-center gap-2 ml-4">
-              <button
-                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                className={cn(
-                  "p-2 rounded-xl transition-all duration-300",
-                  isScrolled 
-                    ? "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700" 
-                    : "bg-white/10 text-white hover:bg-white/20"
-                )}
-                aria-label="Toggle theme"
-              >
-                {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-              </button>
-              <button
-                onClick={toggleLanguage}
-                className={cn(
-                  "px-3 py-2 rounded-xl text-[13px] font-bold transition-all duration-300",
-                  isScrolled 
-                    ? "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700" 
-                    : "bg-white/10 text-white hover:bg-white/20"
-                )}
-              >
-                {i18n.language.toUpperCase().substring(0, 2)}
-              </button>
-            </div>
             </nav>
 
           {/* Mobile Menu Button */}
           <div className="lg:hidden flex items-center gap-2">
             <button
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              className={cn(
-                "p-2.5 rounded-xl transition-all duration-200",
-                isScrolled 
-                  ? "bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white" 
-                  : "bg-white/10 text-white hover:bg-white/20"
-              )}
-            >
-              {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-            </button>
-            <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className={cn(
                 "p-2.5 rounded-xl transition-all duration-200",
                 isScrolled 
-                  ? "bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white" 
+                  ? "bg-slate-100 text-slate-900" 
                   : "bg-white/10 text-white hover:bg-white/20"
               )}
             >
@@ -248,27 +201,17 @@ export const Header = () => {
       {/* Mobile Menu Overlay */}
       <div
         className={cn(
-          "lg:hidden fixed inset-x-0 top-20 bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 shadow-2xl transition-all duration-300 ease-out z-40 overflow-hidden",
+          "lg:hidden fixed inset-x-0 top-20 bg-white border-b border-slate-100 shadow-2xl transition-all duration-300 ease-out z-40 overflow-hidden",
           isMobileMenuOpen ? "max-h-[85vh] opacity-100 translate-y-0" : "max-h-0 opacity-0 -translate-y-4 pointer-events-none"
         )}
       >
         <div className="container mx-auto px-4 py-4 max-h-[calc(100vh-5rem)] overflow-y-auto">
-          {/* Mobile Language Switcher */}
-          <div className="flex justify-end mb-4 px-4">
-            <button
-              onClick={toggleLanguage}
-              className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white font-bold"
-            >
-              {i18n.language.toUpperCase().substring(0, 2)}
-            </button>
-          </div>
-
           {navLinks.map((link, idx) => (
-            <div key={idx} className="border-b border-slate-50 dark:border-slate-800 last:border-0">
+            <div key={idx} className="border-b border-slate-50 last:border-0">
               <div className="flex items-center justify-between">
                 <Link
                   to={link.href}
-                  className="flex-1 py-4 text-slate-900 dark:text-slate-100 font-semibold text-[15px] hover:text-primary transition-colors"
+                  className="flex-1 py-4 text-slate-900 font-semibold text-[15px] hover:text-primary transition-colors"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   {link.title}
@@ -289,12 +232,12 @@ export const Header = () => {
               </div>
               
               {link.submenu && activeMobileSubmenu === link.title && (
-                <div className="bg-slate-50/50 dark:bg-slate-800/50 rounded-xl mb-4 px-4 py-2">
+                <div className="bg-slate-50/50 rounded-xl mb-4 px-4 py-2">
                   {link.submenu.map((sub, sIdx) => (
                     <div key={sIdx} className="py-2">
                       {"items" in sub ? (
                         <>
-                          <div className="text-[14px] font-semibold text-slate-800 dark:text-slate-200 mb-1 flex items-center gap-2">
+                          <div className="text-[14px] font-semibold text-slate-800 mb-1 flex items-center gap-2">
                             {sub.icon && <span className="text-slate-400">{sub.icon}</span>}
                             {sub.title}
                           </div>
@@ -303,7 +246,7 @@ export const Header = () => {
                               <Link
                                 key={iIdx}
                                 to={item.href}
-                                className="block py-2 text-[14px] text-slate-500 dark:text-slate-400 hover:text-primary transition-colors"
+                                className="block py-2 text-[14px] text-slate-500 hover:text-primary transition-colors"
                                 onClick={() => setIsMobileMenuOpen(false)}
                               >
                                 {item.label}
@@ -314,7 +257,7 @@ export const Header = () => {
                       ) : (
                           <Link
                             to={sub.href}
-                            className="block py-2 text-[14px] text-slate-600 dark:text-slate-300 font-medium hover:text-primary transition-colors"
+                            className="block py-2 text-[14px] text-slate-600 font-medium hover:text-primary transition-colors"
                             onClick={() => setIsMobileMenuOpen(false)}
                           >
                             {sub.title || sub.label}
