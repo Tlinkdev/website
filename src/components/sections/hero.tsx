@@ -1,69 +1,77 @@
 import React from 'react';
+import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import heroBg from '@/assets/home/hero-bg.png';
 
-const HeroSection: React.FC = () => {
+const Hero = () => {
   return (
-    <section 
-      className="relative w-full bg-[#0088cc] flex flex-col items-center justify-center text-center overflow-hidden"
-      style={{
-        paddingTop: '160px',
-        paddingBottom: '80px',
-        minHeight: 'auto',
-      }}
-    >
-      <div className="container px-[15px] max-w-[1170px] mx-auto z-10">
-        {/* Main Headline */}
-        <h1 
-          className="text-white font-bold uppercase leading-[1.2] mb-10"
-          style={{
-            fontSize: '48px',
-            letterSpacing: '0.05em',
-            fontFamily: 'Montserrat, sans-serif'
-          }}
-        >
-          UNE AUTRE IDÉE DU TELECOM
-        </h1>
+    <section className="relative min-h-[100vh] flex items-center justify-center overflow-hidden -mt-20">
+      {/* LCP Optimization: Use img tag with priority instead of background-image */}
+      <img 
+        src={heroBg}
+        alt=""
+        className="absolute inset-0 w-full h-full object-cover"
+        loading="eager"
+        fetchpriority="high"
+        aria-hidden="true"
+      />
+      
+      <div className="absolute inset-0 bg-gradient-to-br from-[#0F172A]/95 via-[#0F172A]/85 to-[#2563EB]/40" />
+      
+      <div className="container mx-auto px-4 relative z-10 pt-32 lg:pt-40">
+        <div className="max-w-4xl">
+          <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-2 mb-8">
+            <span className="w-2 h-2 bg-[#2DD4BF] rounded-full"></span>
+            <span className="text-white/90 text-[14px] font-semibold tracking-wide">Opérateur Télécom B2B</span>
+          </div>
 
-        {/* Descriptive Text Container */}
-        <div className="max-w-[1000px] mx-auto flex flex-col gap-6">
-          <p 
-            className="text-white leading-[1.6]"
-            style={{
-              fontSize: '16px',
-              fontFamily: 'Montserrat, sans-serif'
-            }}
-          >
-            T-LINK met un point d’honneur à conserver cette identité d’opérateur télécom de proximité dédié au monde professionnel qui met le client au centre de la relation.
+          <h1 className="text-[2.75rem] md:text-[4rem] lg:text-[4.5rem] xl:text-[5rem] font-display font-extrabold text-white mb-6 leading-[1.05] tracking-tight">
+            VoIP, Fibre, Cloud &
+            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#2DD4BF] to-[#2563EB]">
+              Communication Unifiée
+            </span>
+          </h1>
+
+          <p className="text-[1.125rem] lg:text-[1.25rem] text-white/70 mb-10 max-w-2xl leading-relaxed font-sans">
+            Accompagnez votre entreprise dans sa transition digitale avec un partenaire télécom expert et dédié aux professionnels.
           </p>
-          <p 
-            className="text-white leading-[1.6]"
-            style={{
-              fontSize: '16px',
-              fontFamily: 'Montserrat, sans-serif'
-            }}
-          >
-            Flexible, novatrice et à l’écoute, T-LINK prend en considération la voix de ses intervenants et clients pour aller vers de nouveaux concepts, plus de services et ainsi accompagner les entreprises dans la transformation digitale de leur téléphonie.
-          </p>
+
+            <div className="flex flex-wrap gap-4 mb-16">
+              <Link 
+                to="/offres" 
+                className="group inline-flex items-center gap-2 bg-[#2563EB] text-white px-8 py-4 rounded-xl font-semibold hover:bg-[#2563EB]/90 transition-all shadow-[0_20px_25px_-5px_rgba(37,99,235,0.3)] hover:-translate-y-1"
+              >
+                  Nos Offres
+                  <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
+              </Link>
+              <Link 
+                to="/contact?subject=Demande%20de%20devis" 
+                className="inline-flex items-center px-8 py-4 rounded-xl font-semibold border border-white/20 bg-white/5 backdrop-blur-md text-white hover:bg-white/10 transition-all hover:-translate-y-1"
+              >
+                Demander un devis
+              </Link>
+            </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-12 pt-10 border-t border-white/10">
+            <div className="text-center md:text-left">
+              <div className="text-3xl md:text-[44px] font-display font-bold text-white mb-1">15+</div>
+              <div className="text-white/70 text-[14px] font-medium uppercase tracking-wider">Années d'expertise</div>
+            </div>
+            <div className="text-center md:text-left">
+              <div className="text-3xl md:text-[44px] font-display font-bold text-white mb-1">500+</div>
+              <div className="text-white/70 text-[14px] font-medium uppercase tracking-wider">Entreprises connectées</div>
+            </div>
+            <div className="text-center md:text-left">
+              <div className="text-3xl md:text-[44px] font-display font-bold text-white mb-1">99.9%</div>
+              <div className="text-white/70 text-[14px] font-medium uppercase tracking-wider">Disponibilité réseau</div>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Responsive adjustments for mobile */}
-      <style jsx>{`
-        @media (max-width: 768px) {
-          section {
-            padding-top: 120px !important;
-            padding-bottom: 60px !important;
-          }
-          h1 {
-            font-size: 32px !important;
-            margin-bottom: 30px !important;
-          }
-          p {
-            font-size: 15px !important;
-          }
-        }
-      `}</style>
+      <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-white via-white/40 to-transparent" />
     </section>
   );
 };
 
-export default HeroSection;
+export default Hero;

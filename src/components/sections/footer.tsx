@@ -1,97 +1,103 @@
 import React from 'react';
+import Image from 'next/image';
+import { Mail, Phone, MapPin, Linkedin, Facebook, Twitter } from 'lucide-react';
 
 const Footer = () => {
-  const footerLinks = [
-    {
-      title: 'OFFRES',
-      items: [
-        { name: 'Téléphonie Fixe VoiP - SIP', href: '#' },
-        { name: 'Hébérgée', href: '#' },
-        { name: 'Unifiée', href: '#' },
-        { name: 'Internet xDSL', href: '#' },
-        { name: 'Fibre', href: '#' },
-        { name: 'VPN', href: '#' },
-        { name: 'Équipements PBX - Standard', href: '#' },
-        { name: 'Santé', href: '#' },
-        { name: 'Centre d\'appel', href: '#' },
-        { name: 'Sécurité', href: '#' },
-        { name: 'Mobile', href: '#' },
-      ],
-    },
-    {
-      title: 'SOLUTIONS',
-      items: [
-        { name: 'Fibre', href: '#' },
-        { name: 'WiFi', href: '#' },
-        { name: 'Studio musical', href: '#' },
-        { name: 'Supervision', href: '#' },
-      ],
-    },
-    {
-      title: 'T-LINK',
-      items: [
-        { name: 'La société', href: '#' },
-        { name: 'Nos partenaires', href: '#' },
-        { name: 'Engagements et valeurs', href: '#' },
-        { name: 'Audit', href: '#' },
-        { name: 'Relation Clients', href: '#' },
-        { name: 'Formation', href: '#' },
-        { name: 'Support', href: '#' },
-        { name: 'Contactez-nous', href: '#' },
-      ],
-    },
-  ];
+  const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#ffffff] pt-[80px] pb-[30px] border-t border-[#e5e5e5]">
-      <div className="container mx-auto px-[15px] max-w-[1170px]">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-[30px] mb-[60px]">
-          {/* Logo & About Column */}
-          <div className="flex flex-col">
-            <div className="mb-[25px]">
-              <img
-                src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-tlinkoperateur-com/assets/images/tlink-network-operateur-2.png"
+    <footer className="w-full bg-[#1a1a1a] text-[#888888] font-body text-[14px]">
+      {/* Main Footer Content */}
+      <div className="container mx-auto max-w-[1170px] px-[15px] pt-[60px] pb-[40px]">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[30px]">
+          
+          {/* Company Identity */}
+          <div className="flex flex-col space-y-[20px]">
+            <div className="mb-[10px]">
+              <Image 
+                src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-tlinkoperateur-com/assets/images/tlink-network-operateur-blanc-1.png"
                 alt="T-Link Network Opérateur"
-                width={135}
-                height={38}
-                className="object-contain"
+                width={150}
+                height={42}
+                className="h-auto"
               />
             </div>
-            <p className="text-[#999999] text-[14px] leading-[24px]">
-              T-LINK est un opérateur télécom de proximité dédié au monde professionnel. Nous accompagnons les entreprises dans leur transformation digitale avec agilité et expertise.
+            <p className="leading-[1.6]">
+              T-LINK network est un opérateur télécom de proximité dédié au monde professionnel. Nous accompagnons les entreprises dans la transformation digitale de leur téléphonie.
             </p>
+            <div className="flex gap-[15px]">
+              <a href="#" className="hover:text-primary transition-colors">
+                <Linkedin size={20} />
+              </a>
+              <a href="#" className="hover:text-primary transition-colors">
+                <Facebook size={20} />
+              </a>
+              <a href="#" className="hover:text-primary transition-colors">
+                <Twitter size={20} />
+              </a>
+            </div>
           </div>
 
-          {/* Links Columns */}
-          {footerLinks.map((section, idx) => (
-            <div key={idx} className="flex flex-col">
-              <h4 className="text-[#4a4a4a] text-[13px] font-bold uppercase tracking-[1px] mb-[25px]">
-                {section.title}
-              </h4>
-              <ul className="space-y-[10px]">
-                {section.items.map((link, linkIdx) => (
-                  <li key={linkIdx}>
-                    <a
-                      href={link.href}
-                      className="text-[#999999] text-[13px] hover:text-[#0088cc] transition-colors duration-200"
-                    >
-                      {link.name}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+          {/* Quick Links */}
+          <div>
+            <h4 className="font-display font-bold text-white text-[16px] uppercase tracking-wider mb-[25px] relative pb-[15px] after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-[30px] after:height-[2px] after:bg-primary">
+              Nos Solutions
+            </h4>
+            <ul className="space-y-[12px]">
+              <li><a href="/sip_voip.php" className="hover:text-primary transition-colors">Téléphonie Fixe VoIP</a></li>
+              <li><a href="/net_fibre.php" className="hover:text-primary transition-colors">Fibre Optique</a></li>
+              <li><a href="/mobile.php" className="hover:text-primary transition-colors">Solutions Mobiles</a></li>
+              <li><a href="/securite.php" className="hover:text-primary transition-colors">Sécurité Réseaux</a></li>
+              <li><a href="/solution_wifi.php" className="hover:text-primary transition-colors">WiFi Professionnel</a></li>
+            </ul>
+          </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-[30px] border-t border-[#f0f0f0] flex flex-col md:flex-row justify-between items-center gap-[15px]">
-          <p className="text-[#999999] text-[12px]">
-            © {new Date().getFullYear()} T-LINK NETWORK OPÉRATEUR. Tous droits réservés.
+          {/* Support Links */}
+          <div>
+            <h4 className="font-display font-bold text-white text-[16px] uppercase tracking-wider mb-[25px] relative pb-[15px] after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-[30px] after:height-[2px] after:bg-primary">
+              Assistance
+            </h4>
+            <ul className="space-y-[12px]">
+              <li><a href="/contact.php" className="hover:text-primary transition-colors">Contactez-nous</a></li>
+              <li><a href="https://support.tlinkoperateur.com/support/" className="hover:text-primary transition-colors">Support Technique</a></li>
+              <li><a href="/audit.php" className="hover:text-primary transition-colors">Demander un Audit</a></li>
+              <li><a href="/societe.php" className="hover:text-primary transition-colors">À propos de T-Link</a></li>
+              <li><a href="/formations.php" className="hover:text-primary transition-colors">Formations</a></li>
+            </ul>
+          </div>
+
+          {/* Contact Info */}
+          <div className="flex flex-col space-y-[15px]">
+            <h4 className="font-display font-bold text-white text-[16px] uppercase tracking-wider mb-[25px] relative pb-[15px] after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-[30px] after:height-[2px] after:bg-primary">
+              Contact
+            </h4>
+            <div className="flex items-start gap-[12px]">
+              <MapPin size={18} className="text-primary mt-[3px] shrink-0" />
+              <span>Immeuble le Rhône<br />40 quai Charles de Gaulle<br />69006 Lyon - France</span>
+            </div>
+            <div className="flex items-center gap-[12px]">
+              <Phone size={18} className="text-primary shrink-0" />
+              <a href="tel:0482531000" className="hover:text-white transition-colors">04 82 53 10 00</a>
+            </div>
+            <div className="flex items-center gap-[12px]">
+              <Mail size={18} className="text-primary shrink-0" />
+              <a href="mailto:contact@tlink-network.com" className="hover:text-white transition-colors">contact@tlink-network.com</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      {/* Bottom Bar */}
+      <div className="border-t border-[#333333] py-[25px]">
+        <div className="container mx-auto max-w-[1170px] px-[15px] flex flex-col md:flex-row justify-between items-center gap-[15px]">
+          <p className="mb-0 text-[13px]">
+            &copy; {currentYear} T-Link Network Opérateur. Tous droits réservés.
           </p>
-          <div className="flex gap-[20px]">
-            <a href="#" className="text-[#999999] text-[12px] hover:text-[#0088cc]">Mentions Légales</a>
-            <a href="#" className="text-[#999999] text-[12px] hover:text-[#0088cc]">Politique de Confidentialité</a>
+          <div className="flex gap-[20px] text-[13px]">
+            <a href="#" className="hover:text-white transition-colors">Mentions Légales</a>
+            <a href="#" className="hover:text-white transition-colors">Politique de Confidentialité</a>
+            <a href="#" className="hover:text-white transition-colors">Cookies</a>
           </div>
         </div>
       </div>

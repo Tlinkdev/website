@@ -87,10 +87,10 @@ const App = () => (
           
           {/* Other pages */}
             <Route path="/audit" element={<Audit />} />
-              <Route path="/relation-clients" element={<RelationClient />} />
-              <Route path="/t-link" element={<PlaceholderPage />} />
-              <Route path="/t-link/societe" element={<Societe />} />
-              <Route path="/t-link/partenaires" element={<PlaceholderPage />} />
+            <Route path="/relation-clients" element={<RelationClient />} />
+            <Route path="/t-link" element={<PlaceholderPage />} />
+            <Route path="/t-link/societe" element={<Societe />} />
+          <Route path="/t-link/partenaires" element={<PlaceholderPage />} />
           <Route path="/t-link/engagements" element={<PlaceholderPage />} />
           <Route path="/formation" element={<Formation />} />
           <Route path="/support" element={<PlaceholderPage />} />

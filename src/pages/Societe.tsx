@@ -1,23 +1,18 @@
 import React from 'react';
-import Header from "@/components/sections/header";
-import HeroSection from "@/components/sections/hero";
-import ExpertiseIcons from "@/components/sections/expertise-icons";
-import RegionalPresence from "@/components/sections/regional-presence";
-import StrengthsGrid from "@/components/sections/strengths-grid";
-import Footer from "@/components/sections/footer";
+import { Layout } from "@/components/layout/Layout";
+import HeroSociete from "@/components/sections/hero-societe";
+import SavoirFaire from "@/components/sections/savoir-faire";
+import OperateurLyon from "@/components/sections/operateur-lyon";
+import NosForcesSection from "@/components/sections/nos-forces";
 
 const Societe = () => {
   return (
-    <div className="min-h-screen bg-white">
-      <Header />
-      <main>
-        <HeroSection />
-        <ExpertiseIcons />
-        <RegionalPresence />
-        <StrengthsGrid />
-      </main>
-      <Footer />
-    </div>
+    <Layout>
+      <HeroSociete />
+      <SavoirFaire />
+      <OperateurLyon />
+      <NosForcesSection />
+    </Layout>
   );
 };
 
