@@ -32,14 +32,6 @@ const TechnicalExpertise = () => {
       description: "Depuis notre création, la qualité de l'expérience de connexion est au cœur de notre développement. Nos équipes innovent sans cesse pour anticiper vos besoins.",
       icon: <Cpu className="h-6 w-6 text-[#2dd4bf]" />,
       className: "md:col-span-2 md:row-span-2 bg-gradient-to-br from-[#1e293b] to-[#0f172a] border-white/10 shadow-2xl",
-      customContent: (
-        <div className="absolute inset-0 opacity-40 group-hover:opacity-60 transition-opacity">
-          <React.Suspense fallback={<div className="h-full w-full bg-[#1e293b]" />}>
-            <Globe3D className="h-full w-full" />
-          </React.Suspense>
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-transparent to-transparent" />
-        </div>
-      )
     },
     {
       title: "Performance Réseau",

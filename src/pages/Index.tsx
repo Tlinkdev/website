@@ -15,33 +15,15 @@ const Index = () => {
   return (
     <Layout>
       <Hero />
-      <ScrollReveal>
-        <AboutDedicated />
-      </ScrollReveal>
-      <ScrollReveal>
-        <SolutionsOverview />
-      </ScrollReveal>
-      <ScrollReveal>
-        <TechnicalExpertise />
-      </ScrollReveal>
-      <ScrollReveal>
-        <CustomizableOffers />
-      </ScrollReveal>
-      <ScrollReveal>
-        <ServicesCarousel />
-      </ScrollReveal>
-      <ScrollReveal>
-        <ManagementIdentity />
-      </ScrollReveal>
-      <ScrollReveal>
-        <InternetEvolution />
-      </ScrollReveal>
-      <ScrollReveal>
-        <TrustLogos />
-      </ScrollReveal>
-      <ScrollReveal>
-        <BlueCtaInfrastructure />
-      </ScrollReveal>
+      <AboutDedicated />
+      <SolutionsOverview />
+      <TechnicalExpertise />
+      <CustomizableOffers />
+      <ServicesCarousel />
+      <ManagementIdentity />
+      <InternetEvolution />
+      <TrustLogos />
+      <BlueCtaInfrastructure />
     </Layout>
   );
 };
