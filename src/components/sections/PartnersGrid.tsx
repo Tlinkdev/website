@@ -1,14 +1,16 @@
-import React from 'react';
+import React, { useState, useMemo } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { motion, AnimatePresence, useMotionValue, useTransform, useSpring } from 'framer-motion';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 const partnersData = [
-    {
-      name: 'Cisco Meraki',
-      src: '/partners/meraki.svg',
-      category: 'Réseau & Sécurité',
-      description: 'Leader mondial des solutions de réseau gérées dans le cloud.'
-    },
+  {
+    name: 'Cisco Meraki',
+    src: '/partners/meraki.svg',
+    category: 'Réseau & Sécurité',
+    description: 'Leader mondial des solutions de réseau gérées dans le cloud.'
+  },
   {
     name: 'Ruckus',
     src: '/partners/ruckus.svg',
@@ -77,91 +79,179 @@ const partnersData = [
   },
 ];
 
+const PartnerCard = ({ partner, index }: { partner: any; index: number }) => {
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+
+  const mouseXSpring = useSpring(x);
+  const mouseYSpring = useSpring(y);
+
+  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["10deg", "-10deg"]);
+  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-10deg", "10deg"]);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const width = rect.width;
+    const height = rect.height;
+    const mouseX = e.clientX - rect.left;
+    const mouseY = e.clientY - rect.top;
+    const xPct = mouseX / width - 0.5;
+    const yPct = mouseY / height - 0.5;
+    x.set(xPct);
+    y.set(yPct);
+  };
+
+  const handleMouseLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
+
+  return (
+    <motion.div
+      layout
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.9 }}
+      transition={{ duration: 0.5, delay: index * 0.1 }}
+      viewport={{ once: true }}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{
+        rotateY,
+        rotateX,
+        transformStyle: "preserve-3d",
+      }}
+      className="group relative h-full"
+    >
+      {/* Animated Gradient Border */}
+      <div className="absolute -inset-[1px] bg-gradient-to-r from-blue-500 via-cyan-400 to-indigo-500 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-[2px]" />
+      
+      <div className="relative h-full bg-white/80 backdrop-blur-xl rounded-3xl p-8 border border-white/20 shadow-xl flex flex-col items-center text-center overflow-hidden">
+        {/* Background Highlight */}
+        <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-white/40 to-transparent pointer-events-none" />
+        
+        <div 
+          style={{ transform: "translateZ(50px)" }}
+          className="h-24 w-full flex items-center justify-center mb-6 transition-all duration-500 p-2 bg-white/50 rounded-2xl border border-white/50 shadow-sm overflow-hidden"
+        >
+          <img
+            src={partner.src}
+            alt={partner.name}
+            className="max-h-[80%] max-w-[80%] object-contain transition-all duration-700 grayscale group-hover:grayscale-0 group-hover:scale-110"
+            loading="lazy"
+            onError={(e) => {
+              const target = e.target as HTMLImageElement;
+              target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(partner.name)}&background=f1f5f9&color=2563eb&bold=true&size=200`;
+            }}
+          />
+        </div>
+        
+        <div className="mt-auto relative z-10" style={{ transform: "translateZ(30px)" }}>
+          <span className="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-[10px] font-bold uppercase tracking-wider mb-3 border border-blue-100/50">
+            {partner.category}
+          </span>
+          <h3 className="text-lg font-bold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">{partner.name}</h3>
+          <p className="text-slate-500 text-sm leading-relaxed mb-4">
+            {partner.description}
+          </p>
+          <div className="w-8 h-1 bg-gradient-to-r from-blue-600 to-cyan-400 mx-auto rounded-full scale-x-0 group-hover:scale-x-100 transition-transform duration-500" />
+        </div>
+      </div>
+    </motion.div>
+  );
+};
+
 const PartnersGrid = () => {
+  const [activeTab, setActiveTab] = useState('Tous');
+
+  const categories = useMemo(() => {
+    const cats = ['Tous', ...new Set(partnersData.map(p => p.category))];
+    return cats;
+  }, []);
+
+  const filteredPartners = useMemo(() => {
+    if (activeTab === 'Tous') return partnersData;
+    return partnersData.filter(p => p.category === activeTab);
+  }, [activeTab]);
+
   return (
     <section className="bg-slate-50 py-24 lg:py-32 relative overflow-hidden">
       {/* Background decoration */}
-      <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-[#0f172a] to-transparent" />
+      <div className="absolute top-0 left-0 w-full h-64 bg-gradient-to-b from-[#0f172a] to-transparent opacity-10" />
+      <div className="absolute -top-24 -right-24 w-96 h-96 bg-blue-500/5 blur-[120px] rounded-full" />
+      <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-cyan-500/5 blur-[120px] rounded-full" />
       
       <div className="container relative z-10 mx-auto px-4">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-          <div className="max-w-2xl">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4 tracking-tight">
-              Nos partenaires <span className="text-[#2563eb]">technologiques</span>
+        <div className="flex flex-col items-center text-center mb-16 space-y-4">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6 tracking-tight">
+              Nos partenaires <span className="bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">technologiques</span>
             </h2>
-            <p className="text-slate-600 leading-relaxed">
-              Nous sélectionnons nos partenaires pour leur fiabilité, leur capacité d'innovation et leur engagement envers l'excellence opérationnelle.
+            <p className="text-slate-600 leading-relaxed max-w-2xl mx-auto text-lg">
+              Une sélection rigoureuse d'experts mondiaux pour garantir l'excellence et l'innovation de vos infrastructures numériques.
             </p>
-          </div>
-          <div className="flex gap-2">
-            <div className="h-1 w-12 bg-[#2563eb] rounded-full" />
-            <div className="h-1 w-4 bg-[#2dd4bf] rounded-full" />
-          </div>
+          </motion.div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {partnersData.map((partner, index) => (
-            <div 
-              key={index} 
-              className="group relative bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all duration-500 border border-slate-100 flex flex-col items-center text-center"
-            >
-                  <div className="h-24 w-full flex items-center justify-center mb-6 transition-transform duration-500 group-hover:scale-110 p-2 bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
-                    <img
-                      src={partner.src}
-                      alt={partner.name}
-                      className="max-h-[80%] max-w-[80%] object-contain"
-                      loading="lazy"
-                      onError={(e) => {
-                        const target = e.target as HTMLImageElement;
-                        if (target.src.includes('clearbit')) {
-                          // Try Google favicon service as secondary fallback
-                          const domain = partner.src.split('logo.clearbit.com/')[1]?.split('?')[0] || 'google.com';
-                          target.src = `https://www.google.com/s2/favicons?domain=${domain}&sz=128`;
-                        } else if (target.src.includes('favicons')) {
-                          // Final fallback to UI Avatars
-                          target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(partner.name)}&background=f1f5f9&color=2563eb&bold=true&size=200`;
-                        }
-                      }}
-                    />
-                  </div>
-              
-              <div className="mt-auto">
-                <span className="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-[10px] font-bold uppercase tracking-wider mb-3">
-                  {partner.category}
-                </span>
-                <h3 className="text-lg font-bold text-slate-900 mb-2">{partner.name}</h3>
-                <p className="text-slate-500 text-sm leading-relaxed mb-4">
-                  {partner.description}
-                </p>
-                <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <div className="w-8 h-1 bg-[#2563eb] mx-auto rounded-full" />
-                </div>
-              </div>
-            </div>
-          ))}
+        <div className="mb-12 flex justify-center">
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full max-w-4xl">
+            <TabsList className="flex flex-wrap h-auto bg-white/50 backdrop-blur-md p-1 rounded-2xl border border-slate-200 shadow-sm justify-center">
+              {categories.map((cat) => (
+                <TabsTrigger
+                  key={cat}
+                  value={cat}
+                  className="px-6 py-2.5 rounded-xl data-[state=active]:bg-blue-600 data-[state=active]:text-white transition-all duration-300 text-sm font-medium"
+                >
+                  {cat}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
         </div>
+
+        <motion.div 
+          layout
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"
+        >
+          <AnimatePresence mode="popLayout">
+            {filteredPartners.map((partner, index) => (
+              <PartnerCard key={partner.name} partner={partner} index={index} />
+            ))}
+          </AnimatePresence>
+        </motion.div>
 
         {/* Call to action section */}
-        <div className="mt-24 p-8 md:p-12 rounded-[2.5rem] bg-gradient-to-br from-[#2563eb] to-[#1e40af] overflow-hidden relative group">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 blur-3xl rounded-full translate-x-1/2 -translate-y-1/2" />
-          <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
-            <div className="text-center md:text-left max-w-xl">
-              <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
-                Envie de devenir partenaire ou d'en savoir plus sur nos solutions ?
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          className="mt-24 p-8 md:p-16 rounded-[3rem] bg-gradient-to-br from-[#0f172a] via-[#1e293b] to-[#0f172a] overflow-hidden relative group border border-slate-800 shadow-2xl"
+        >
+          <div className="absolute top-0 right-0 w-96 h-96 bg-blue-600/20 blur-[100px] rounded-full translate-x-1/2 -translate-y-1/2 group-hover:bg-blue-600/30 transition-colors duration-700" />
+          <div className="absolute bottom-0 left-0 w-96 h-96 bg-cyan-600/10 blur-[100px] rounded-full -translate-x-1/2 translate-y-1/2 group-hover:bg-cyan-600/20 transition-colors duration-700" />
+          
+          <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-12">
+            <div className="text-center md:text-left max-w-2xl">
+              <h3 className="text-3xl md:text-4xl font-bold text-white mb-6">
+                Prêt à transformer votre infrastructure ?
               </h3>
-              <p className="text-blue-100">
-                Nos experts sont à votre disposition pour vous accompagner dans le choix des meilleures technologies pour votre entreprise.
+              <p className="text-slate-300 text-lg leading-relaxed">
+                Nos experts sont à votre disposition pour vous accompagner dans le choix et l'intégration des meilleures technologies pour votre entreprise.
               </p>
             </div>
             <Link 
               to="/contact?subject=Devenir%20partenaire" 
-              className="inline-flex items-center gap-2 px-8 py-4 bg-white text-[#2563eb] font-bold rounded-2xl hover:bg-blue-50 transition-all shadow-lg hover:shadow-xl group-hover:scale-105 active:scale-95"
+              className="inline-flex items-center gap-3 px-10 py-5 bg-blue-600 text-white font-bold rounded-2xl hover:bg-blue-500 transition-all shadow-lg hover:shadow-blue-500/25 group-hover:scale-105 active:scale-95 whitespace-nowrap"
             >
-              Nous contacter
-              <ExternalLink className="w-4 h-4" />
+              Démarrer un projet
+              <ExternalLink className="w-5 h-5" />
             </Link>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
