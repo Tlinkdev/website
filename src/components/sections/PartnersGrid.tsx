@@ -24,60 +24,60 @@ const partnersData = [
     category: 'Réseau & Connectivité',
     description: 'Pionnier des solutions Wi-Fi sans contrôleur gérées par le cloud.'
   },
-  {
-    name: 'Ascom',
-    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/document-uploads/ascom-1766588014561.png',
-    category: 'Communications',
-    description: 'Solutions de communication mobile et de flux de travail.'
-  },
-  {
-    name: 'Google Cloud',
-    src: '/partners/google.svg',
-    category: 'Cloud & Sécurité',
-    description: 'Solutions cloud et outils de collaboration pour entreprises.'
-  },
-  {
-    name: 'Yealink',
-    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/document-uploads/PARTENAIRE-5-1766588014609.jpg',
-    category: 'Communications',
-    description: 'Fournisseur mondial de solutions de terminal de communication unifiée.'
-  },
-  {
-    name: 'Fortinet',
-    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/document-uploads/image-1766588478658.png',
-    category: 'Cloud & Sécurité',
-    description: 'Solutions de cybersécurité larges, intégrées et automatisées.'
-  },
-  {
-    name: 'Samsung',
-    src: '/partners/samsung.svg',
-    category: 'Communications',
-    description: 'Leader technologique en terminaux mobiles et affichage.'
-  },
-  {
-    name: 'Mitel',
-    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/document-uploads/mitel-1766588014568.png',
-    category: 'Communications',
-    description: 'Expert en communications d\'entreprise et collaboration.'
-  },
-  {
-    name: 'Alcatel-Lucent',
-    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/document-uploads/alcatel-lucent-1766588014726.jpg',
-    category: 'Réseau & Connectivité',
-    description: 'Solutions de réseau et de communication pour entreprises.'
-  },
-  {
-    name: 'Kosc Telecom',
-    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/document-uploads/kosc-1766588014548.png',
-    category: 'Réseau & Connectivité',
-    description: 'Réseau de connectivity très haut débit pour entreprises.'
-  },
-  {
-    name: 'OVHcloud',
-    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/document-uploads/OVH-1766588014616.png',
-    category: 'Cloud & Sécurité',
-    description: 'Leader européen du cloud et des infrastructures internet.'
-  },
+    {
+      name: 'Ascom',
+      src: '/partners/ascom.png',
+      category: 'Communications',
+      description: 'Solutions de communication mobile et de flux de travail.'
+    },
+    {
+      name: 'Google Cloud',
+      src: '/partners/google.svg',
+      category: 'Cloud & Sécurité',
+      description: 'Solutions cloud et outils de collaboration pour entreprises.'
+    },
+    {
+      name: 'Yealink',
+      src: '/partners/yealink.jpg',
+      category: 'Communications',
+      description: 'Fournisseur mondial de solutions de terminal de communication unifiée.'
+    },
+    {
+      name: 'Fortinet',
+      src: '/partners/fortinet.png',
+      category: 'Cloud & Sécurité',
+      description: 'Solutions de cybersécurité larges, intégrées et automatisées.'
+    },
+    {
+      name: 'Samsung',
+      src: '/partners/samsung.svg',
+      category: 'Communications',
+      description: 'Leader technologique en terminaux mobiles et affichage.'
+    },
+    {
+      name: 'Mitel',
+      src: '/partners/mitel.png',
+      category: 'Communications',
+      description: 'Expert en communications d\'entreprise et collaboration.'
+    },
+    {
+      name: 'Alcatel-Lucent',
+      src: '/partners/alcatel.jpg',
+      category: 'Réseau & Connectivité',
+      description: 'Solutions de réseau et de communication pour entreprises.'
+    },
+    {
+      name: 'Kosc Telecom',
+      src: '/partners/kosc.png',
+      category: 'Réseau & Connectivité',
+      description: 'Réseau de connectivity très haut débit pour entreprises.'
+    },
+    {
+      name: 'OVHcloud',
+      src: '/partners/ovh.png',
+      category: 'Cloud & Sécurité',
+      description: 'Leader européen du cloud et des infrastructures internet.'
+    },
 ];
 
 const PartnerCardSkeleton = () => (
