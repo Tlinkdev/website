@@ -1,5 +1,6 @@
 import React from 'react';
 import { Rocket, Settings, Handshake, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const NosForcesSection = () => {
   const forces = [
@@ -56,10 +57,13 @@ const NosForcesSection = () => {
             </p>
           </div>
           <div className="hidden lg:block">
-            <button className="group flex items-center gap-2 bg-white/10 hover:bg-white text-white hover:text-slate-900 px-8 py-4 rounded-full transition-all duration-300 font-semibold border border-white/20 hover:border-white">
+            <Link 
+              to="/solutions"
+              className="group flex items-center gap-2 bg-white/10 hover:bg-white text-white hover:text-slate-900 px-8 py-4 rounded-full transition-all duration-300 font-semibold border border-white/20 hover:border-white"
+            >
               Découvrir nos solutions
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </button>
+            </Link>
           </div>
         </div>
 
@@ -86,13 +90,6 @@ const NosForcesSection = () => {
                 <p className="text-slate-400 leading-relaxed font-sans text-base">
                   {force.description}
                 </p>
-              </div>
-
-              <div className="mt-8 pt-6 border-t border-white/10">
-                <div className="flex items-center gap-2 text-white/40 text-sm font-medium group-hover:text-white transition-colors">
-                  En savoir plus
-                  <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
-                </div>
               </div>
 
               {/* Hover highlight border */}
