@@ -6,29 +6,25 @@ const engagementsData = [
     title: "SENS DU CLIENT",
     subtitle: "Notre Priorité Absolue",
     description: "Mettre le service au client au cœur de l’entreprise, c’est avoir le souci de le servir et d’être à l’écoute de ses besoins. La satisfaction du client est l’objectif premier, chaque client doit être unique.",
-    icon: <Users className="h-6 w-6 text-[#2563EB]" />,
-    image: "/engagements/ev201.png"
+    icon: <Users className="h-8 w-8 text-[#2563EB]" />,
   },
   {
     title: "INNOVATIONS",
     subtitle: "Défis Technologiques",
     description: "Nous associons étroitement nos fournisseurs et nos prestataires aux défis technologiques de l’avenir dans une optique de compétitivité et d’évolution. Etre précurseur ne peut être qu’un atout.",
-    icon: <Lightbulb className="h-6 w-6 text-[#2563EB]" />,
-    image: "/engagements/ev202.png"
+    icon: <Lightbulb className="h-8 w-8 text-[#2563EB]" />,
   },
   {
     title: "PROXIMITÉ",
     subtitle: "Opérateur Made In Lyon",
     description: "Un opérateur lyonnais avec une influence locale et un réseau national qui centralise le service pour être toujours plus proche de vous.",
-    icon: <MapPin className="h-6 w-6 text-[#2563EB]" />,
-    image: "/engagements/ev203.png"
+    icon: <MapPin className="h-8 w-8 text-[#2563EB]" />,
   },
   {
     title: "ENGAGEMENT",
     subtitle: "Performance & Excellence",
     description: "Viser l’excellence et la performance, s'engager à déployer un esprit collectif de conquête, à permettre à chacun de développer son potentiel dans l’entreprise.",
-    icon: <Target className="h-6 w-6 text-[#2563EB]" />,
-    image: "/engagements/ev204.png"
+    icon: <Target className="h-8 w-8 text-[#2563EB]" />,
   }
 ];
 
@@ -51,46 +47,29 @@ const EngagementsList = () => {
           </p>
         </div>
 
-        <div className="space-y-24">
-          {engagementsData.map((item, index) => (
+        <div className="grid md:grid-cols-2 gap-12">
+          {engagementsData.map((item) => (
             <div 
               key={item.title} 
-              className={`flex flex-col ${index % 2 === 1 ? 'lg:flex-row-reverse' : 'lg:flex-row'} gap-16 items-center`}
+              className="group bg-slate-50 rounded-[2.5rem] p-10 border border-slate-100 hover:bg-white hover:shadow-2xl transition-all duration-500"
             >
-              {/* Image Side */}
-              <div className="w-full lg:w-1/2">
-                <div className="relative group">
-                  <div className="absolute -inset-1 bg-gradient-to-r from-[#2DD4BF] to-[#2563EB] rounded-[2.5rem] blur opacity-20 group-hover:opacity-40 transition duration-1000"></div>
-                  <div className="relative h-[400px] rounded-[2.5rem] overflow-hidden border border-slate-100 shadow-2xl bg-slate-50 flex items-center justify-center p-12">
-                    <img 
-                      src={item.image} 
-                      alt={item.title} 
-                      className="max-w-full max-h-full object-contain transition-transform duration-700 group-hover:scale-110" 
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/10 to-transparent" />
-                  </div>
-                </div>
-              </div>
-
-              {/* Content Side */}
-              <div className="w-full lg:w-1/2">
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center shadow-inner border border-blue-100">
+              <div className="flex flex-col h-full">
+                <div className="w-20 h-20 bg-blue-50 rounded-3xl flex items-center justify-center shadow-inner border border-blue-100 mb-8 group-hover:bg-[#2563EB] group-hover:text-white transition-all duration-500">
+                  <div className="group-hover:scale-110 transition-transform duration-500">
                     {item.icon}
-                  </div>
-                  <div>
-                    <h3 className="text-3xl font-display font-bold text-slate-900">{item.title}</h3>
-                    <p className="text-[#2DD4BF] font-bold text-sm tracking-widest uppercase">{item.subtitle}</p>
                   </div>
                 </div>
                 
-                <p className="text-slate-600 text-lg mb-8 leading-relaxed">
+                <h3 className="text-2xl font-display font-bold text-slate-900 mb-2 uppercase tracking-tight">{item.title}</h3>
+                <p className="text-[#2DD4BF] font-bold text-xs tracking-[0.2em] uppercase mb-6">{item.subtitle}</p>
+                
+                <p className="text-slate-600 leading-relaxed mb-8 flex-grow">
                   {item.description}
                 </p>
 
-                <div className="flex items-center gap-2 text-[#2563EB] font-bold text-sm tracking-wide uppercase">
-                  <CheckCircle2 className="h-5 w-5" />
-                  Engagement T-Link Garanti
+                <div className="flex items-center gap-2 text-[#2563EB] font-bold text-xs tracking-widest uppercase">
+                  <CheckCircle2 className="h-5 w-5 text-[#2DD4BF]" />
+                  Engagement Garanti
                 </div>
               </div>
             </div>

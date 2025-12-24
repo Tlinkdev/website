@@ -6,29 +6,25 @@ const valeurs = [
     title: "LA CONSIDÉRATION",
     subtitle: "Pilier Relationnel",
     description: "C’est un pilier fondateur de notre approche relationnelle, tant commerciale que technique. Nous pensons que chaque collaborateur a la possibilité d’être acteur de progrès et de changement.",
-    icon: <Heart className="h-6 w-6 text-[#2DD4BF]" />,
-    image: "/engagements/ev205.png"
+    icon: <Heart className="h-8 w-8 text-[#2DD4BF]" />,
   },
   {
     title: "L’OUVERTURE",
     subtitle: "Créativité & Talents",
     description: "Nous sommes ouverts à la créativité, à l’initiative et aux jeunes talents. Nous acceptons la diversité des parcours pour favoriser l'innovation et l'adaptabilité.",
-    icon: <Unlock className="h-6 w-6 text-[#2DD4BF]" />,
-    image: "/engagements/ev206.png"
+    icon: <Unlock className="h-8 w-8 text-[#2DD4BF]" />,
   },
   {
     title: "LA SIMPLICITÉ",
     description: "Une organisation accessible et moins complexe, au bénéfice de la fluidité et de la transparence des échanges au quotidien.",
     subtitle: "Échanges Fluides",
-    icon: <Minimize className="h-6 w-6 text-[#2DD4BF]" />,
-    image: "/engagements/ev207.png"
+    icon: <Minimize className="h-8 w-8 text-[#2DD4BF]" />,
   },
   {
     title: "LA TRANSPARENCE",
     subtitle: "Relation de Confiance",
     description: "La sincérité et la lisibilité sont des prérequis. Nous sommes transparents dans la conduite et le suivi de nos actions auprès de nos clients et collaborateurs.",
-    icon: <Eye className="h-6 w-6 text-[#2DD4BF]" />,
-    image: "/engagements/ev208.png"
+    icon: <Eye className="h-8 w-8 text-[#2DD4BF]" />,
   }
 ];
 
@@ -60,18 +56,15 @@ const ValeursList = () => {
         </div>
 
         <div className="grid md:grid-cols-2 gap-8">
-          {valeurs.map((valeur, index) => (
+          {valeurs.map((valeur) => (
             <div 
               key={valeur.title}
-              className="group bg-white rounded-[2.5rem] p-8 md:p-12 border border-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all duration-500"
+              className="group bg-white rounded-[2.5rem] p-10 md:p-12 border border-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all duration-500"
             >
               <div className="flex flex-col h-full">
-                <div className="flex items-center justify-between mb-8">
-                  <div className="w-16 h-16 bg-teal-50 rounded-2xl flex items-center justify-center border border-teal-100 group-hover:bg-[#2DD4BF] group-hover:text-white transition-colors duration-500">
+                <div className="w-20 h-20 bg-teal-50 rounded-3xl flex items-center justify-center border border-teal-100 group-hover:bg-[#2DD4BF] group-hover:text-white transition-all duration-500 mb-8">
+                  <div className="group-hover:scale-110 transition-transform duration-500">
                     {valeur.icon}
-                  </div>
-                  <div className="w-24 h-24 opacity-20 grayscale group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700">
-                    <img src={valeur.image} alt="" className="w-full h-full object-contain" />
                   </div>
                 </div>
 
@@ -81,7 +74,7 @@ const ValeursList = () => {
                 <p className="text-[#2DD4BF] font-bold text-xs tracking-[0.2em] uppercase mb-6">
                   {valeur.subtitle}
                 </p>
-                <p className="text-slate-600 leading-relaxed mb-6 flex-grow">
+                <p className="text-slate-600 leading-relaxed mb-8 flex-grow">
                   {valeur.description}
                 </p>
                 
