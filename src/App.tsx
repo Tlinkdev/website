@@ -19,6 +19,7 @@ import Xdsl from "./pages/Xdsl";
 import Fibre from "./pages/Fibre";
 import SolutionFibre from "./pages/SolutionFibre";
 import SolutionWifi from "./pages/SolutionWifi";
+import SolutionStudio from "./pages/SolutionStudio";
 import Solutions from "./pages/Solutions";
 import Vpn from "./pages/Vpn";
 import PbxStandard from "./pages/PbxStandard";
@@ -77,8 +78,8 @@ const App = () => (
               {/* Solutions */}
               <Route path="/solutions" element={<Solutions />} />
               <Route path="/solutions/fibre" element={<SolutionFibre />} />
-              <Route path="/solutions/wifi" element={<SolutionWifi />} />
-            <Route path="/solutions/studio-musical" element={<PlaceholderPage />} />
+                <Route path="/solutions/wifi" element={<SolutionWifi />} />
+                <Route path="/solutions/studio-musical" element={<SolutionStudio />} />
           <Route path="/solutions/supervision" element={<PlaceholderPage />} />
           
           {/* Other pages */}
