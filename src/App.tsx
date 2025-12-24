@@ -47,10 +47,9 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-        <BrowserRouter>
-          <ScrollToTop />
-          <Routes>
-
+      <BrowserRouter>
+        <ScrollToTop />
+        <Routes>
           <Route path="/" element={<Index />} />
           
           {/* Offres */}
@@ -84,17 +83,17 @@ const App = () => (
           <Route path="/t-link/societe" element={<PlaceholderPage />} />
           <Route path="/t-link/partenaires" element={<PlaceholderPage />} />
           <Route path="/t-link/engagements" element={<PlaceholderPage />} />
-            <Route path="/formation" element={<Formation />} />
-            <Route path="/support" element={<PlaceholderPage />} />
-
+          <Route path="/formation" element={<Formation />} />
+          <Route path="/support" element={<PlaceholderPage />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/mentions-legales" element={<MentionsLegales />} />
+          <Route path="/politique-confidentialite" element={<PolitiqueConfidentialite />} />
+          
+          {/* Admin */}
           <Route path="/admin" element={<Navigate to="/admin/login" replace />} />
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
 
-            <Route path="/mentions-legales" element={<MentionsLegales />} />
-            <Route path="/politique-confidentialite" element={<PolitiqueConfidentialite />} />
-          
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
