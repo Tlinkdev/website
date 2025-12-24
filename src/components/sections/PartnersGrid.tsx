@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, forwardRef } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence, useMotionValue, useTransform, useSpring } from 'framer-motion';
@@ -8,78 +8,78 @@ const partnersData = [
   {
     name: 'Cisco Meraki',
     src: '/partners/meraki.svg',
-    category: 'Réseau & Sécurité',
+    category: 'Réseau & Connectivité',
     description: 'Leader mondial des solutions de réseau gérées dans le cloud.'
   },
   {
     name: 'Ruckus',
     src: '/partners/ruckus.svg',
-    category: 'Wi-Fi Professionnel',
+    category: 'Réseau & Connectivité',
     description: 'Spécialiste des infrastructures réseau filaires et sans fil.'
   },
   {
     name: 'Aerohive',
     src: '/partners/aerohive.svg',
-    category: 'Cloud Networking',
+    category: 'Réseau & Connectivité',
     description: 'Pionnier des solutions Wi-Fi sans contrôleur gérées par le cloud.'
   },
   {
     name: 'Ascom',
     src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/ascom-1766588014561.png?width=800&height=800&resize=contain',
-    category: 'Communication Santé',
+    category: 'Communications',
     description: 'Solutions de communication mobile et de flux de travail.'
   },
   {
     name: 'Google Cloud',
     src: '/partners/google.svg',
-    category: 'Cloud & Collaboration',
+    category: 'Cloud & Sécurité',
     description: 'Solutions cloud et outils de collaboration pour entreprises.'
   },
   {
     name: 'Yealink',
     src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/PARTENAIRE-5-1766588014609.jpg?width=800&height=800&resize=contain',
-    category: 'Terminaux IP',
+    category: 'Communications',
     description: 'Fournisseur mondial de solutions de terminal de communication unifiée.'
   },
   {
     name: 'Fortinet',
     src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/image-1766588478658.png?width=8000&height=8000&resize=contain',
-    category: 'Cybersécurité',
+    category: 'Cloud & Sécurité',
     description: 'Solutions de cybersécurité larges, intégrées et automatisées.'
   },
   {
     name: 'Samsung',
     src: '/partners/samsung.svg',
-    category: 'Mobilité',
+    category: 'Communications',
     description: 'Leader technologique en terminaux mobiles et affichage.'
   },
   {
     name: 'Mitel',
     src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/mitel-1766588014568.png?width=800&height=800&resize=contain',
-    category: 'Téléphonie IP',
+    category: 'Communications',
     description: 'Expert en communications d\'entreprise et collaboration.'
   },
   {
     name: 'Alcatel-Lucent',
     src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/alcatel-lucent-1766588014726.jpg?width=800&height=800&resize=contain',
-    category: 'Infrastructures Télécom',
+    category: 'Réseau & Connectivité',
     description: 'Solutions de réseau et de communication pour entreprises.'
   },
   {
     name: 'Kosc Telecom',
     src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/kosc-1766588014548.png?width=800&height=800&resize=contain',
-    category: 'Opérateur de Gros',
+    category: 'Réseau & Connectivité',
     description: 'Réseau de connectivity très haut débit pour entreprises.'
   },
   {
     name: 'OVHcloud',
     src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/OVH-1766588014616.png?width=800&height=800&resize=contain',
-    category: 'Cloud & Hébergement',
+    category: 'Cloud & Sécurité',
     description: 'Leader européen du cloud et des infrastructures internet.'
   },
 ];
 
-const PartnerCard = ({ partner, index }: { partner: any; index: number }) => {
+const PartnerCard = forwardRef<HTMLDivElement, { partner: any; index: number }>(({ partner, index }, ref) => {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
@@ -108,12 +108,12 @@ const PartnerCard = ({ partner, index }: { partner: any; index: number }) => {
 
   return (
     <motion.div
+      ref={ref}
       layout
       initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.9 }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
-      viewport={{ once: true }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{
@@ -159,14 +159,15 @@ const PartnerCard = ({ partner, index }: { partner: any; index: number }) => {
       </div>
     </motion.div>
   );
-};
+});
+
+PartnerCard.displayName = 'PartnerCard';
 
 const PartnersGrid = () => {
   const [activeTab, setActiveTab] = useState('Tous');
 
   const categories = useMemo(() => {
-    const cats = ['Tous', ...new Set(partnersData.map(p => p.category))];
-    return cats;
+    return ['Tous', 'Réseau & Connectivité', 'Cloud & Sécurité', 'Communications'];
   }, []);
 
   const filteredPartners = useMemo(() => {
