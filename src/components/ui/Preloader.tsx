@@ -46,13 +46,13 @@ export const Preloader = () => {
     >
       <div className="flex flex-col items-center gap-6">
         <div className="relative">
-          <img
-            src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/logo-tlink-D5qTB_pD-1.png?width=200&quality=80&format=webp"
-            alt="T-Link Logo"
-            className="h-16 w-auto brightness-0 invert animate-pulse"
-            width="200"
-            height="64"
-          />
+            <img
+              src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/logo-tlink-D5qTB_pD-1.png"
+              alt="T-Link Logo"
+              className="h-16 w-auto brightness-0 invert animate-pulse"
+              width="200"
+              height="64"
+            />
           <div className="absolute -inset-4 border-2 border-[#2DD4BF]/20 rounded-full animate-[spin_3s_linear_infinite]" />
           <div className="absolute -inset-4 border-t-2 border-[#2DD4BF] rounded-full animate-[spin_1.5s_linear_infinite]" />
         </div>
