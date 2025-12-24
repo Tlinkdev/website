@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Image from "next/image";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -94,12 +93,11 @@ const Header = () => {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <a href="/index.php" className="shrink-0">
-            <Image
+            <img
               src={logoSrc}
               alt="T-link Network Operateur"
               width={135}
               height={38}
-              priority
               className="object-contain"
             />
           </a>

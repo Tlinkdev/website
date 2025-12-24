@@ -1,5 +1,4 @@
 import React from 'react';
-import Image from 'next/image';
 import { Mail, Phone, MapPin, Linkedin, Facebook, Twitter } from 'lucide-react';
 
 const Footer = () => {
@@ -14,7 +13,7 @@ const Footer = () => {
           {/* Company Identity */}
           <div className="flex flex-col space-y-[20px]">
             <div className="mb-[10px]">
-              <Image 
+              <img 
                 src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-tlinkoperateur-com/assets/images/tlink-network-operateur-blanc-1.png"
                 alt="T-Link Network Opérateur"
                 width={150}

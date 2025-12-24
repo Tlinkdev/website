@@ -1,5 +1,4 @@
 import React from 'react';
-import Image from 'next/image';
 
 const OperateurLyon = () => {
   return (
@@ -22,12 +21,10 @@ const OperateurLyon = () => {
           <div className="relative w-full max-w-[690px]">
             {/* The stylized map of France */}
             <div className="relative aspect-[1.1/1] w-full">
-              <Image
+              <img
                 src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-tlinkoperateur-com/assets/images/Carte-de-France-tlink-operateur-3.jpg"
                 alt="Carte de France T-Link Network Opérateur"
-                fill
-                className="object-contain"
-                priority
+                className="w-full h-full object-contain"
               />
               
               {/* Note: The logos are already embedded in the provided image asset 
