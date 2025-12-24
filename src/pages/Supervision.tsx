@@ -83,16 +83,6 @@ export default function Supervision() {
             <p className="text-xl text-white/70 leading-relaxed mb-12 max-w-2xl">
               Mieux vous connaître pour mieux vous gérer. Accédez à une plateforme de surveillance réseau ultra-performante pour un contrôle total de votre infrastructure.
             </p>
-
-            <div className="flex flex-wrap gap-4">
-              <Link to="/contact?subject=Demande%20accès%20Extranet" className="px-8 py-4 bg-primary-blue hover:bg-primary-blue/90 text-white rounded-xl font-semibold transition-all transform hover:scale-105 shadow-xl shadow-primary-blue/20 flex items-center gap-2">
-                Accéder à mon espace
-                <ArrowRight className="h-5 w-5" />
-              </Link>
-              <button className="px-8 py-4 bg-white/5 hover:bg-white/10 text-white border border-white/20 backdrop-blur-md rounded-xl font-semibold transition-all hover:-translate-y-1">
-                Découvrir l'outil
-              </button>
-            </div>
           </div>
         </div>
       </section>
