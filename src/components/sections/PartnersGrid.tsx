@@ -41,7 +41,7 @@ const partnersData = [
   },
   {
     name: 'Fortinet',
-    src: 'https://logo.clearbit.com/fortinet.com?size=200',
+    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/image-1766588478658.png?width=8000&height=8000&resize=contain',
     category: 'Cybersécurité',
     description: 'Solutions de cybersécurité larges, intégrées et automatisées.'
   },
