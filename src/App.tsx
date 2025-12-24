@@ -27,6 +27,7 @@ import { AdminDashboard } from "./pages/AdminDashboard";
 import MentionsLegales from "./pages/MentionsLegales";
 import PolitiqueConfidentialite from "./pages/PolitiqueConfidentialite";
 import { ScrollToTop } from "./components/layout/ScrollToTop";
+import { CookieConsent } from "./components/layout/CookieConsent";
 
 const queryClient = new QueryClient();
 
@@ -49,6 +50,7 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <ScrollToTop />
+        <CookieConsent />
         <Routes>
           <Route path="/" element={<Index />} />
           
