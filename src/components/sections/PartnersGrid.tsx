@@ -5,73 +5,73 @@ import { Link } from 'react-router-dom';
 const partnersData = [
   {
     name: 'Cisco Meraki',
-    src: 'https://upload.wikimedia.org/wikipedia/commons/2/2e/Meraki_Logo_2016_transparent.svg',
+    src: 'https://logo.clearbit.com/meraki.com?size=200',
     category: 'Réseau & Sécurité',
     description: 'Leader mondial des solutions de réseau gérées dans le cloud.'
   },
   {
     name: 'Ruckus',
-    src: 'https://logotyp.us/files/ruckus.svg',
+    src: 'https://logo.clearbit.com/ruckusnetworks.com?size=200',
     category: 'Wi-Fi Professionnel',
     description: 'Spécialiste des infrastructures réseau filaires et sans fil.'
   },
   {
     name: 'Aerohive',
-    src: 'https://upload.wikimedia.org/wikipedia/commons/5/52/Aerohive_Networks_logo_%282018%29.svg',
+    src: 'https://logo.clearbit.com/extremenetworks.com?size=200',
     category: 'Cloud Networking',
     description: 'Pionnier des solutions Wi-Fi sans contrôleur gérées par le cloud.'
   },
   {
     name: 'Ascom',
-    src: 'https://upload.wikimedia.org/wikipedia/commons/8/8c/Logo_Ascom.svg',
+    src: 'https://logo.clearbit.com/ascom.com?size=200',
     category: 'Communication Santé',
     description: 'Solutions de communication mobile et de flux de travail.'
   },
   {
     name: 'Google Cloud',
-    src: 'https://upload.wikimedia.org/wikipedia/commons/1/1a/Google_Cloud_logo.svg',
+    src: 'https://logo.clearbit.com/google.com?size=200',
     category: 'Cloud & Collaboration',
     description: 'Solutions cloud et outils de collaboration pour entreprises.'
   },
   {
     name: 'Yealink',
-    src: 'https://upload.wikimedia.org/wikipedia/commons/c/c5/Yealink_logo.png',
+    src: 'https://logo.clearbit.com/yealink.com?size=200',
     category: 'Terminaux IP',
     description: 'Fournisseur mondial de solutions de terminal de communication unifiée.'
   },
   {
     name: 'Fortinet',
-    src: 'https://upload.wikimedia.org/wikipedia/commons/7/7b/Fortinet_logo.svg',
+    src: 'https://logo.clearbit.com/fortinet.com?size=200',
     category: 'Cybersécurité',
     description: 'Solutions de cybersécurité larges, intégrées et automatisées.'
   },
   {
     name: 'Samsung',
-    src: 'https://upload.wikimedia.org/wikipedia/commons/2/24/Samsung_Logo.svg',
+    src: 'https://logo.clearbit.com/samsung.com?size=200',
     category: 'Mobilité',
     description: 'Leader technologique en terminaux mobiles et affichage.'
   },
   {
     name: 'Mitel',
-    src: 'https://upload.wikimedia.org/wikipedia/commons/a/a2/Mitel_logo.svg',
+    src: 'https://logo.clearbit.com/mitel.com?size=200',
     category: 'Téléphonie IP',
     description: 'Expert en communications d\'entreprise et collaboration.'
   },
   {
     name: 'Alcatel-Lucent',
-    src: 'https://upload.wikimedia.org/wikipedia/commons/a/a2/Alcatel_Lucent_Enterprise_Logo.svg',
+    src: 'https://logo.clearbit.com/al-enterprise.com?size=200',
     category: 'Infrastructures Télécom',
     description: 'Solutions de réseau et de communication pour entreprises.'
   },
   {
     name: 'Kosc Telecom',
-    src: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-tlinkoperateur-com/assets/images/logo_kosc_telecom-width_160_name_logo_kosc_telecom-8.png',
+    src: 'https://logo.clearbit.com/kosc-telecom.fr?size=200',
     category: 'Opérateur de Gros',
-    description: 'Réseau de connectivité très haut débit pour entreprises.'
+    description: 'Réseau de connectivity très haut débit pour entreprises.'
   },
   {
     name: 'OVHcloud',
-    src: 'https://upload.wikimedia.org/wikipedia/commons/b/b6/Logo_OVH.svg',
+    src: 'https://logo.clearbit.com/ovhcloud.com?size=200',
     category: 'Cloud & Hébergement',
     description: 'Leader européen du cloud et des infrastructures internet.'
   },
@@ -105,13 +105,25 @@ const PartnersGrid = () => {
               key={index} 
               className="group relative bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all duration-500 border border-slate-100 flex flex-col items-center text-center"
             >
-                <div className="h-24 w-full flex items-center justify-center mb-6 transition-transform duration-500 group-hover:scale-110 p-4 bg-slate-50/50 rounded-2xl">
-                  <img
-                    src={partner.src}
-                    alt={partner.name}
-                    className="max-h-full max-w-full object-contain filter drop-shadow-sm"
-                  />
-                </div>
+                  <div className="h-24 w-full flex items-center justify-center mb-6 transition-transform duration-500 group-hover:scale-110 p-2 bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+                    <img
+                      src={partner.src}
+                      alt={partner.name}
+                      className="max-h-[80%] max-w-[80%] object-contain"
+                      loading="lazy"
+                      onError={(e) => {
+                        const target = e.target as HTMLImageElement;
+                        if (target.src.includes('clearbit')) {
+                          // Try Google favicon service as secondary fallback
+                          const domain = partner.src.split('logo.clearbit.com/')[1]?.split('?')[0] || 'google.com';
+                          target.src = `https://www.google.com/s2/favicons?domain=${domain}&sz=128`;
+                        } else if (target.src.includes('favicons')) {
+                          // Final fallback to UI Avatars
+                          target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(partner.name)}&background=f1f5f9&color=2563eb&bold=true&size=200`;
+                        }
+                      }}
+                    />
+                  </div>
               
               <div className="mt-auto">
                 <span className="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-[10px] font-bold uppercase tracking-wider mb-3">
