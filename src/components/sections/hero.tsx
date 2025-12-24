@@ -5,11 +5,14 @@ import heroBg from '@/assets/home/hero-bg.png';
 const Hero = () => {
   return (
     <section className="relative min-h-[100vh] flex items-center justify-center overflow-hidden -mt-20">
-      <div 
-        style={{ 
-          backgroundImage: `url(${heroBg})`,
-        }}
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+      {/* LCP Optimization: Use img tag with priority instead of background-image */}
+      <img 
+        src={heroBg}
+        alt=""
+        className="absolute inset-0 w-full h-full object-cover"
+        loading="eager"
+        fetchpriority="high"
+        aria-hidden="true"
       />
       
       <div className="absolute inset-0 bg-gradient-to-br from-[#0F172A]/95 via-[#0F172A]/85 to-[#2563EB]/40" />

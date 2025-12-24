@@ -62,11 +62,14 @@ const TrustLogos = () => {
                 className="inline-flex items-center justify-center bg-white border border-[#E2E8F0] rounded-xl px-10 py-6 h-28 w-52 shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 shrink-0"
               >
                 <div className="relative w-full h-full flex items-center justify-center">
-                  <img
-                    src={partner.logo}
-                    alt={partner.name}
-                    className="transition-all duration-500 object-contain w-full h-full"
-                  />
+                    <img
+                      src={partner.logo}
+                      alt={partner.name}
+                      loading="lazy"
+                      width={200}
+                      height={100}
+                      className="transition-all duration-500 object-contain w-full h-full"
+                    />
                 </div>
               </div>
             ))}

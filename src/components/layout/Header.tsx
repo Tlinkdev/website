@@ -12,7 +12,7 @@ export const Header = () => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -91,10 +91,12 @@ export const Header = () => {
             <Link to="/" className="flex items-center group">
               <img
                 src={isScrolled 
-                  ? "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/tlink-network-operateur-1766144646278.png?width=8000&height=8000&resize=contain"
+                  ? "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/tlink-network-operateur-1766144646278.png?width=200&height=50&resize=contain"
                   : "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/logo-tlink-D5qTB_pD-1.png"
                 }
                 alt="T-Link Télécom"
+                width={150}
+                height={40}
                 className={cn(
                   "h-10 md:h-12 w-auto transition-all duration-500 group-hover:scale-105",
                   !isScrolled && "brightness-0 invert"
@@ -183,6 +185,7 @@ export const Header = () => {
                     ? "bg-slate-100 text-slate-900" 
                     : "bg-white/10 text-white hover:bg-white/20"
                 )}
+                aria-label="Menu"
               >
                 {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
               </button>
