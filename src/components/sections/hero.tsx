@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import heroBg from '@/assets/home/hero-bg.png';
+import { VortexBackground } from '@/components/ui/vortex-background';
 
 const Hero = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -21,6 +22,9 @@ const Hero = () => {
         }}
         className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-110"
       />
+      
+      {/* Vortex Background Animation */}
+      <VortexBackground />
       
       {/* Dark Gradient Overlay */}
       <div className="absolute inset-0 bg-gradient-to-br from-[#0F172A]/95 via-[#0F172A]/85 to-[#2563EB]/40" />

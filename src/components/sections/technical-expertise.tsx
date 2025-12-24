@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Shield, Zap, Network, Globe, Cpu, Headphones } from 'lucide-react';
+import { Globe3D } from '@/components/ui/globe-3d';
 
 const TechnicalExpertise = () => {
   const containerVariants = {
@@ -31,7 +32,12 @@ const TechnicalExpertise = () => {
       description: "Depuis notre création, la qualité de l'expérience de connexion est au cœur de notre développement. Nos équipes innovent sans cesse pour anticiper vos besoins.",
       icon: <Cpu className="h-6 w-6 text-[#2dd4bf]" />,
       className: "md:col-span-2 md:row-span-2 bg-gradient-to-br from-[#1e293b] to-[#0f172a] border-white/10 shadow-2xl",
-      image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc51?auto=format&fit=crop&q=80&w=800"
+      customContent: (
+        <div className="absolute inset-0 opacity-40 group-hover:opacity-60 transition-opacity">
+          <Globe3D className="h-full w-full" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-transparent to-transparent" />
+        </div>
+      )
     },
     {
       title: "Performance Réseau",
@@ -94,21 +100,24 @@ const TechnicalExpertise = () => {
           viewport={{ once: true, margin: "-100px" }}
           className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6"
         >
-          {bentoItems.map((item, index) => (
-            <motion.div
-              key={index}
-              variants={itemVariants}
-              whileHover={{ y: -5, transition: { duration: 0.2 } }}
-              className={`relative overflow-hidden p-8 rounded-[2rem] border transition-all duration-300 group ${item.className}`}
-            >
-              {item.image && (
-                <div className="absolute inset-0 opacity-20 group-hover:opacity-30 transition-opacity">
-                  <img src={item.image} alt="" className="w-full h-full object-cover" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-transparent to-transparent" />
-                </div>
-              )}
-              
-              <div className="relative z-10 h-full flex flex-col">
+            {bentoItems.map((item, index) => (
+              <motion.div
+                key={index}
+                variants={itemVariants}
+                whileHover={{ y: -5, transition: { duration: 0.2 } }}
+                className={`relative overflow-hidden p-8 rounded-[2rem] border transition-all duration-300 group ${item.className}`}
+              >
+                {item.customContent ? (
+                  item.customContent
+                ) : item.image ? (
+                  <div className="absolute inset-0 opacity-20 group-hover:opacity-30 transition-opacity">
+                    <img src={item.image} alt="" className="w-full h-full object-cover" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-transparent to-transparent" />
+                  </div>
+                ) : null}
+                
+                <div className="relative z-10 h-full flex flex-col">
+
                 <div className="mb-6 p-3 bg-white/5 rounded-2xl w-fit border border-white/10 group-hover:border-[#2dd4bf]/50 group-hover:bg-[#2dd4bf]/10 transition-colors">
                   {item.icon}
                 </div>
