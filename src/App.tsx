@@ -17,9 +17,9 @@ import TelephonieHebergee from "./pages/TelephonieHebergee";
 import TelephonieUnifiee from "./pages/TelephonieUnifiee";
 import Xdsl from "./pages/Xdsl";
 import Fibre from "./pages/Fibre";
-import SolutionFibre from "./pages/SolutionFibre.tsx";
-import SolutionWifi from "./pages/SolutionWifi.tsx";
-import SolutionStudio from "./pages/SolutionStudio.tsx";
+import SolutionFibre from "./pages/SolutionFibre";
+import SolutionWifi from "./pages/SolutionWifi";
+import SolutionStudio from "./pages/SolutionStudio";
 import Supervision from "./pages/Supervision";
 import Solutions from "./pages/Solutions";
 import Vpn from "./pages/Vpn";
@@ -80,10 +80,10 @@ const App = () => (
           <Route path="/solutions" element={<Solutions />} />
           <Route path="/solutions/fibre" element={<SolutionFibre />} />
           <Route path="/solutions/wifi" element={<SolutionWifi />} />
-            <Route path="/solutions/studio-musical" element={<SolutionStudio />} />
-            <Route path="/solutions/supervision" element={<Supervision />} />
-            
-            {/* Other pages */}
+          <Route path="/solutions/studio-musical" element={<SolutionStudio />} />
+          <Route path="/solutions/supervision" element={<Supervision />} />
+          
+          {/* Other pages */}
           <Route path="/audit" element={<Audit />} />
           <Route path="/relation-clients" element={<PlaceholderPage />} />
           <Route path="/t-link" element={<PlaceholderPage />} />
