@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const CustomizableOffers = () => {
   return (
@@ -24,13 +25,13 @@ const CustomizableOffers = () => {
           
           {/* Call to Action Button */}
           <div className="mt-8">
-            <a 
+            <Link 
               className="inline-flex items-center gap-2 bg-[#2563EB] text-white px-8 py-4 rounded-xl font-semibold hover:bg-[#2563EB]/90 transition-all shadow-lg shadow-blue-600/20 hover:-translate-y-0.5 group" 
-              href="/offres"
+              to="/offres"
             >
               Voir nos offres
               <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
-            </a>
+            </Link>
           </div>
         </div>
       </div>

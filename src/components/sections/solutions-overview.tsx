@@ -1,5 +1,6 @@
 import React from 'react';
 import { Server, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const SolutionsOverview = () => {
   return (
@@ -55,13 +56,13 @@ const SolutionsOverview = () => {
             </div>
 
             <div className="mt-10">
-              <a 
-                href="/solutions" 
+              <Link 
+                to="/solutions" 
                 className="inline-flex items-center gap-2 bg-[#2563eb] text-white px-8 py-4 rounded-[12px] font-semibold hover:bg-[#2563eb]/90 transition-all shadow-[0_20px_25px_-5px_rgba(37,99,235,0.3)] hover:-translate-y-0.5 group"
               >
                 Voir nos solutions
                 <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
-              </a>
+              </Link>
             </div>
           </div>
         </div>

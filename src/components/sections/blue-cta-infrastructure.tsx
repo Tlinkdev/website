@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 const BlueCTAInfrastructure = () => {
   return (
@@ -24,12 +25,12 @@ const BlueCTAInfrastructure = () => {
             </a>
 
             {/* Discover Solutions Button */}
-            <a 
-              href="/solutions" 
+            <Link 
+              to="/contact?subject=Infrastructure%20Télécom" 
               className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 bg-[#2dd4bf] text-[#0f172a] font-bold rounded-[12px] transition-all duration-300 hover:bg-[#2dd4bf]/90 hover:-translate-y-0.5 shadow-lg"
             >
               Découvrir nos solutions
-            </a>
+            </Link>
           </div>
         </div>
       </div>

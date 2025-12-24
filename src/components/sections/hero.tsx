@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import heroBg from '@/assets/home/hero-bg.png';
 
 const Hero = () => {
