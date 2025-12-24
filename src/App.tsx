@@ -39,6 +39,7 @@ const Societe = lazy(() => import("./pages/Societe"));
 const Partenaires = lazy(() => import("./pages/Partenaires"));
 const MentionsLegales = lazy(() => import("./pages/MentionsLegales"));
 const PolitiqueConfidentialite = lazy(() => import("./pages/PolitiqueConfidentialite"));
+const Engagements = lazy(() => import("./pages/Engagements"));
 
 const queryClient = new QueryClient();
 
@@ -106,9 +107,9 @@ const App = () => (
               <Route path="/relation-clients" element={<RelationClient />} />
               <Route path="/t-link" element={<PlaceholderPage />} />
               <Route path="/t-link/societe" element={<Societe />} />
-            <Route path="/t-link/partenaires" element={<Partenaires />} />
-            <Route path="/t-link/engagements" element={<PlaceholderPage />} />
-            <Route path="/formation" element={<Formation />} />
+              <Route path="/t-link/partenaires" element={<Partenaires />} />
+              <Route path="/t-link/engagements" element={<Engagements />} />
+              <Route path="/formation" element={<Formation />} />
             <Route path="/support" element={<PlaceholderPage />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/mentions-legales" element={<MentionsLegales />} />
