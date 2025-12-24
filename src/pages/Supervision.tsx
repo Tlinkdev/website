@@ -21,13 +21,11 @@ export default function Supervision() {
       title: "La Flotte Mobile",
       description: "Gestion complète du cycle de vie des utilisateurs : activation SIM, suspension de lignes, renouvellement d'offres. Accès libre et autonome à votre parc mobile.",
       icon: <Smartphone className="h-8 w-8 text-accent-cyan" />,
-      image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/EXTRANET-3-1766584403011.jpg?width=600&height=400&resize=contain"
     },
     {
       title: "Le Fixe et Internet",
       description: "Interface dédiée à la téléphonie hébergée. Surveillance en temps réel, alertes de changement d'état et de saturation des liens pour une performance optimale.",
       icon: <Globe className="h-8 w-8 text-accent-cyan" />,
-      image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/EXTRANET-2-1766584402999.jpg?width=600&height=400&resize=contain"
     }
   ];
 
@@ -116,12 +114,9 @@ export default function Supervision() {
                   {feature.icon}
                 </div>
                 <h3 className="text-2xl font-display font-bold text-deep-navy mb-4">{feature.title}</h3>
-                <p className="text-muted-gray mb-10 leading-relaxed">
+                <p className="text-muted-gray leading-relaxed">
                   {feature.description}
                 </p>
-                <div className="rounded-3xl overflow-hidden shadow-2xl border border-slate-200">
-                  <img src={feature.image} alt={feature.title} className="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700" />
-                </div>
               </div>
             ))}
           </div>
