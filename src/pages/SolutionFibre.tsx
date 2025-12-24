@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
-export function SolutionFibre() {
+export const SolutionFibre = () => {
   const solutions = [
     {
       title: "LE CLOUD",

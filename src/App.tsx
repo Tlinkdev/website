@@ -17,7 +17,7 @@ import TelephonieHebergee from "./pages/TelephonieHebergee";
 import TelephonieUnifiee from "./pages/TelephonieUnifiee";
 import Xdsl from "./pages/Xdsl";
 import Fibre from "./pages/Fibre";
-import { SolutionFibre } from "./pages/SolutionFibre";
+import SolutionFibre from "./pages/SolutionFibre";
 import Vpn from "./pages/Vpn";
 import PbxStandard from "./pages/PbxStandard";
 import Formation from "./pages/Formation";
