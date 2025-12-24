@@ -6,25 +6,25 @@ const valeurs = [
     title: "LA CONSIDÉRATION",
     subtitle: "Pilier Relationnel",
     description: "C’est un pilier fondateur de notre approche relationnelle, tant commerciale que technique. Nous pensons que chaque collaborateur a la possibilité d’être acteur de progrès et de changement.",
-    icon: <Heart className="h-8 w-8 text-[#2DD4BF]" />,
+    icon: <Heart className="h-8 w-8" />,
   },
   {
     title: "L’OUVERTURE",
     subtitle: "Créativité & Talents",
     description: "Nous sommes ouverts à la créativité, à l’initiative et aux jeunes talents. Nous acceptons la diversité des parcours pour favoriser l'innovation et l'adaptabilité.",
-    icon: <Unlock className="h-8 w-8 text-[#2DD4BF]" />,
+    icon: <Unlock className="h-8 w-8" />,
   },
   {
     title: "LA SIMPLICITÉ",
     description: "Une organisation accessible et moins complexe, au bénéfice de la fluidité et de la transparence des échanges au quotidien.",
     subtitle: "Échanges Fluides",
-    icon: <Minimize className="h-8 w-8 text-[#2DD4BF]" />,
+    icon: <Minimize className="h-8 w-8" />,
   },
   {
     title: "LA TRANSPARENCE",
     subtitle: "Relation de Confiance",
     description: "La sincérité et la lisibilité sont des prérequis. Nous sommes transparents dans la conduite et le suivi de nos actions auprès de nos clients et collaborateurs.",
-    icon: <Eye className="h-8 w-8 text-[#2DD4BF]" />,
+    icon: <Eye className="h-8 w-8" />,
   }
 ];
 
@@ -62,7 +62,7 @@ const ValeursList = () => {
               className="group bg-white rounded-[2.5rem] p-10 md:p-12 border border-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all duration-500"
             >
               <div className="flex flex-col h-full">
-                <div className="w-20 h-20 bg-teal-50 rounded-3xl flex items-center justify-center border border-teal-100 group-hover:bg-[#2DD4BF] group-hover:text-white transition-all duration-500 mb-8">
+                <div className="w-20 h-20 bg-teal-50 rounded-3xl flex items-center justify-center border border-teal-100 text-[#2DD4BF] group-hover:bg-[#2DD4BF] group-hover:text-white transition-all duration-500 mb-8">
                   <div className="group-hover:scale-110 transition-transform duration-500">
                     {valeur.icon}
                   </div>

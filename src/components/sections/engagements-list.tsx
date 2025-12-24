@@ -6,25 +6,25 @@ const engagementsData = [
     title: "SENS DU CLIENT",
     subtitle: "Notre Priorité Absolue",
     description: "Mettre le service au client au cœur de l’entreprise, c’est avoir le souci de le servir et d’être à l’écoute de ses besoins. La satisfaction du client est l’objectif premier, chaque client doit être unique.",
-    icon: <Users className="h-8 w-8 text-[#2563EB]" />,
+    icon: <Users className="h-8 w-8" />,
   },
   {
     title: "INNOVATIONS",
     subtitle: "Défis Technologiques",
     description: "Nous associons étroitement nos fournisseurs et nos prestataires aux défis technologiques de l’avenir dans une optique de compétitivité et d’évolution. Etre précurseur ne peut être qu’un atout.",
-    icon: <Lightbulb className="h-8 w-8 text-[#2563EB]" />,
+    icon: <Lightbulb className="h-8 w-8" />,
   },
   {
     title: "PROXIMITÉ",
     subtitle: "Opérateur Made In Lyon",
     description: "Un opérateur lyonnais avec une influence locale et un réseau national qui centralise le service pour être toujours plus proche de vous.",
-    icon: <MapPin className="h-8 w-8 text-[#2563EB]" />,
+    icon: <MapPin className="h-8 w-8" />,
   },
   {
     title: "ENGAGEMENT",
     subtitle: "Performance & Excellence",
     description: "Viser l’excellence et la performance, s'engager à déployer un esprit collectif de conquête, à permettre à chacun de développer son potentiel dans l’entreprise.",
-    icon: <Target className="h-8 w-8 text-[#2563EB]" />,
+    icon: <Target className="h-8 w-8" />,
   }
 ];
 
@@ -54,7 +54,7 @@ const EngagementsList = () => {
               className="group bg-slate-50 rounded-[2.5rem] p-10 border border-slate-100 hover:bg-white hover:shadow-2xl transition-all duration-500"
             >
               <div className="flex flex-col h-full">
-                <div className="w-20 h-20 bg-blue-50 rounded-3xl flex items-center justify-center shadow-inner border border-blue-100 mb-8 group-hover:bg-[#2563EB] group-hover:text-white transition-all duration-500">
+                <div className="w-20 h-20 bg-blue-50 rounded-3xl flex items-center justify-center shadow-inner border border-blue-100 mb-8 group-hover:bg-[#2563EB] text-[#2563EB] group-hover:text-white transition-all duration-500">
                   <div className="group-hover:scale-110 transition-transform duration-500">
                     {item.icon}
                   </div>
