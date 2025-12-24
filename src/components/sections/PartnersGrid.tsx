@@ -3,12 +3,12 @@ import { ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const partnersData = [
-  {
-    name: 'Cisco Meraki',
-    src: 'https://logo.clearbit.com/meraki.com?size=200',
-    category: 'Réseau & Sécurité',
-    description: 'Leader mondial des solutions de réseau gérées dans le cloud.'
-  },
+    {
+      name: 'Cisco Meraki',
+      src: '/partners/meraki.svg',
+      category: 'Réseau & Sécurité',
+      description: 'Leader mondial des solutions de réseau gérées dans le cloud.'
+    },
   {
     name: 'Ruckus',
     src: '/partners/ruckus.svg',
