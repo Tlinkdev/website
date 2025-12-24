@@ -40,6 +40,7 @@ const Partenaires = lazy(() => import("./pages/Partenaires"));
 const MentionsLegales = lazy(() => import("./pages/MentionsLegales"));
 const PolitiqueConfidentialite = lazy(() => import("./pages/PolitiqueConfidentialite"));
 const Engagements = lazy(() => import("./pages/Engagements"));
+const Equipements = lazy(() => import("./pages/Equipements"));
 
 const queryClient = new QueryClient();
 
@@ -88,7 +89,7 @@ const App = () => (
             <Route path="/offres/internet/xdsl" element={<Xdsl />} />
             <Route path="/offres/internet/fibre" element={<Fibre />} />
             <Route path="/offres/internet/vpn" element={<Vpn />} />
-            <Route path="/offres/equipements" element={<PlaceholderPage />} />
+            <Route path="/offres/equipements" element={<Equipements />} />
             <Route path="/offres/equipements/pbx-standard" element={<PbxStandard />} />
             <Route path="/offres/equipements/centre-appel" element={<CentreAppel />} />
             <Route path="/offres/equipements/sante" element={<Sante />} />
@@ -108,8 +109,10 @@ const App = () => (
               <Route path="/t-link" element={<PlaceholderPage />} />
               <Route path="/t-link/societe" element={<Societe />} />
               <Route path="/t-link/partenaires" element={<Partenaires />} />
-              <Route path="/t-link/engagements" element={<Engagements />} />
-              <Route path="/formation" element={<Formation />} />
+                <Route path="/t-link/engagements" element={<Engagements />} />
+                <Route path="/equipements" element={<Equipements />} />
+                <Route path="/equipement" element={<Equipements />} />
+                <Route path="/formation" element={<Formation />} />
             <Route path="/support" element={<PlaceholderPage />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/mentions-legales" element={<MentionsLegales />} />
