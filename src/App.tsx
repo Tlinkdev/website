@@ -22,7 +22,6 @@ import PbxStandard from "./pages/PbxStandard";
 import Formation from "./pages/Formation";
 import Audit from "./pages/Audit";
 import Downloads from "./pages/Downloads";
-import AutoDownload from "./pages/AutoDownload";
 import NotFound from "./pages/NotFound";
 import { AdminLogin } from "./pages/AdminLogin";
 import { AdminDashboard } from "./pages/AdminDashboard";
@@ -84,7 +83,6 @@ const App = () => (
           <Route path="/t-link/engagements" element={<PlaceholderPage />} />
             <Route path="/formation" element={<Formation />} />
             <Route path="/telechargements" element={<Downloads />} />
-            <Route path="/telechargement-automatique" element={<AutoDownload />} />
             <Route path="/support" element={<PlaceholderPage />} />
 
           <Route path="/contact" element={<Contact />} />
