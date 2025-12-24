@@ -1,20 +1,23 @@
 import React from 'react';
-import { Layout } from "@/components/layout/Layout";
-import HeroSociete from "@/components/sections/hero-societe";
-import AdnSociete from "@/components/sections/adn-societe";
-import OrganisationSociete from "@/components/sections/organisation-societe";
-import AgregateurReseaux from "@/components/sections/agregateur-reseaux";
+import Header from "@/components/sections/header";
+import HeroSection from "@/components/sections/hero";
+import ExpertiseIcons from "@/components/sections/expertise-icons";
+import RegionalPresence from "@/components/sections/regional-presence";
+import StrengthsGrid from "@/components/sections/strengths-grid";
+import Footer from "@/components/sections/footer";
 
-export const Societe = () => {
+const Societe = () => {
   return (
-    <Layout>
-      <HeroSociete />
-      <AdnSociete />
-      <OrganisationSociete />
-      <div className="bg-white">
-        <AgregateurReseaux />
-      </div>
-    </Layout>
+    <div className="min-h-screen bg-white">
+      <Header />
+      <main>
+        <HeroSection />
+        <ExpertiseIcons />
+        <RegionalPresence />
+        <StrengthsGrid />
+      </main>
+      <Footer />
+    </div>
   );
 };
 

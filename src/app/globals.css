@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -14,16 +14,16 @@
   --color-popover: #ffffff;
   --color-popover-foreground: #4a4a4a;
 
-  --color-primary: #4a4a4a;
+  --color-primary: #0088cc;
   --color-primary-foreground: #ffffff;
 
-  --color-secondary: #0099cc;
+  --color-secondary: #4a4a4a;
   --color-secondary-foreground: #ffffff;
 
   --color-muted: #f5f5f5;
   --color-muted-foreground: #999999;
 
-  --color-accent: #0099cc;
+  --color-accent: #0088cc;
   --color-accent-foreground: #ffffff;
 
   --color-destructive: #ef4444;
@@ -31,30 +31,29 @@
 
   --color-border: #e5e5e5;
   --color-input: #e5e5e5;
-  --color-ring: #0099cc;
+  --color-ring: #0088cc;
 
-  --color-chart-1: #0099cc;
+  --color-chart-1: #0088cc;
   --color-chart-2: #4a4a4a;
   --color-chart-3: #999999;
   --color-chart-4: #e5e5e5;
   --color-chart-5: #333333;
 
   --color-sidebar: #ffffff;
-  --color-sidebar-foreground: #333333;
-  --color-sidebar-primary: #0099cc;
+  --color-sidebar-foreground: #404040;
+  --color-sidebar-primary: #0088cc;
   --color-sidebar-primary-foreground: #ffffff;
-  --color-sidebar-accent: #f5f5f5;
-  --color-sidebar-accent-foreground: #0099cc;
-  --color-sidebar-border: #e5e5e5;
-  --color-sidebar-ring: #0099cc;
+  --color-sidebar-accent: #f0f0f0;
+  --color-sidebar-accent-foreground: #0088cc;
+  --color-sidebar-border: #d4d4d8;
+  --color-sidebar-ring: #0088cc;
 
   --font-display: "Montserrat", sans-serif;
   --font-body: "Montserrat", sans-serif;
-  --font-nav: "Open Sans", sans-serif;
 
-  --radius-lg: 0rem;
-  --radius-md: 0rem;
-  --radius-sm: 0rem;
+  --radius-lg: 0.5rem;
+  --radius-md: calc(0.5rem - 2px);
+  --radius-sm: calc(0.5rem - 4px);
 
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
@@ -85,7 +84,9 @@
   ::file-selector-button {
     border-color: #e5e5e5;
   }
+}
 
+@layer base {
   :root {
     --background: #ffffff;
     --foreground: #4a4a4a;
@@ -93,115 +94,28 @@
     --card-foreground: #4a4a4a;
     --popover: #ffffff;
     --popover-foreground: #4a4a4a;
-    --primary: #4a4a4a;
+    --primary: #0088cc;
     --primary-foreground: #ffffff;
-    --secondary: #0099cc;
+    --secondary: #4a4a4a;
     --secondary-foreground: #ffffff;
     --muted: #f5f5f5;
     --muted-foreground: #999999;
-    --accent: #0099cc;
+    --accent: #0088cc;
     --accent-foreground: #ffffff;
     --destructive: #ef4444;
     --destructive-foreground: #fafafa;
     --border: #e5e5e5;
     --input: #e5e5e5;
-    --ring: #0099cc;
-    --radius: 0rem;
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    font-family: var(--font-body);
-    background-color: var(--color-background);
-    color: var(--color-foreground);
-    -webkit-font-smoothing: antialiased;
-    line-height: 1.5;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-display);
-    text-transform: uppercase;
-    text-align: center;
-    font-weight: 700;
-    color: var(--color-primary);
-    letter-spacing: 1px;
-  }
-
-  h1 {
-    font-size: 36px;
-    margin-bottom: 30px;
-  }
-
-  h2 {
-    font-size: 24px;
-    margin-bottom: 20px;
-  }
-
-  p {
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 1.8;
-    color: var(--color-muted-foreground);
-    text-align: center;
-    max-width: 800px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .container {
-    max-width: 1170px;
-    margin: 0 auto;
-    padding: 0 15px;
-  }
-
-  .nav-link {
-    font-family: var(--font-nav);
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: #333333;
-    transition: color 0.3s ease;
-  }
-
-  .nav-link:hover {
-    color: var(--color-secondary);
-  }
-
-  .section-padding {
-    padding: 80px 0;
-  }
-
-  .accent-line {
-    width: 60px;
-    height: 2px;
-    background-color: var(--color-secondary);
-    margin: 20px auto;
-  }
-
-  .sub-header {
-    font-size: 14px;
-    font-weight: 400;
-    text-transform: uppercase;
-    color: var(--color-muted-foreground);
-    text-align: center;
-    margin-bottom: 15px;
-  }
-
-  img {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    margin: 40px auto;
-  }
-
-  hr {
-    border: 0;
-    border-top: 1px solid #eeeeee;
-    margin: 40px 0;
+    --ring: #0088cc;
+    --radius: 0.5rem;
+    --sidebar-background: #ffffff;
+    --sidebar-foreground: #404040;
+    --sidebar-primary: #0088cc;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #f0f0f0;
+    --sidebar-accent-foreground: #0088cc;
+    --sidebar-border: #d4d4d8;
+    --sidebar-ring: #0088cc;
   }
 }
 
@@ -210,7 +124,88 @@
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+  }
+
+  h1 {
+    font-size: 48px;
+    line-height: 1.2;
+  }
+
+  h2 {
+    font-size: 36px;
+    color: #4a4a4a;
+    margin-bottom: 1rem;
+  }
+
+  h3 {
+    font-size: 24px;
+    font-weight: 600;
+  }
+
+  p {
+    font-size: 16px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1170px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .nav-link {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.2s ease;
+  }
+
+  .section-padding {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+
+  .divider-blue {
+    width: 40px;
+    height: 3px;
+    background-color: #0088cc;
+    margin: 20px auto;
+  }
+
+  .divider-white {
+    width: 40px;
+    height: 3px;
+    background-color: #ffffff;
+    margin: 20px auto;
+  }
+
+  .icon-circle {
+    width: 60px;
+    height: 60px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
   }
 }
