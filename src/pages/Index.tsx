@@ -14,16 +14,36 @@ import { ScrollReveal } from "@/components/ui/scroll-reveal";
 const Index = () => {
   return (
     <Layout>
-      <Hero />
-      <AboutDedicated />
-      <SolutionsOverview />
-      <TechnicalExpertise />
-      <CustomizableOffers />
-      <ServicesCarousel />
-      <ManagementIdentity />
-      <InternetEvolution />
-      <TrustLogos />
-      <BlueCtaInfrastructure />
+      <ScrollReveal>
+        <Hero />
+      </ScrollReveal>
+      <ScrollReveal delay={0.3}>
+        <AboutDedicated />
+      </ScrollReveal>
+      <ScrollReveal>
+        <SolutionsOverview />
+      </ScrollReveal>
+      <ScrollReveal>
+        <TechnicalExpertise />
+      </ScrollReveal>
+      <ScrollReveal>
+        <CustomizableOffers />
+      </ScrollReveal>
+      <ScrollReveal>
+        <ServicesCarousel />
+      </ScrollReveal>
+      <ScrollReveal>
+        <ManagementIdentity />
+      </ScrollReveal>
+      <ScrollReveal>
+        <InternetEvolution />
+      </ScrollReveal>
+      <ScrollReveal>
+        <TrustLogos />
+      </ScrollReveal>
+      <ScrollReveal>
+        <BlueCtaInfrastructure />
+      </ScrollReveal>
     </Layout>
   );
 };

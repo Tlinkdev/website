@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Shield, Zap, Network, Globe, Cpu, Headphones } from 'lucide-react';
-import { Globe3D } from '../ui/globe-3d';
 
 const TechnicalExpertise = () => {
   const containerVariants = {
@@ -101,32 +100,22 @@ const TechnicalExpertise = () => {
                 whileHover={{ y: -5, transition: { duration: 0.2 } }}
                 className={`relative overflow-hidden p-8 rounded-[2rem] border transition-all duration-300 group ${item.className}`}
               >
-                {item.customContent ? (
-                  item.customContent
-                ) : item.image ? (
-                  <div className="absolute inset-0 opacity-20 group-hover:opacity-30 transition-opacity">
-                    <img src={item.image} alt="" className="w-full h-full object-cover" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-transparent to-transparent" />
-                  </div>
-                ) : null}
-                
                 <div className="relative z-10 h-full flex flex-col">
-
-                <div className="mb-6 p-3 bg-white/5 rounded-2xl w-fit border border-white/10 group-hover:border-[#2dd4bf]/50 group-hover:bg-[#2dd4bf]/10 transition-colors">
-                  {item.icon}
+                  <div className="mb-6 p-3 bg-white/5 rounded-2xl w-fit border border-white/10 group-hover:border-[#2dd4bf]/50 group-hover:bg-[#2dd4bf]/10 transition-colors">
+                    {item.icon}
+                  </div>
+                  <h3 className="text-xl md:text-2xl font-display font-bold text-white mb-3 group-hover:text-[#2dd4bf] transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="text-white/60 text-sm md:text-base leading-relaxed mt-auto">
+                    {item.description}
+                  </p>
                 </div>
-                <h3 className="text-xl md:text-2xl font-display font-bold text-white mb-3 group-hover:text-[#2dd4bf] transition-colors">
-                  {item.title}
-                </h3>
-                <p className="text-white/60 text-sm md:text-base leading-relaxed mt-auto">
-                  {item.description}
-                </p>
-              </div>
 
-              {/* Shine effect */}
-              <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            </motion.div>
-          ))}
+                {/* Shine effect */}
+                <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              </motion.div>
+            ))}
         </motion.div>
       </div>
     </section>
