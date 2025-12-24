@@ -24,6 +24,7 @@ import Audit from "./pages/Audit";
 import NotFound from "./pages/NotFound";
 import { AdminLogin } from "./pages/AdminLogin";
 import { AdminDashboard } from "./pages/AdminDashboard";
+import MentionsLegales from "./pages/MentionsLegales";
 import PolitiqueConfidentialite from "./pages/PolitiqueConfidentialite";
 import { ScrollToTop } from "./components/layout/ScrollToTop";
 
@@ -91,8 +92,8 @@ const App = () => (
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
 
-          <Route path="/mentions-legales" element={<PlaceholderPage />} />
-          <Route path="/politique-confidentialite" element={<PolitiqueConfidentialite />} />
+            <Route path="/mentions-legales" element={<MentionsLegales />} />
+            <Route path="/politique-confidentialite" element={<PolitiqueConfidentialite />} />
           
           <Route path="*" element={<NotFound />} />
         </Routes>
