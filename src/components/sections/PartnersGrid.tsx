@@ -5,37 +5,37 @@ import { Link } from 'react-router-dom';
 const partnersData = [
   {
     name: 'Cisco Meraki',
-    src: 'https://upload.wikimedia.org/wikipedia/commons/0/03/Cisco_Meraki_logo.svg',
+    src: 'https://upload.wikimedia.org/wikipedia/commons/2/2e/Meraki_Logo_2016_transparent.svg',
     category: 'Réseau & Sécurité',
     description: 'Leader mondial des solutions de réseau gérées dans le cloud.'
   },
   {
     name: 'Ruckus',
-    src: 'https://upload.wikimedia.org/wikipedia/commons/c/c5/Ruckus_Networks_logo.svg',
+    src: 'https://logotyp.us/files/ruckus.svg',
     category: 'Wi-Fi Professionnel',
     description: 'Spécialiste des infrastructures réseau filaires et sans fil.'
   },
   {
     name: 'Aerohive',
-    src: 'https://upload.wikimedia.org/wikipedia/commons/5/52/Aerohive_Networks_logo.svg',
+    src: 'https://upload.wikimedia.org/wikipedia/commons/5/52/Aerohive_Networks_logo_%282018%29.svg',
     category: 'Cloud Networking',
     description: 'Pionnier des solutions Wi-Fi sans contrôleur gérées par le cloud.'
   },
   {
     name: 'Ascom',
-    src: 'https://upload.wikimedia.org/wikipedia/commons/b/b8/Ascom_logo.svg',
+    src: 'https://upload.wikimedia.org/wikipedia/commons/8/8c/Logo_Ascom.svg',
     category: 'Communication Santé',
     description: 'Solutions de communication mobile et de flux de travail.'
   },
   {
-    name: 'Google',
-    src: 'https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_Cloud_Logo.svg',
+    name: 'Google Cloud',
+    src: 'https://upload.wikimedia.org/wikipedia/commons/1/1a/Google_Cloud_logo.svg',
     category: 'Cloud & Collaboration',
     description: 'Solutions cloud et outils de collaboration pour entreprises.'
   },
   {
     name: 'Yealink',
-    src: 'https://upload.wikimedia.org/wikipedia/commons/2/20/Yealink_logo.svg',
+    src: 'https://upload.wikimedia.org/wikipedia/commons/c/c5/Yealink_logo.png',
     category: 'Terminaux IP',
     description: 'Fournisseur mondial de solutions de terminal de communication unifiée.'
   },
@@ -70,7 +70,7 @@ const partnersData = [
     description: 'Réseau de connectivité très haut débit pour entreprises.'
   },
   {
-    name: 'OVH',
+    name: 'OVHcloud',
     src: 'https://upload.wikimedia.org/wikipedia/commons/b/b6/Logo_OVH.svg',
     category: 'Cloud & Hébergement',
     description: 'Leader européen du cloud et des infrastructures internet.'
