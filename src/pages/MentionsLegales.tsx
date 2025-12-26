@@ -10,18 +10,19 @@ export default function MentionsLegales() {
         <div className="max-w-4xl mx-auto prose prose-blue">
           <h1 className="text-4xl font-bold mb-8 text-[#003366]">Mentions Légales</h1>
           
-          <section className="mb-8">
-            <h2 className="text-2xl font-semibold mb-4 text-[#003366]">1. Présentation du site</h2>
-            <p>
-              En vertu de l'article 6 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique, il est précisé aux utilisateurs du site l'identité des différents intervenants dans le cadre de sa réalisation et de son suivi :
-            </p>
-            <p>
-              <strong>Propriétaire :</strong> T-LINK<br />
-              <strong>Siège social :</strong> [Votre Adresse]<br />
-              <strong>SIRET :</strong> [Votre SIRET]<br />
-              <strong>Responsable publication :</strong> T-LINK – contact@t-link.fr
-            </p>
-          </section>
+            <section className="mb-8">
+              <h2 className="text-2xl font-semibold mb-4 text-[#003366]">1. Présentation du site</h2>
+              <p>
+                En vertu de l'article 6 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique, il est précisé aux utilisateurs du site l'identité des différents intervenants dans le cadre de sa réalisation et de son suivi :
+              </p>
+              <p>
+                <strong>Propriétaire :</strong> T-LINK NETWORK OPERATEUR<br />
+                <strong>Siège social :</strong> 6 Bd des Monts d'Or, 69580 Sathonay-Camp<br />
+                <strong>Téléphone :</strong> 04 26 78 75 35<br />
+                <strong>Email :</strong> contact@t-link.fr<br />
+                <strong>Responsable publication :</strong> T-LINK – contact@t-link.fr
+              </p>
+            </section>
 
           <section className="mb-8">
             <h2 className="text-2xl font-semibold mb-4 text-[#003366]">2. Hébergement</h2>

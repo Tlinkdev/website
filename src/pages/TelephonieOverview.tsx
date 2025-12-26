@@ -1,6 +1,7 @@
 import React from "react";
 import { Layout } from "@/components/layout/Layout";
 import { Link } from "react-router-dom";
+import { SEO } from "@/components/SEO";
 import { 
   Phone, 
   Cloud, 
@@ -13,37 +14,15 @@ import {
   Globe,
   MessageSquare
 } from "lucide-react";
-import heroImg from "../assets/pages/telephonie-overview/hero.jpg";
-import mainImg from "../assets/services/connectivity.jpg";
 
 export function TelephonieOverview() {
-  const services = [
-    {
-      title: "Fixe VoIP / SIP",
-      description: "Optimisez vos communications avec le Trunk SIP et préparez la fin du réseau cuivre.",
-      icon: <Network className="h-8 w-8 text-primary" />,
-      href: "/offres/telephonie/voip-sip",
-      features: ["Trunk SIP", "Économies immédiates", "Qualité HD", "Migration cuivre"]
-    },
-    {
-      title: "Téléphonie Hébergée",
-      description: "Un standard téléphonique 100% cloud, flexible et sans investissement matériel.",
-      icon: <Cloud className="h-8 w-8 text-accent" />,
-      href: "/offres/telephonie/hebergee",
-      features: ["Centrex IP", "Zéro maintenance", "Plug & Play", "Administration simple"]
-    },
-    {
-      title: "Téléphonie Unifiée",
-      description: "Regroupez tous vos outils : voix, vidéo, messagerie et collaboration mobile.",
-      icon: <Smartphone className="h-8 w-8 text-blue-500" />,
-      href: "/offres/telephonie/unifiee",
-      features: ["Convergence fixe-mobile", "Vidéoconférence", "Softphone", "Messagerie unique"]
-    }
-  ];
-
   return (
-      <Layout>
-        {/* Hero Section */}
+    <Layout>
+      <SEO 
+        title="Solutions Téléphonie" 
+        description="Standard téléphonique hébergé, VoIP, Trunk SIP et Communication Unifiée. Modernisez vos communications d'entreprise."
+      />
+      {/* Hero Section */}
         <section className="relative pt-32 pb-20 overflow-hidden min-h-[50vh] flex items-center -mt-20">
           <div 
             className="absolute inset-0 z-0"

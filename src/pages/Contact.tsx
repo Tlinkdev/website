@@ -106,15 +106,15 @@ export function Contact() {
     <Layout>
         {/* Hero Section */}
         <section className="relative pt-32 pb-20 overflow-hidden min-h-[50vh] flex items-center -mt-20">
-          <div className="absolute inset-0 z-0">
-            <img 
-              src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/images-FIBRE-DEDIEE-1766163893091.jpg?width=8000&height=8000&resize=contain" 
-              alt="Contact Background" 
-              className="w-full h-full object-cover"
-              loading="eager"
-              fetchpriority="high"
-            />
-          </div>
+            <div className="absolute inset-0 z-0">
+              <img 
+                src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/images-FIBRE-DEDIEE-1766163893091.jpg?width=1920&height=1080&resize=cover" 
+                alt="Contact Background" 
+                className="w-full h-full object-cover"
+                loading="eager"
+                fetchpriority="high"
+              />
+            </div>
         {/* Dark Gradient Overlay */}
         <div className="absolute inset-0 bg-gradient-to-br from-[#0F172A]/95 via-[#0F172A]/85 to-[#2563EB]/40 z-[1]" />
         

@@ -1,5 +1,6 @@
 import React, { Suspense, lazy } from "react";
 import { Layout } from "@/components/layout/Layout";
+import { SEO } from "@/components/SEO";
 import Hero from "@/components/sections/hero";
 import AboutDedicated from "@/components/sections/about-dedicated";
 import SolutionsOverview from "@/components/sections/solutions-overview";
@@ -18,6 +19,10 @@ const SectionFallback = () => <div className="min-h-[200px] bg-[#0f172a]/5 anima
 const Index = () => {
   return (
     <Layout>
+      <SEO 
+        title="Accueil" 
+        description="Opérateur télécom B2B spécialisé dans les solutions de communication d'entreprise. Fibre optique, VoIP, Standard téléphonique hébergé et solutions de communication unifiée."
+      />
       <Hero />
       <Suspense fallback={<SectionFallback />}>
         <AboutDedicated />

@@ -269,43 +269,43 @@ export const PolitiqueConfidentialite = () => {
                             Vous avez le droit de refuser que vos données soient utilisées ou cédées à des partenaires tiers à des fins marketing. Ce refus n'affecte en rien votre utilisation du site.
                           </p>
                         </div>
-                        <div>
-                          <h4 className="text-slate-900">6.2 Droit d'accès et de rectification</h4>
-                          <p>
-                            Vous disposez d'un droit d'accès et de rectification en envoyant un email à <a href="mailto:web@webdekech.com" className="font-semibold">web@webdekech.com</a>.
-                          </p>
+                          <div>
+                            <h4 className="text-slate-900">6.2 Droit d'accès et de rectification</h4>
+                            <p>
+                              Vous disposez d'un droit d'accès et de rectification en envoyant un email à <a href="mailto:contact@t-link.fr" className="font-semibold">contact@t-link.fr</a>.
+                            </p>
+                          </div>
                         </div>
-                      </div>
-                    </section>
-
-                    {/* Section 7 */}
-                    <section id="fermeture" className="scroll-mt-24 mb-16">
-                      <div className="flex items-center gap-3 mb-6">
-                        <div className="p-2 bg-blue-50 rounded-lg text-primary-blue">
-                          <UserX className="w-6 h-6" />
+                      </section>
+  
+                      {/* Section 7 */}
+                      <section id="fermeture" className="scroll-mt-24 mb-16">
+                        <div className="flex items-center gap-3 mb-6">
+                          <div className="p-2 bg-blue-50 rounded-lg text-primary-blue">
+                            <UserX className="w-6 h-6" />
+                          </div>
+                          <h2 className="m-0">7. Fermeture de compte</h2>
                         </div>
-                        <h2 className="m-0">7. Fermeture de compte</h2>
-                      </div>
-                      <p>
-                        Vous pouvez demander la fermeture de votre compte et la suppression de vos données à tout moment par email. Nous conserverons uniquement les données légalement obligatoires pour la durée autorisée.
-                      </p>
-                    </section>
-
-                    {/* Section 8 */}
-                    <section id="mentions" className="scroll-mt-24 mb-16">
-                      <div className="flex items-center gap-3 mb-6">
-                        <div className="p-2 bg-blue-50 rounded-lg text-primary-blue">
-                          <Scale className="w-6 h-6" />
+                        <p>
+                          Vous pouvez demander la fermeture de votre compte et la suppression de vos données à tout moment par email. Nous conserverons uniquement les données légalement obligatoires pour la durée autorisée.
+                        </p>
+                      </section>
+  
+                      {/* Section 8 */}
+                      <section id="mentions" className="scroll-mt-24 mb-16">
+                        <div className="flex items-center gap-3 mb-6">
+                          <div className="p-2 bg-blue-50 rounded-lg text-primary-blue">
+                            <Scale className="w-6 h-6" />
+                          </div>
+                          <h2 className="m-0">8. Mentions légales</h2>
                         </div>
-                        <h2 className="m-0">8. Mentions légales</h2>
-                      </div>
-                      <p>
-                        L'inscription à nos services est 100% gratuite. Le site a pour objet de permettre aux utilisateurs de bénéficier d'offres promotionnelles.
-                      </p>
-                      <p className="font-medium text-slate-900">
-                        Hébergement technique et conception du site : WEBDEKECH
-                      </p>
-                    </section>
+                        <p>
+                          L'inscription à nos services est 100% gratuite. Le site a pour objet de permettre aux utilisateurs de bénéficier d'offres de services télécoms.
+                        </p>
+                        <p className="font-medium text-slate-900">
+                          Édition et conception du site : T-LINK NETWORK OPERATEUR
+                        </p>
+                      </section>
 
                     {/* Section 9 */}
                     <section id="rgpd" className="scroll-mt-24">

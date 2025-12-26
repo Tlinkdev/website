@@ -72,18 +72,24 @@ export function AdminDashboard() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const session = localStorage.getItem("admin_user");
-    if (!session) {
-      navigate("/admin/login");
-      return;
-    }
-    try {
-      const user = JSON.parse(session);
+    const checkSession = async () => {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) {
+        navigate("/admin/login");
+        return;
+      }
+      
+      const user = {
+        id: session.user.id,
+        username: session.user.email?.split("@")[0] || "Admin",
+        role: session.user.user_metadata?.role || "admin"
+      };
+      
       setCurrentUser(user);
-    } catch (e) {
-      navigate("/admin/login");
-    }
-    fetchData();
+      fetchData();
+    };
+
+    checkSession();
   }, [navigate]);
 
   useEffect(() => {
@@ -104,13 +110,10 @@ export function AdminDashboard() {
         .select("*")
         .order("created_at", { ascending: false });
       
-      const { data: usr } = await supabase.from("users_management").select("*");
-      
       if (subs) {
         setSubmissions(subs);
         setFilteredSubmissions(subs);
       }
-      if (usr) setUsers(usr);
     } catch (err) {
       toast.error("Erreur de chargement des données");
     } finally {
@@ -118,8 +121,8 @@ export function AdminDashboard() {
     }
   };
 
-  const handleLogout = () => {
-    localStorage.removeItem("admin_user");
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
     navigate("/admin/login");
   };
 

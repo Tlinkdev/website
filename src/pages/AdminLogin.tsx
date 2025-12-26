@@ -13,32 +13,29 @@ export function AdminLogin() {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-
-    try {
-      const { data, error } = await supabase
-        .from("users_management")
-        .select("*")
-        .eq("username", username)
-        .eq("password", password)
-        .single();
-
-      if (error || !data) {
-        toast.error("Identifiants incorrects");
-        return;
+    const handleLogin = async (e: React.FormEvent) => {
+      e.preventDefault();
+      setLoading(true);
+  
+      try {
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email: username.includes("@") ? username : `${username}@t-link.fr`,
+          password: password,
+        });
+  
+        if (error) {
+          toast.error("Identifiants incorrects ou compte non activé");
+          return;
+        }
+  
+        toast.success("Connexion réussie");
+        navigate("/admin/dashboard");
+      } catch (err) {
+        toast.error("Une erreur est survenue");
+      } finally {
+        setLoading(false);
       }
-
-      localStorage.setItem("admin_user", JSON.stringify(data));
-      toast.success("Connexion réussie");
-      navigate("/admin/dashboard");
-    } catch (err) {
-      toast.error("Une erreur est survenue");
-    } finally {
-      setLoading(false);
-    }
-  };
+    };
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4 bg-slate-50">
