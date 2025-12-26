@@ -67,11 +67,11 @@ export const Header = () => {
       {
         title: "T-Link",
         href: "/t-link",
-        submenu: [
-          { label: "La société", href: "/t-link/societe" },
-          { label: "Nos partenaires", href: "/t-link/partenaires" },
-          { label: "Engagements et valeurs", href: "/t-link/engagements" },
-        ],
+          submenu: [
+            { label: "À propos", href: "/a-propos" },
+            { label: "Nos partenaires", href: "/t-link/partenaires" },
+            { label: "Engagements et valeurs", href: "/t-link/engagements" },
+          ],
       },
     { title: "Formation", href: "/formation" },
     { title: "Support", href: "https://support.tlinkoperateur.com/support/" },

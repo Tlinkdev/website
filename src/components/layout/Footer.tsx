@@ -90,12 +90,12 @@ export const Footer = () => {
 
             <div className="lg:col-span-2">
               <h3 className="text-white font-bold text-sm uppercase tracking-wider mb-8">T-Link</h3>
-              <ul className="space-y-4">
-                  {[
-                    { label: 'La société', href: '/t-link/societe' },
-                    { label: 'Nos partenaires', href: '/t-link/partenaires' },
-                    { label: 'Engagements', href: '/t-link/engagements' }
-                  ].map((item) => (
+                <ul className="space-y-4">
+                    {[
+                      { label: 'À propos', href: '/a-propos' },
+                      { label: 'Nos partenaires', href: '/t-link/partenaires' },
+                      { label: 'Engagements', href: '/t-link/engagements' }
+                    ].map((item) => (
                   <li key={item.label}>
                     <Link to={item.href} className="text-[#94a3b8] text-sm hover:text-white transition-colors">{item.label}</Link>
                   </li>

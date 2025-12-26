@@ -40,6 +40,7 @@ const AdminDashboard = lazy(() => import("./pages/AdminDashboard").then(module =
 const RelationClient = lazy(() => import("./pages/RelationClient"));
 const TLinkOverview = lazy(() => import("./pages/TLinkOverview"));
 const Societe = lazy(() => import("./pages/Societe"));
+const About = lazy(() => import("./pages/About"));
 const Partenaires = lazy(() => import("./pages/Partenaires"));
 const MentionsLegales = lazy(() => import("./pages/MentionsLegales"));
 const PolitiqueConfidentialite = lazy(() => import("./pages/PolitiqueConfidentialite"));
@@ -104,8 +105,9 @@ const App = () => (
                 <Route path="/audit" element={<Audit />} />
                 <Route path="/relation-clients" element={<RelationClient />} />
                 <Route path="/t-link" element={<TLinkOverview />} />
-                <Route path="/t-link/societe" element={<Societe />} />
-                <Route path="/t-link/partenaires" element={<Partenaires />} />
+                  <Route path="/t-link/societe" element={<Societe />} />
+                  <Route path="/a-propos" element={<About />} />
+                  <Route path="/t-link/partenaires" element={<Partenaires />} />
                   <Route path="/t-link/engagements" element={<Engagements />} />
                   <Route path="/equipements" element={<Navigate to="/offres/equipements" replace />} />
                   <Route path="/equipement" element={<Navigate to="/offres/equipements" replace />} />
