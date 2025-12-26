@@ -63,16 +63,17 @@ const PlaceholderPage = () => (
 
 const App = () => (
   <HelmetProvider>
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Preloader />
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
-          <ScrollToTop />
-          <CookieConsent />
-          <Suspense fallback={<Preloader />}>
-            <Routes>
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <Toaster />
+          <Sonner />
+          <BrowserRouter>
+            <Preloader />
+            <ScrollToTop />
+            <CookieConsent />
+            <Suspense fallback={null}>
+              <Routes>
+
               <Route path="/" element={<Index />} />
               
               {/* Offres */}
@@ -120,8 +121,10 @@ const App = () => (
               <Route path="/admin/dashboard" element={<AdminDashboard />} />
 
               <Route path="*" element={<NotFound />} />
-            </Routes>
+              </Routes>
+            </div>
           </Suspense>
+
         </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>

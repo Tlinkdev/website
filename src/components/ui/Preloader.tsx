@@ -1,21 +1,24 @@
 import React, { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
+import { useLocation } from 'react-router-dom';
 
 export const Preloader = () => {
   const [loading, setLoading] = useState(true);
   const [shouldRender, setShouldRender] = useState(true);
+  const location = useLocation();
+  const [lastPath, setLastPath] = useState(location.pathname);
 
   useEffect(() => {
-    // Hide preloader when window is fully loaded
     const handleLoad = () => {
       setLoading(false);
     };
 
+    // Initial Load
     if (document.readyState === 'complete') {
-      handleLoad();
+      const timeout = setTimeout(handleLoad, 500);
+      return () => clearTimeout(timeout);
     } else {
       window.addEventListener('load', handleLoad);
-      // Fallback: hide anyway after 2 seconds instead of 3
       const timeout = setTimeout(handleLoad, 2000);
       return () => {
         window.removeEventListener('load', handleLoad);
@@ -24,11 +27,26 @@ export const Preloader = () => {
     }
   }, []);
 
+  // Handle route changes
+  useEffect(() => {
+    if (location.pathname !== lastPath) {
+      setLastPath(location.pathname);
+      setShouldRender(true);
+      setLoading(true);
+
+      // Transition duration for navigation
+      const timer = setTimeout(() => {
+        setLoading(false);
+      }, 500);
+      return () => clearTimeout(timer);
+    }
+  }, [location.pathname, lastPath]);
+
   useEffect(() => {
     if (!loading) {
       const timer = setTimeout(() => {
         setShouldRender(false);
-      }, 400); // Match transition duration
+      }, 400);
       return () => clearTimeout(timer);
     }
   }, [loading]);
