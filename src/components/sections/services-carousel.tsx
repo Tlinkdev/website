@@ -11,9 +11,10 @@ import {
   ShieldCheck, 
   Cpu, 
   Activity, 
-  Smartphone,
-  ArrowRight
-} from "lucide-react";
+    Smartphone,
+    ArrowRight,
+    Eye
+  } from "lucide-react";
 import { Tilt } from "@/components/ui/micro-interactions";
 
 interface ServiceCardProps {
@@ -118,6 +119,11 @@ const ServicesCarousel = () => {
     if (emblaApi) emblaApi.scrollNext();
   }, [emblaApi]);
 
+  const showAllServices = () => {
+    const allServices = services.map(s => `${s.title}: ${s.description}`).join('\n');
+    alert(`Nos Services :\n\n${allServices}`);
+  };
+
   const onSelect = useCallback(() => {
     if (!emblaApi) return;
     setCanScrollPrev(emblaApi.canScrollPrev());
@@ -152,11 +158,19 @@ const ServicesCarousel = () => {
             </p>
           </div>
           
-          {/* Navigation Controls */}
-          <div className="flex gap-4">
-            <button
-              onClick={scrollPrev}
-              disabled={!canScrollPrev}
+            {/* Navigation Controls */}
+            <div className="flex gap-4">
+              <button
+                onClick={showAllServices}
+                className="w-14 h-14 rounded-full border border-[#0F172A]/10 bg-white/50 backdrop-blur-md flex items-center justify-center text-[#2563EB] transition-all duration-300 hover:bg-[#2563EB] hover:border-[#2563EB] hover:text-white hover:scale-110 cursor-pointer shadow-[0_0_20px_rgba(37,99,235,0.2)]"
+                title="Tout afficher"
+                aria-label="Tout afficher"
+              >
+                <Eye className="h-6 w-6" />
+              </button>
+              <button
+                onClick={scrollPrev}
+                disabled={!canScrollPrev}
               className={`w-14 h-14 rounded-full border border-[#0F172A]/10 bg-white/50 backdrop-blur-md flex items-center justify-center text-[#0F172A] transition-all duration-300 ${
                 canScrollPrev 
                   ? "hover:bg-[#2563EB] hover:border-[#2563EB] hover:text-white hover:scale-110 cursor-pointer shadow-[0_0_20px_rgba(37,99,235,0.3)]" 
