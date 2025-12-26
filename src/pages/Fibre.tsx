@@ -1,5 +1,6 @@
 import React from "react";
 import { Layout } from "@/components/layout/Layout";
+import { SEO } from "@/components/SEO";
 import { Link } from "react-router-dom";
 import mutualiseeImg from "../assets/pages/fibre/mutualisee.jpg";
 import mutualiseeNewImg from "../assets/pages/fibre/mutualisee_new.jpg";
@@ -60,9 +61,13 @@ export function Fibre() {
     }
   ];
 
-  return (
-      <Layout>
-          {/* Hero Section */}
+    return (
+        <Layout>
+            <SEO 
+              title="Fibre Optique Pro (FTTH & FTTO) | Très Haut Débit B2B" 
+              description="Découvrez nos solutions de fibre optique pour entreprises. Fibre mutualisée (FTTH) ou dédiée (FTTO) avec débits garantis et GTR 4h."
+            />
+            {/* Hero Section */}
           <section className="relative pt-32 pb-20 overflow-hidden min-h-[70vh] flex items-center -mt-20">
             <div className="absolute inset-0 z-0">
                 <img 

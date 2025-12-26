@@ -17,11 +17,46 @@ const BlueCtaInfrastructure = lazy(() => import("@/components/sections/blue-cta-
 const SectionFallback = () => <div className="min-h-[200px] bg-[#0f172a]/5 animate-pulse" />;
 
 const Index = () => {
+  const localBusinessData = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "T-Link Network Operateur",
+    "image": "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/logo-tlink-D5qTB_pD-1.png",
+    "@id": "https://t-link.fr",
+    "url": "https://t-link.fr",
+    "telephone": "04 26 78 75 35",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "6 Bd des Monts d'Or",
+      "addressLocality": "Sathonay-Camp",
+      "postalCode": "69580",
+      "addressCountry": "FR"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 45.8167,
+      "longitude": 4.8667
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "09:00",
+      "closes": "18:30"
+    }
+  };
+
   return (
     <Layout>
       <SEO 
-        title="Accueil" 
-        description="Opérateur télécom B2B spécialisé dans les solutions de communication d'entreprise. Fibre optique, VoIP, Standard téléphonique hébergé et solutions de communication unifiée."
+        title="Opérateur Télécom B2B | Solutions Fibre, VoIP & Réseaux" 
+        description="T-Link est votre opérateur télécom spécialisé en solutions de téléphonie sur IP, accès internet Fibre et xDSL, et infrastructures réseaux pour entreprises."
+        structuredData={localBusinessData}
       />
       <Hero />
       <Suspense fallback={<SectionFallback />}>

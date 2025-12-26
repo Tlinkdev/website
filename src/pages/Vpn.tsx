@@ -1,5 +1,6 @@
 import React from "react";
 import { Layout } from "@/components/layout/Layout";
+import { SEO } from "@/components/SEO";
 import { Link } from "react-router-dom";
 import { 
   Shield, 
@@ -46,9 +47,13 @@ export function Vpn() {
     "Hébergement d'applications"
   ];
 
-  return (
-      <Layout>
-          {/* Hero Section */}
+    return (
+        <Layout>
+            <SEO 
+              title="VPN IP MPLS & Interconnexion de Sites | Réseau Privé Managé" 
+              description="Sécurisez vos échanges inter-sites avec nos solutions VPN IP MPLS. Architecture Any-to-Any, débits garantis et supervision en temps réel."
+            />
+            {/* Hero Section */}
           <section className="relative pt-32 pb-20 overflow-hidden min-h-[70vh] flex items-center -mt-20">
               <div className="absolute inset-0 z-0">
                 <img 

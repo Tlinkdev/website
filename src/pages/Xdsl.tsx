@@ -1,5 +1,6 @@
 import React from "react";
 import { Layout } from "@/components/layout/Layout";
+import { SEO } from "@/components/SEO";
 import { Link } from "react-router-dom";
 import heroImg from "../assets/pages/xdsl/hero.jpg";
 import infraImg from "../assets/pages/xdsl/detail.jpg";
@@ -58,9 +59,13 @@ export function Xdsl() {
     }
   ];
 
-  return (
-      <Layout>
-          {/* Hero Section */}
+    return (
+        <Layout>
+            <SEO 
+              title="Connexions Internet xDSL (ADSL, VDSL, SDSL) | Réseau Cuivre" 
+              description="Découvrez nos solutions internet cuivre pour entreprises. De l'ADSL économique au SDSL professionnel avec débits symétriques garantis et GTR 4h."
+            />
+            {/* Hero Section */}
           <section className="relative pt-32 pb-20 overflow-hidden min-h-[50vh] flex items-center -mt-20">
             <div className="absolute inset-0 z-0">
                 <img 
@@ -196,9 +201,45 @@ export function Xdsl() {
             </div>
           </div>
         </div>
-      </section>
-    </Layout>
-  );
-}
+        </section>
+
+        {/* Comparison Table */}
+        <section className="py-24 bg-white">
+          <div className="container mx-auto px-4">
+            <h2 className="text-3xl font-display font-bold text-slate-900 mb-12 text-center">Comparatif Technique</h2>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100">
+                <thead>
+                  <tr className="bg-slate-50 border-b border-slate-100">
+                    <th className="p-6 font-bold text-slate-900">Caractéristique</th>
+                    <th className="p-6 font-bold text-slate-900">ADSL</th>
+                    <th className="p-6 font-bold text-slate-900">VDSL</th>
+                    <th className="p-6 font-bold text-slate-900">SDSL</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-50">
+                  {[
+                    { label: "Débit Descendant (Download)", adsl: "Jusqu'à 20 Mb/s", vdsl: "Jusqu'à 100 Mb/s", sdsl: "Jusqu'à 20 Mb/s" },
+                    { label: "Débit Montant (Upload)", adsl: "Jusqu'à 1 Mb/s", vdsl: "Jusqu'à 20 Mb/s", sdsl: "Jusqu'à 20 Mb/s (Symétrique)" },
+                    { label: "Débit Garanti", adsl: "Non", vdsl: "Non", sdsl: "Oui (100%)" },
+                    { label: "GTR (Garantie de Rétablissement)", adsl: "Best effort", vdsl: "Best effort", sdsl: "4 Heures" },
+                    { label: "Usage recommandé", adsl: "Bureautique légère", vdsl: "Multimédia, Cloud", sdsl: "SaaS, VoIP, VPN" }
+                  ].map((row, i) => (
+                    <tr key={i} className="hover:bg-slate-50/50 transition-colors">
+                      <td className="p-6 font-semibold text-slate-700">{row.label}</td>
+                      <td className="p-6 text-slate-600">{row.adsl}</td>
+                      <td className="p-6 text-slate-600">{row.vdsl}</td>
+                      <td className="p-6 text-slate-600 font-bold text-primary">{row.sdsl}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </Layout>
+    );
+  }
+
 
 export default Xdsl;
