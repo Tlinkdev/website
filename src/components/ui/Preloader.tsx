@@ -27,20 +27,30 @@ export const Preloader = () => {
     }
   }, []);
 
-  // Handle route changes
-  useEffect(() => {
-    if (location.pathname !== lastPath) {
-      setLastPath(location.pathname);
-      setShouldRender(true);
-      setLoading(true);
+    // Handle route changes
+    useEffect(() => {
+      if (location.pathname !== lastPath) {
+        setLastPath(location.pathname);
+        setShouldRender(true);
+        setLoading(true);
 
-      // Transition duration for navigation
-      const timer = setTimeout(() => {
-        setLoading(false);
-      }, 500);
-      return () => clearTimeout(timer);
-    }
-  }, [location.pathname, lastPath]);
+        const handlePageReady = () => {
+          setLoading(false);
+        };
+
+        window.addEventListener('page-ready', handlePageReady);
+
+        // Fallback safety timeout
+        const timer = setTimeout(() => {
+          setLoading(false);
+        }, 3000);
+
+        return () => {
+          window.removeEventListener('page-ready', handlePageReady);
+          clearTimeout(timer);
+        };
+      }
+    }, [location.pathname, lastPath]);
 
   useEffect(() => {
     if (!loading) {

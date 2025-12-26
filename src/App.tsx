@@ -120,12 +120,11 @@ const App = () => (
               <Route path="/admin/login" element={<AdminLogin />} />
               <Route path="/admin/dashboard" element={<AdminDashboard />} />
 
-              <Route path="*" element={<NotFound />} />
-              </Routes>
-            </div>
-          </Suspense>
+                <Route path="*" element={<NotFound />} />
+                </Routes>
+            </Suspense>
 
-        </BrowserRouter>
+          </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>
   </HelmetProvider>

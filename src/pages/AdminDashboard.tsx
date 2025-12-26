@@ -72,6 +72,10 @@ export function AdminDashboard() {
   const navigate = useNavigate();
 
   useEffect(() => {
+    window.dispatchEvent(new CustomEvent('page-ready'));
+  }, []);
+
+  useEffect(() => {
     const checkSession = async () => {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) {
