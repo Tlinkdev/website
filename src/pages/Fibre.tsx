@@ -68,27 +68,15 @@ export function Fibre() {
               description="Découvrez nos solutions de fibre optique pour entreprises. Fibre mutualisée (FTTH) ou dédiée (FTTO) avec débits garantis et GTR 4h."
             />
             {/* Hero Section */}
-          <section className="relative pt-32 pb-20 overflow-hidden min-h-[70vh] flex items-center -mt-20">
-            <div className="absolute inset-0 z-0">
-                <img 
-                  src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/images-FIBRE-DEDIEE-1766163893091.jpg?width=1200&quality=80&format=webp" 
-                  alt="Fibre Optique Background" 
-                  className="w-full h-full object-cover"
-                  width="1200"
-                  height="800"
-                  loading="eager"
-                  fetchpriority="high"
-                />
-            </div>
-          {/* Dark Gradient Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-br from-[#0F172A]/95 via-[#0F172A]/85 to-[#2563EB]/40 z-[1]" />
-          
-          {/* Radial Glow Effect */}
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#2DD4BF]/20 via-transparent to-transparent z-[1]" />
-
-          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white to-transparent z-[2]" />
-          
-            <div className="container mx-auto px-4 relative z-10">
+            <section className="relative min-h-[70vh] flex items-center pt-40 pb-24 overflow-hidden bg-deep-navy -mt-20">
+              <div className="absolute inset-0 z-0">
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(37,99,235,0.2),transparent_70%)]" />
+                <div className="absolute top-0 left-0 w-full h-full opacity-[0.05]" 
+                     style={{ backgroundImage: 'radial-gradient(#fff 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
+                <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-white via-white/40 to-transparent" />
+              </div>
+              
+              <div className="container mx-auto px-4 relative z-10">
               <div className="max-w-4xl">
                 <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 mb-6 animate-in fade-in duration-700">
                   <span className="w-2 h-2 bg-[#2DD4BF] rounded-full animate-pulse shadow-[0_0_8px_rgba(45,212,191,0.8)]"></span>
