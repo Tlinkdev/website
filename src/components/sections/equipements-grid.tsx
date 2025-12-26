@@ -115,7 +115,7 @@ const EquipementsGrid = () => {
           
           <div className="grid lg:grid-cols-2 gap-12 items-center relative z-10">
             <div>
-              <h3 className="text-2xl md:text-3xl font-display font-bold mb-6">
+                <h3 className="text-2xl md:text-3xl font-display font-bold mb-6 text-white">
                 Besoin d'un conseil technique ?
               </h3>
               <p className="text-white/70 text-lg mb-8 font-sans">
@@ -140,22 +140,22 @@ const EquipementsGrid = () => {
             <div className="grid grid-cols-2 gap-6">
               <div className="p-6 bg-white/5 rounded-2xl border border-white/10">
                 <Cpu className="h-8 w-8 text-accent mb-4" />
-                <h4 className="font-bold mb-2 font-display text-lg">Interopérabilité</h4>
+                <h4 className="font-bold mb-2 font-display text-lg text-white">Interopérabilité</h4>
                 <p className="text-sm text-white/50 font-sans">Solutions certifiées compatibles multi-constructeurs.</p>
               </div>
               <div className="p-6 bg-white/5 rounded-2xl border border-white/10">
                 <Monitor className="h-8 w-8 text-[#2DD4BF] mb-4" />
-                <h4 className="font-bold mb-2 font-display text-lg">Maintenance</h4>
+                <h4 className="font-bold mb-2 font-display text-lg text-white">Maintenance</h4>
                 <p className="text-sm text-white/50 font-sans">Garantie matériel et support technique premium.</p>
               </div>
               <div className="p-6 bg-white/5 rounded-2xl border border-white/10">
                 <Users className="h-8 w-8 text-blue-500 mb-4" />
-                <h4 className="font-bold mb-2 font-display text-lg">Formation</h4>
+                <h4 className="font-bold mb-2 font-display text-lg text-white">Formation</h4>
                 <p className="text-sm text-white/50 font-sans">Accompagnement à la prise en main des équipements.</p>
               </div>
               <div className="p-6 bg-white/5 rounded-2xl border border-white/10">
                 <Shield className="h-8 w-8 text-indigo-500 mb-4" />
-                <h4 className="font-bold mb-2 font-display text-lg">Qualité</h4>
+                <h4 className="font-bold mb-2 font-display text-lg text-white">Qualité</h4>
                 <p className="text-sm text-white/50 font-sans">Matériels testés et approuvés par nos laboratoires.</p>
               </div>
             </div>
