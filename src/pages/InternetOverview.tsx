@@ -13,6 +13,33 @@ import {
   Unplug
 } from "lucide-react";
 
+import heroImg from "@/assets/pages/fibre/hero.jpg";
+import mainImg from "@/assets/services/connectivity.jpg";
+
+const services = [
+  {
+    title: "Fibre Optique",
+    description: "Accédez au Très Haut Débit avec nos solutions FTTH et FTTO adaptées à vos exigences de performance.",
+    icon: <Zap className="h-8 w-8 text-primary" />,
+    href: "/offres/internet/fibre",
+    features: ["Débits jusqu'à 10 Gbps", "GTR 4h incluse (FTTO)", "IP Fixe incluse"]
+  },
+  {
+    title: "Solutions xDSL",
+    description: "Une connectivité fiable et éprouvée pour les usages courants ou en secours de votre lien principal.",
+    icon: <Unplug className="h-8 w-8 text-primary" />,
+    href: "/offres/internet/xdsl",
+    features: ["ADSL / VDSL / SDSL", "Déploiement rapide", "Idéal lien de secours"]
+  },
+  {
+    title: "Réseaux VPN & MPLS",
+    description: "Interconnectez vos sites distants de manière sécurisée et optimisez vos flux métiers.",
+    icon: <Network className="h-8 w-8 text-primary" />,
+    href: "/offres/internet/vpn",
+    features: ["Sécurité maximale", "Priorisation des flux", "Gestion centralisée"]
+  }
+];
+
 export function InternetOverview() {
   return (
     <Layout>

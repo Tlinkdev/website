@@ -14,6 +14,32 @@ import {
   Rocket
 } from "lucide-react";
 
+import heroImg from "@/assets/telecom-illustration.png";
+
+const sections = [
+  {
+    title: "Notre Société",
+    description: "Découvrez l'histoire de T-Link, notre vision et les valeurs qui animent nos experts au quotidien.",
+    icon: <Building2 className="h-8 w-8 text-primary" />,
+    href: "/t-link/societe",
+    features: ["Expertise reconnue", "Proximité locale", "Indépendance"]
+  },
+  {
+    title: "Nos Partenaires",
+    description: "Nous collaborons avec les leaders technologiques pour vous offrir les solutions les plus performantes du marché.",
+    icon: <Handshake className="h-8 w-8 text-primary" />,
+    href: "/t-link/partenaires",
+    features: ["Écosystème robuste", "Accompagnement", "Synergie"]
+  },
+  {
+    title: "Nos Engagements",
+    description: "La satisfaction client est au cœur de notre démarche. Découvrez nos garanties de service et de qualité.",
+    icon: <Target className="h-8 w-8 text-primary" />,
+    href: "/t-link/engagements",
+    features: ["GTR garantie", "Support dédié", "Souveraineté"]
+  }
+];
+
 export function TLinkOverview() {
   return (
     <Layout>
@@ -28,7 +54,8 @@ export function TLinkOverview() {
           style={{
             backgroundImage: `url(${heroImg})`,
             backgroundSize: 'cover',
-            backgroundPosition: 'center'
+            backgroundPosition: 'center',
+            opacity: 0.2
           }}
         />
         <div className="absolute inset-0 bg-gradient-to-br from-[#0F172A]/95 via-[#0F172A]/85 to-[#2563EB]/40 z-[1]" />
