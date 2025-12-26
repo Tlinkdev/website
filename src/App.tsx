@@ -65,6 +65,7 @@ const App = () => (
   <HelmetProvider>
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
+        <Preloader />
         <Toaster />
         <Sonner />
         <BrowserRouter>

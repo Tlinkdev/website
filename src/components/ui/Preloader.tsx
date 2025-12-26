@@ -8,17 +8,15 @@ export const Preloader = () => {
   useEffect(() => {
     // Hide preloader when window is fully loaded
     const handleLoad = () => {
-      setTimeout(() => {
-        setLoading(false);
-      }, 200); // Reduced delay for better perceived performance
+      setLoading(false);
     };
 
     if (document.readyState === 'complete') {
       handleLoad();
     } else {
       window.addEventListener('load', handleLoad);
-      // Fallback: hide anyway after 3 seconds
-      const timeout = setTimeout(handleLoad, 3000);
+      // Fallback: hide anyway after 2 seconds instead of 3
+      const timeout = setTimeout(handleLoad, 2000);
       return () => {
         window.removeEventListener('load', handleLoad);
         clearTimeout(timeout);
@@ -30,7 +28,7 @@ export const Preloader = () => {
     if (!loading) {
       const timer = setTimeout(() => {
         setShouldRender(false);
-      }, 500); // Match transition duration
+      }, 400); // Match transition duration
       return () => clearTimeout(timer);
     }
   }, [loading]);
@@ -40,7 +38,7 @@ export const Preloader = () => {
   return (
     <div
       className={cn(
-        "fixed inset-0 z-[9999] flex items-center justify-center bg-[#0F172A] transition-opacity duration-500 ease-in-out",
+        "fixed inset-0 z-[9999] flex items-center justify-center bg-[#0F172A] transition-opacity duration-400 ease-in-out",
         !loading ? "opacity-0 pointer-events-none" : "opacity-100"
       )}
     >
