@@ -8,6 +8,7 @@ import React, { Suspense, lazy } from "react";
 import "./index.css";
 import { ScrollToTop } from "./components/layout/ScrollToTop";
 import { CookieConsent } from "./components/layout/CookieConsent";
+import { Preloader } from "./components/ui/Preloader";
 
 // Lazy loading pages
 const Security = lazy(() => import("./pages/Security"));
@@ -48,17 +49,6 @@ const Support = lazy(() => import("./pages/Support"));
 
 const queryClient = new QueryClient();
 
-const PageLoader = () => (
-  <div className="min-h-screen flex items-center justify-center bg-slate-50/50 backdrop-blur-sm fixed inset-0 z-50">
-    <div className="relative">
-      <div className="w-16 h-16 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin"></div>
-      <div className="absolute inset-0 flex items-center justify-center">
-        <div className="w-8 h-8 bg-blue-600 rounded-full animate-pulse"></div>
-      </div>
-    </div>
-  </div>
-);
-
 const PlaceholderPage = () => (
   <div className="min-h-screen flex items-center justify-center bg-slate-50">
     <div className="text-center">
@@ -80,7 +70,7 @@ const App = () => (
         <BrowserRouter>
           <ScrollToTop />
           <CookieConsent />
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<Preloader />}>
             <Routes>
               <Route path="/" element={<Index />} />
               
