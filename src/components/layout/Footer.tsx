@@ -11,18 +11,22 @@ export const Footer = () => {
         {/* Main Footer Content */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 mb-16">
           
-          {/* Company Information & Contact */}
-          <div className="lg:col-span-4 flex flex-col space-y-8">
-              <div className="flex items-center">
-                <img 
-                  src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/logo-tlink-D5qTB_pD-1.png?width=200&quality=80&format=webp"
-                  alt="T-Link Network Operateur"
-                  className="h-12 w-auto"
-                  width="200"
-                  height="48"
-                  loading="lazy"
-                />
-              </div>
+            {/* Company Information & Contact */}
+            <div className="lg:col-span-4 flex flex-col space-y-8">
+                <Link to="/" className="flex items-center gap-3 group">
+                  <img 
+                    src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/logo-tlink-1767011492920.png?width=8000&height=8000&resize=contain"
+                    alt="T-Link Télécom"
+                    className="h-10 w-10 md:h-12 md:w-12 transition-all duration-500 group-hover:rotate-[360deg]"
+                    width="48"
+                    height="48"
+                    loading="lazy"
+                  />
+                  <span className="text-xl md:text-2xl font-bold tracking-tight text-white flex flex-col md:flex-row md:items-center md:gap-1.5">
+                    <span>T-Link</span>
+                    <span className="text-[#2563EB] text-sm md:text-2xl font-semibold md:font-bold">Télécom</span>
+                  </span>
+                </Link>
             
             <p className="text-[#94a3b8] text-sm leading-relaxed max-w-sm">
               Opérateur télécom B2B spécialisé dans les solutions de communication d'entreprise. VoIP, Fibre, Cloud et Communication Unifiée.
