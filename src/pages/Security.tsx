@@ -194,7 +194,7 @@ export function Security() {
             <div className="md:col-span-2">
                <div className="relative h-[500px] rounded-[3rem] overflow-hidden group shadow-2xl">
                   <img 
-                    src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop" 
+                    src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/ChatGPT-Image-29-dec.-2025-16_15_13-1767021334169.png?width=8000&height=8000&resize=contain" 
                     alt="Network Visibility" 
                     className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
                   />
