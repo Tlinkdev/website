@@ -50,7 +50,7 @@ const ManagementIdentity = () => {
                   </span>
                 </h2>
 
-                <p className="font-sans text-base md:text-xl text-slate-100 lg:text-slate-300 leading-relaxed mb-8 md:mb-10 max-w-xl mx-auto lg:mx-0 drop-shadow-md">
+                <p className="font-sans text-lg md:text-xl text-slate-100 leading-relaxed mb-8 md:mb-10 max-w-xl mx-auto lg:mx-0 drop-shadow-md">
                   Nous entendons souvent parler de la manière dont est géré votre dossier télécom. 
                   Pour une meilleure gestion il est nécessaire de vous mettre à disposition des outils 
                   collaboratifs qui nous donnerons les clefs pour répondre de la meilleure manière à vos demandes.
@@ -90,10 +90,10 @@ const ManagementIdentity = () => {
                     <div className="shrink-0 p-2 rounded-lg bg-[#2DD4BF]/10 text-[#2DD4BF] group-hover:scale-110 transition-transform">
                       <item.icon className="w-5 h-5" />
                     </div>
-                    <div>
-                      <h4 className="text-white font-semibold mb-0.5 md:mb-1">{item.title}</h4>
-                      <p className="text-slate-200 text-xs md:text-sm">{item.desc}</p>
-                    </div>
+                      <div>
+                        <h4 className="text-white font-semibold mb-0.5 md:mb-1">{item.title}</h4>
+                        <p className="text-slate-100 text-sm md:text-base">{item.desc}</p>
+                      </div>
                   </motion.div>
                 ))}
               </motion.div>

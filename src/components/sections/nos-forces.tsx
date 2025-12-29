@@ -52,9 +52,9 @@ const NosForcesSection = () => {
                 T-Link Network ?
               </span>
             </h2>
-            <p className="text-xl text-slate-200 leading-relaxed max-w-xl">
-              Plus qu'un simple opérateur, nous sommes le partenaire stratégique de votre performance numérique.
-            </p>
+              <p className="text-xl md:text-2xl text-slate-100 leading-relaxed max-w-xl">
+                Plus qu'un simple opérateur, nous sommes le partenaire stratégique de votre performance numérique.
+              </p>
           </div>
           <div className="hidden lg:block">
             <Link 
@@ -84,12 +84,12 @@ const NosForcesSection = () => {
                 <div className="text-xs font-bold text-accent-cyan uppercase tracking-widest mb-3 opacity-80">
                   {force.stats}
                 </div>
-                <h3 className="text-2xl font-bold text-white mb-4 font-display leading-tight">
-                  {force.title}
-                </h3>
-                <p className="text-slate-200 leading-relaxed font-sans text-base">
-                  {force.description}
-                </p>
+                  <h3 className="text-2xl font-bold text-white mb-4 font-display leading-tight">
+                    {force.title}
+                  </h3>
+                  <p className="text-slate-100 leading-relaxed font-sans text-lg">
+                    {force.description}
+                  </p>
               </div>
 
               {/* Hover highlight border */}

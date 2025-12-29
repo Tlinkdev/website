@@ -45,15 +45,15 @@ const SolutionsOverview = () => {
               Solutions de Télécommunications<span className="text-[#2563eb]"> Sur Mesure</span>
             </h2>
             
-            <div className="space-y-6 max-w-xl">
-              <p className="text-[#64748b] text-[1.125rem] leading-relaxed">
-                T-linK accompagne tous les professionnels sur l'ensemble de leurs projets de télécommunications : téléphonie fixe et mobile, VoIP, Fibre optique, Firewall et Matériel Téléphonique.
-              </p>
-              
-              <p className="text-[#64748b] text-[1.125rem] leading-relaxed mb-8">
-                Vous disposez d'un guichet unique — T-linK prend absolument tout en charge, vous n'avez pas à vous soucier de la gestion de votre réseau.
-              </p>
-            </div>
+              <div className="space-y-6 max-w-xl">
+                <p className="text-slate-700 text-[1.125rem] leading-relaxed">
+                  T-linK accompagne tous les professionnels sur l'ensemble de leurs projets de télécommunications : téléphonie fixe et mobile, VoIP, Fibre optique, Firewall et Matériel Téléphonique.
+                </p>
+                
+                <p className="text-slate-700 text-[1.125rem] leading-relaxed mb-8">
+                  Vous disposez d'un guichet unique — T-linK prend absolument tout en charge, vous n'avez pas à vous soucier de la gestion de votre réseau.
+                </p>
+              </div>
 
             <div className="mt-10">
               <Link 

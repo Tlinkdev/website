@@ -69,10 +69,10 @@ const TechnicalExpertise = () => {
               Sans Compromis
             </span>
           </h2>
-          <p className="text-white/40 text-lg md:text-xl max-w-2xl leading-relaxed">
-            Nous concevons des architectures réseaux robustes pour les entreprises les plus exigeantes, 
-            en alliant performance brute et sécurité absolue.
-          </p>
+            <p className="text-slate-200 text-lg md:text-xl max-w-2xl leading-relaxed">
+              Nous concevons des architectures réseaux robustes pour les entreprises les plus exigeantes, 
+              en alliant performance brute et sécurité absolue.
+            </p>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -94,13 +94,13 @@ const TechnicalExpertise = () => {
                   {item.icon}
                 </div>
                 
-                <h3 className="text-2xl md:text-3xl font-display font-bold text-white mb-4 group-hover:text-[#2dd4bf] transition-colors duration-300">
-                  {item.title}
-                </h3>
-                
-                <p className="text-white/50 text-base md:text-lg leading-relaxed group-hover:text-white/70 transition-colors duration-300">
-                  {item.description}
-                </p>
+                  <h3 className="text-2xl md:text-3xl font-display font-bold text-white mb-4 group-hover:text-[#2dd4bf] transition-colors duration-300">
+                    {item.title}
+                  </h3>
+                  
+                  <p className="text-slate-300 text-base md:text-lg leading-relaxed group-hover:text-white transition-colors duration-300">
+                    {item.description}
+                  </p>
 
                 {/* Decorative element for the main card */}
                 {index === 0 && (
