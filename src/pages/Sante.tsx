@@ -98,7 +98,7 @@ export function Sante() {
                   />
                 </div>
                 <div className="col-span-12 row-span-2 row-start-5 bg-gradient-to-r from-primary to-accent rounded-[2rem] p-8 flex items-center justify-between text-white shadow-lg">
-                  <p className="text-xl font-medium max-w-lg italic">"Construire ensemble un monde en meilleure santé grâce au numérique."</p>
+                  <p className="text-xl font-medium max-w-lg italic text-white">"Construire ensemble un monde en meilleure santé grâce au numérique."</p>
                   <Activity className="h-12 w-12 text-white/20 hidden md:block" />
                 </div>
               </div>
@@ -147,10 +147,10 @@ export function Sante() {
                     className="rounded-[2.5rem] w-full h-[600px] object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/80 to-transparent rounded-[2.5rem]" />
-                  <div className="absolute bottom-10 left-10 p-8 border border-white/20 backdrop-blur-md rounded-2xl text-white">
-                    <p className="text-sm font-bold uppercase tracking-widest text-[#2DD4BF] mb-2">Opérateur Réseau</p>
-                    <p className="text-2xl font-bold">Solutions Connectées Cloud</p>
-                  </div>
+                    <div className="absolute bottom-10 left-10 p-8 border border-white/20 backdrop-blur-md rounded-2xl text-white">
+                      <p className="text-sm font-bold uppercase tracking-widest text-[#2DD4BF] mb-2 text-white">Opérateur Réseau</p>
+                      <p className="text-2xl font-bold text-white">Solutions Connectées Cloud</p>
+                    </div>
                 </div>
                 {/* Decorative dots for layered look */}
                 <div className="absolute -top-10 -right-10 w-40 h-40 bg-accent/20 rounded-full blur-3xl" />
@@ -189,29 +189,29 @@ export function Sante() {
                 color: "bg-primary",
                 textColor: "text-white"
               },
-              { 
-                icon: <HeartPulse />, 
-                title: "Qualité", 
-                desc: "Optimisation de la prise en charge patient via des outils précis.",
-                color: "bg-accent",
-                textColor: "text-[#0F172A]"
-              },
-              { 
-                icon: <Zap />, 
-                title: "Agilité", 
-                desc: "Adéquation totale avec les nouveaux logiciels de gestion cloud.",
-                color: "bg-slate-50",
-                textColor: "text-slate-900"
-              }
-            ].map((box, i) => (
-              <div key={i} className={`p-10 rounded-[2.5rem] flex flex-col items-center text-center transition-all hover:-translate-y-4 hover:shadow-2xl ${box.color} ${box.textColor}`}>
-                <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center mb-8">
-                  {React.cloneElement(box.icon, { className: "h-8 w-8" })}
+                { 
+                  icon: <HeartPulse />, 
+                  title: "Qualité", 
+                  desc: "Optimisation de la prise en charge patient via des outils précis.",
+                  color: "bg-accent",
+                  textColor: "text-white"
+                },
+                { 
+                  icon: <Zap />, 
+                  title: "Agilité", 
+                  desc: "Adéquation totale avec les nouveaux logiciels de gestion cloud.",
+                  color: "bg-slate-50",
+                  textColor: "text-white"
+                }
+              ].map((box, i) => (
+                <div key={i} className={`p-10 rounded-[2.5rem] flex flex-col items-center text-center transition-all hover:-translate-y-4 hover:shadow-2xl ${box.color} ${box.textColor}`}>
+                  <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center mb-8">
+                    {React.cloneElement(box.icon, { className: "h-8 w-8" })}
+                  </div>
+                  <h4 className={`text-2xl font-bold mb-4 ${box.textColor}`}>{box.title}</h4>
+                  <p className="text-sm opacity-80 leading-relaxed font-medium italic">{box.desc}</p>
                 </div>
-                <h4 className="text-2xl font-bold mb-4">{box.title}</h4>
-                <p className="text-sm opacity-80 leading-relaxed font-medium italic">{box.desc}</p>
-              </div>
-            ))}
+              ))}
           </div>
         </div>
       </section>
@@ -231,9 +231,9 @@ export function Sante() {
                 <Stethoscope className="h-4 w-4" />
                 Matériel Spécialisé
               </div>
-              <h2 className="text-3xl md:text-5xl font-display font-bold mb-8 leading-tight">
-                La technologie au service de <span className="text-[#2DD4BF]">l'efficacité soignante</span>
-              </h2>
+                <h2 className="text-3xl md:text-5xl font-display font-bold mb-8 leading-tight text-white">
+                  La technologie au service de <span className="text-[#2DD4BF]">l'efficacité soignante</span>
+                </h2>
               <p className="text-white/60 text-lg leading-relaxed mb-10">
                 Nos solutions se concentrent sur l'essentiel : la communication patient-soignant. En réduisant les déplacements inutiles et en priorisant les alertes, nous redonnons du temps de soin qualitatif aux équipes médicales.
               </p>
