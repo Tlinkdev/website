@@ -1,6 +1,8 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 
+import logo from "@/assets/logo-tlink.png";
+
 interface SEOProps {
   title?: string;
   description?: string;
@@ -15,7 +17,7 @@ interface SEOProps {
     description, 
     canonical, 
     ogType = 'website',
-    ogImage = 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/logo-tlink-D5qTB_pD-1.png',
+    ogImage = logo,
     structuredData
   }: SEOProps) => {
   const siteTitle = 'T-Link Network Operateur';

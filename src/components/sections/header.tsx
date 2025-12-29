@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import logo from "@/assets/logo-tlink.png";
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -78,10 +79,6 @@ const Header = () => {
     { name: "Contactez-nous", href: "/contact.php" },
   ];
 
-  const logoSrc = isScrolled
-    ? "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-tlinkoperateur-com/assets/images/tlink-network-operateur-2.png"
-    : "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-tlinkoperateur-com/assets/images/tlink-network-operateur-blanc-1.png";
-
   return (
     <header
       className={cn(
@@ -92,15 +89,15 @@ const Header = () => {
       <div className="container mx-auto px-[15px] max-w-[1170px]">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <a href="/index.php" className="shrink-0">
-            <img
-              src={logoSrc}
-              alt="T-link Network Operateur"
-              width={135}
-              height={38}
-              className="object-contain"
-            />
-          </a>
+            <a href="/index.php" className="shrink-0">
+              <img
+                src={logo}
+                alt="T-link Network Operateur"
+                width={135}
+                height={38}
+                className={cn("object-contain", !isScrolled && "brightness-0 invert")}
+              />
+            </a>
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:block">

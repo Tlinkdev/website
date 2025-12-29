@@ -2,6 +2,8 @@ import React from 'react';
 import { Phone, Mail, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
+import logo from "@/assets/logo-tlink.png";
+
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
 
@@ -14,14 +16,14 @@ export const Footer = () => {
           {/* Company Information & Contact */}
           <div className="lg:col-span-4 flex flex-col space-y-8">
               <div className="flex items-center">
-                <img 
-                  src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/logo-tlink-D5qTB_pD-1.png?width=200&quality=80&format=webp"
-                  alt="T-Link Network Operateur"
-                  className="h-12 w-auto"
-                  width="200"
-                  height="48"
-                  loading="lazy"
-                />
+                  <img 
+                    src={logo}
+                    alt="T-Link Network Operateur"
+                    className="h-12 w-auto brightness-0 invert"
+                    width="200"
+                    height="48"
+                    loading="lazy"
+                  />
               </div>
             
             <p className="text-[#94a3b8] text-sm leading-relaxed max-w-sm">

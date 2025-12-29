@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { ChevronDown, ChevronRight, Menu, X, Phone, Globe, Laptop } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+import logo from "@/assets/logo-tlink.png";
+
 export const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -91,19 +93,16 @@ export const Header = () => {
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between">
             <Link to="/" className="flex items-center group">
-              <img
-                src={isScrolled 
-                  ? "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/tlink-network-operateur-1766144646278.png?width=200&height=50&resize=contain"
-                  : "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/logo-tlink-D5qTB_pD-1.png"
-                }
-                alt="T-Link Télécom"
-                width={150}
-                height={40}
-                className={cn(
-                  "h-10 md:h-12 w-auto transition-all duration-500 group-hover:scale-105",
-                  !isScrolled && "brightness-0 invert"
-                )}
-              />
+                <img
+                  src={logo}
+                  alt="T-Link Télécom"
+                  width={150}
+                  height={40}
+                  className={cn(
+                    "h-10 md:h-12 w-auto transition-all duration-500 group-hover:scale-105",
+                    !isScrolled && "brightness-0 invert"
+                  )}
+                />
             </Link>
 
             <nav className="hidden lg:flex items-center gap-1">
