@@ -8,7 +8,10 @@ const NotFound = () => {
 
     useEffect(() => {
       console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-      window.dispatchEvent(new CustomEvent('page-ready'));
+      const timer = setTimeout(() => {
+        window.dispatchEvent(new CustomEvent('page-ready'));
+      }, 50);
+      return () => clearTimeout(timer);
     }, [location.pathname]);
 
   return (

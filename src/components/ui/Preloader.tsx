@@ -8,12 +8,12 @@ export const Preloader = () => {
   const location = useLocation();
   const [lastPath, setLastPath] = useState(location.pathname);
 
+  // Initial Load
   useEffect(() => {
     const handleLoad = () => {
       setLoading(false);
     };
 
-    // Initial Load
     if (document.readyState === 'complete') {
       const timeout = setTimeout(handleLoad, 500);
       return () => clearTimeout(timeout);
@@ -27,31 +27,42 @@ export const Preloader = () => {
     }
   }, []);
 
-    // Handle route changes
-    useEffect(() => {
-      if (location.pathname !== lastPath) {
-        setLastPath(location.pathname);
+  // Handle route changes
+  useEffect(() => {
+    if (location.pathname !== lastPath) {
+      setLastPath(location.pathname);
+      
+      let showTimer: ReturnType<typeof setTimeout>;
+      let safetyTimer: ReturnType<typeof setTimeout>;
+
+      const handlePageReady = () => {
+        if (showTimer) clearTimeout(showTimer);
+        setLoading(false);
+      };
+
+      // Register listener immediately to catch fast events
+      window.addEventListener('page-ready', handlePageReady);
+
+      // Delay showing the loader to avoid flicker for fast-loading pages
+      showTimer = setTimeout(() => {
         setShouldRender(true);
         setLoading(true);
+      }, 50);
 
-        const handlePageReady = () => {
-          setLoading(false);
-        };
+      // Fallback safety timeout if event never fires
+      safetyTimer = setTimeout(() => {
+        setLoading(false);
+      }, 3000);
 
-        window.addEventListener('page-ready', handlePageReady);
+      return () => {
+        window.removeEventListener('page-ready', handlePageReady);
+        if (showTimer) clearTimeout(showTimer);
+        if (safetyTimer) clearTimeout(safetyTimer);
+      };
+    }
+  }, [location.pathname, lastPath]);
 
-        // Fallback safety timeout
-        const timer = setTimeout(() => {
-          setLoading(false);
-        }, 3000);
-
-        return () => {
-          window.removeEventListener('page-ready', handlePageReady);
-          clearTimeout(timer);
-        };
-      }
-    }, [location.pathname, lastPath]);
-
+  // Handle animation out
   useEffect(() => {
     if (!loading) {
       const timer = setTimeout(() => {
@@ -72,13 +83,13 @@ export const Preloader = () => {
     >
       <div className="flex flex-col items-center gap-6">
         <div className="relative">
-            <img
-              src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/logo-tlink-D5qTB_pD-1.png"
-              alt="T-Link Logo"
-              className="h-16 w-auto brightness-0 invert animate-pulse"
-              width="200"
-              height="64"
-            />
+          <img
+            src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/logo-tlink-1767011686614.png?width=800&height=800&resize=contain"
+            alt="T-Link Logo"
+            className="h-16 w-auto brightness-0 invert animate-pulse"
+            width="200"
+            height="64"
+          />
           <div className="absolute -inset-4 border-2 border-[#2DD4BF]/20 rounded-full animate-[spin_3s_linear_infinite]" />
           <div className="absolute -inset-4 border-t-2 border-[#2DD4BF] rounded-full animate-[spin_1.5s_linear_infinite]" />
         </div>

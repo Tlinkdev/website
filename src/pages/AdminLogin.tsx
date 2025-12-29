@@ -14,7 +14,10 @@ export function AdminLogin() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    window.dispatchEvent(new CustomEvent('page-ready'));
+    const timer = setTimeout(() => {
+      window.dispatchEvent(new CustomEvent('page-ready'));
+    }, 50);
+    return () => clearTimeout(timer);
   }, []);
 
     const handleLogin = async (e: React.FormEvent) => {

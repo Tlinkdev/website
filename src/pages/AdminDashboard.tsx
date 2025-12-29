@@ -71,9 +71,12 @@ export function AdminDashboard() {
 
   const navigate = useNavigate();
 
-  useEffect(() => {
-    window.dispatchEvent(new CustomEvent('page-ready'));
-  }, []);
+    useEffect(() => {
+      const timer = setTimeout(() => {
+        window.dispatchEvent(new CustomEvent('page-ready'));
+      }, 50);
+      return () => clearTimeout(timer);
+    }, []);
 
   useEffect(() => {
     const checkSession = async () => {

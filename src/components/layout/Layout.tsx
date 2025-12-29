@@ -8,11 +8,11 @@ interface LayoutProps {
 }
 
 export const Layout = ({ children }: LayoutProps) => {
-  useEffect(() => {
+    useEffect(() => {
     // Small delay to ensure the page content has started rendering
     const timer = setTimeout(() => {
       window.dispatchEvent(new CustomEvent('page-ready'));
-    }, 100);
+    }, 50);
     return () => clearTimeout(timer);
   }, []);
 
