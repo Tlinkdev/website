@@ -14,7 +14,6 @@ import {
   LayoutDashboard
 } from 'lucide-react';
 import { Link } from "react-router-dom";
-import telephonieHero from '@/assets/pages/telephonie-overview/hero.jpg';
 
 const Audit = () => {
   const sections = [
@@ -34,14 +33,14 @@ const Audit = () => {
       color: "indigo",
       step: "02"
     },
-    {
-      title: "AUDITER VOTRE SITUATION",
-      content: "Auditer sa situation télécom est une des premières étapes de la réalisation d'un projet. L'audit passe par plusieurs postes de revue avec les équipements, la partie opérateur télécom, la partie internet ou encore même le réseau et les différents usages nécessaires dans votre structure. Votre chargé de projet vous accompagnera dans l'évaluation de vos équipements téléphoniques et ainsi aura les clefs pour vous orienter au mieux.",
-      image: telephonieHero,
-      icon: <Search className="h-6 w-6" />,
-      color: "sky",
-      step: "03"
-    },
+      {
+        title: "AUDITER VOTRE SITUATION",
+        content: "Auditer sa situation télécom est une des premières étapes de la réalisation d'un projet. L'audit passe par plusieurs postes de revue avec les équipements, la partie opérateur télécom, la partie internet ou encore même le réseau et les différents usages nécessaires dans votre structure. Votre chargé de projet vous accompagnera dans l'évaluation de vos équipements téléphoniques et ainsi aura les clefs pour vous orienter au mieux.",
+        image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/ChatGPT-Image-29-dec.-2025-16_32_47-1767022373271.png?width=8000&height=8000&resize=contain",
+        icon: <Search className="h-6 w-6" />,
+        color: "sky",
+        step: "03"
+      },
     {
       title: "ANALYSER LES COÛTS ET EXIGENCES",
       content: "Après avoir établi un diagnostic complet de vos besoins, une analyse des coûts et exigences liés à votre téléphonie professionnelle est faite. Ceci vous permettra de comparer les offres du marché qui correspondent le mieux à vos attentes.",
