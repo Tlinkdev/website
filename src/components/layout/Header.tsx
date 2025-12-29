@@ -84,7 +84,7 @@ export const Header = () => {
         className={cn(
           "fixed top-0 left-0 right-0 z-50 transition-all duration-500 h-20 flex items-center",
           isScrolled 
-            ? "bg-white/80 backdrop-blur-xl shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] border-b border-white/20" 
+            ? "bg-white/95 backdrop-blur-xl shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] border-b border-slate-100" 
             : "bg-transparent"
         )}
       >
@@ -242,7 +242,7 @@ export const Header = () => {
                                 <Link
                                   key={iIdx}
                                   to={item.href}
-                                  className="block py-2 text-[14px] text-slate-500 hover:text-[#2563EB] transition-colors"
+                                    className="block py-2 text-[14px] text-slate-600 hover:text-[#2563EB] transition-colors"
                                   onClick={() => setIsMobileMenuOpen(false)}
                                 >
                                   {item.label}
