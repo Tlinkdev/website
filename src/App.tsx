@@ -47,6 +47,7 @@ const PolitiqueConfidentialite = lazy(() => import("./pages/PolitiqueConfidentia
 const Engagements = lazy(() => import("./pages/Engagements"));
 const Equipements = lazy(() => import("./pages/Equipements"));
 const Support = lazy(() => import("./pages/Support"));
+const TestReport = lazy(() => import("./pages/TestReport"));
 
 const queryClient = new QueryClient();
 
@@ -120,9 +121,11 @@ const App = () => (
               {/* Admin */}
               <Route path="/admin" element={<Navigate to="/admin/login" replace />} />
               <Route path="/admin/login" element={<AdminLogin />} />
-              <Route path="/admin/dashboard" element={<AdminDashboard />} />
+                <Route path="/admin/dashboard" element={<AdminDashboard />} />
+                <Route path="/test-report" element={<TestReport />} />
 
-                <Route path="*" element={<NotFound />} />
+                  <Route path="*" element={<NotFound />} />
+
                 </Routes>
             </Suspense>
 
