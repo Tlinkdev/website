@@ -15,7 +15,6 @@ import {
   MessageSquare
 } from "lucide-react";
 
-import heroImg from "@/assets/pages/telephonie-overview/hero.jpg";
 import mainImg from "@/assets/pages/telephonie-overview/main.jpg";
 
 const services = [

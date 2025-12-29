@@ -1,7 +1,6 @@
 import React from "react";
 import { Layout } from "@/components/layout/Layout";
 import { Link } from "react-router-dom";
-import heroImg from "../assets/pages/voip-sip/hero.png";
 import trunkImg from "../assets/services/connectivity.jpg";
 import { 
   Phone, 
