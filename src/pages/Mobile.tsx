@@ -122,14 +122,14 @@ export function Mobile() {
                       <Layers className="h-10 w-10 text-white/30" />
                       <p className="text-xl font-extrabold leading-tight">Infrastructure Cloud Hybride</p>
                     </div>
-                    <div className="rounded-[3rem] overflow-hidden shadow-2xl h-96 relative group">
-                      <img 
-                        src="https://images.unsplash.com/photo-1557804483-ef3ae72eba50?q=80&w=2074&auto=format&fit=crop" 
-                        alt="Office Professional" 
-                        className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
-                      />
-                      <div className="absolute inset-0 bg-[#2DD4BF]/10 group-hover:bg-transparent transition-colors" />
-                    </div>
+                      <div className="rounded-[3rem] overflow-hidden shadow-2xl h-96 relative group">
+                        <img 
+                          src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/ChatGPT-Image-29-dec.-2025-16_18_34-1767021524373.png?width=8000&height=8000&resize=contain" 
+                          alt="Office Professional" 
+                          className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
+                        />
+                        <div className="absolute inset-0 bg-[#2DD4BF]/10 group-hover:bg-transparent transition-colors" />
+                      </div>
                   </div>
                </div>
                {/* Background decoration */}
