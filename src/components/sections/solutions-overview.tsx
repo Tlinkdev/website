@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 
 const SolutionsOverview = () => {
   return (
-    <section className="py-24 bg-[#f1f5f9]/30 relative overflow-hidden">
+    <section className="py-24 bg-[#f1f5f9]/30 relative overflow-hidden -mt-[1px]">
       <style>{`
         @keyframes float {
           0%, 100% { transform: translateY(0px); }

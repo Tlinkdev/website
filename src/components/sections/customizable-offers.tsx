@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 
 const CustomizableOffers = () => {
   return (
-    <section className="py-24 bg-background">
+    <section className="py-24 bg-background -mt-[1px]">
       <div className="container mx-auto px-4">
         <div className="max-w-3xl mx-auto text-center">
           {/* Main Heading */}
