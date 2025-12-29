@@ -84,28 +84,27 @@ export const Header = () => {
         className={cn(
           "fixed top-0 left-0 right-0 z-50 transition-all duration-500 h-20 flex items-center",
           isScrolled 
-            ? "bg-white/95 backdrop-blur-xl shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] border-b border-slate-100" 
+            ? "bg-white/80 backdrop-blur-xl shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] border-b border-white/20" 
             : "bg-transparent"
         )}
       >
         <div className="container mx-auto px-4">
-            <div className="flex items-center justify-between">
-              <Link to="/" className="flex items-center gap-3 group">
-                <img
-                  src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/logo-tlink-1767011492920.png?width=8000&height=8000&resize=contain"
-                  alt="T-Link Télécom"
-                  width={48}
-                  height={48}
-                  className="h-10 w-10 md:h-12 md:w-12 transition-all duration-500 group-hover:rotate-[360deg]"
-                />
-                <span className={cn(
-                  "text-xl md:text-2xl font-bold tracking-tight transition-colors duration-500 flex flex-col md:flex-row md:items-center md:gap-1.5",
-                  isScrolled ? "text-slate-900" : "text-white"
-                )}>
-                  <span>T-Link</span>
-                  <span className="text-[#2563EB] text-sm md:text-2xl font-semibold md:font-bold">Télécom</span>
-                </span>
-              </Link>
+          <div className="flex items-center justify-between">
+            <Link to="/" className="flex items-center group">
+              <img
+                src={isScrolled 
+                  ? "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/tlink-network-operateur-1766144646278.png?width=200&height=50&resize=contain"
+                  : "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/logo-tlink-D5qTB_pD-1.png"
+                }
+                alt="T-Link Télécom"
+                width={150}
+                height={40}
+                className={cn(
+                  "h-10 md:h-12 w-auto transition-all duration-500 group-hover:scale-105",
+                  !isScrolled && "brightness-0 invert"
+                )}
+              />
+            </Link>
 
             <nav className="hidden lg:flex items-center gap-1">
               {navLinks.map((link, idx) => (
@@ -243,7 +242,7 @@ export const Header = () => {
                                 <Link
                                   key={iIdx}
                                   to={item.href}
-                                    className="block py-2 text-[14px] text-slate-600 hover:text-[#2563EB] transition-colors"
+                                  className="block py-2 text-[14px] text-slate-500 hover:text-[#2563EB] transition-colors"
                                   onClick={() => setIsMobileMenuOpen(false)}
                                 >
                                   {item.label}
