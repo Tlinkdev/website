@@ -1,6 +1,5 @@
 import React from "react";
 import hebergeeImg from "../assets/pages/telephonie-unifiee/hero.jpg";
-import teamImg from "../assets/services/connectivity.jpg";
 import { Layout } from "@/components/layout/Layout";
 import { 
   Phone, 
@@ -88,11 +87,11 @@ export function TelephonieHebergee() {
               <div className="relative">
                 <div className="absolute -inset-4 bg-accent/10 rounded-3xl blur-2xl opacity-50" />
                 <div className="relative bg-slate-50 p-6 rounded-3xl border border-slate-100 shadow-xl max-w-lg mx-auto">
-                  <img 
-                    src={teamImg} 
-                    alt="Équipe travaillant avec la téléphonie cloud"
-                    className="rounded-2xl w-full h-auto object-cover mb-6"
-                  />
+                    <img 
+                      src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/ChatGPT-Image-29-dec.-2025-15_11_28-1767017497735.png?width=8000&height=8000&resize=contain" 
+                      alt="Équipe travaillant avec la téléphonie cloud"
+                      className="rounded-2xl w-full h-auto object-cover mb-6"
+                    />
                   <div className="grid grid-cols-2 gap-4">
                     <div className="p-4 bg-white rounded-xl shadow-sm border border-slate-100">
                       <CheckCircle2 className="h-6 w-6 text-accent mb-2" />
