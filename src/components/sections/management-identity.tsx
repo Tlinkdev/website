@@ -25,13 +25,13 @@ const ManagementIdentity = () => {
       <div className="container mx-auto px-6 relative z-10">
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
           {/* Left Content */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="flex-1 max-w-2xl text-center lg:text-left"
-          >
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="flex-1 max-w-2xl text-center lg:text-left relative z-10"
+            >
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2DD4BF]/10 border border-[#2DD4BF]/20 text-[#2DD4BF] text-xs md:sm font-medium mb-6">
               <Sparkles className="w-4 h-4" />
               <span>Personnalisation & Outils</span>
@@ -68,15 +68,15 @@ const ManagementIdentity = () => {
             </div>
           </motion.div>
 
-          {/* Right Visual Element */}
+          {/* Visual Element - Acts as background on mobile, side element on desktop */}
           <motion.div 
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="flex-1 relative w-full lg:w-auto order-first lg:order-last"
+            className="absolute lg:relative inset-0 lg:inset-auto lg:flex-1 flex items-center justify-center lg:justify-end opacity-[0.15] lg:opacity-100 pointer-events-none lg:pointer-events-auto lg:order-last overflow-hidden lg:overflow-visible"
           >
-            <div className="relative aspect-square max-w-[320px] md:max-w-[500px] mx-auto">
+            <div className="relative aspect-square w-full max-w-[400px] md:max-w-[500px] lg:max-w-none lg:w-full scale-125 lg:scale-100">
               {/* Decorative rings */}
               <div className="absolute inset-0 rounded-full border border-dashed border-[#2DD4BF]/20 animate-[spin_60s_linear_infinite]" />
               <div className="absolute inset-6 md:inset-8 rounded-full border border-[#2DD4BF]/10" />
