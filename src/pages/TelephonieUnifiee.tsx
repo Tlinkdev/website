@@ -1,7 +1,6 @@
 import React from "react";
 import { Layout } from "@/components/layout/Layout";
 import commImg from "../assets/pages/telephonie-unifiee/comm.jpg";
-import mobileImg from "../assets/services/connectivity.jpg";
 import { 
   Phone, 
   MessageSquare, 
@@ -137,13 +136,13 @@ export function TelephonieUnifiee() {
               </div>
             </div>
             <div className="lg:order-1 relative">
-                <div className="relative bg-white p-4 rounded-[2.5rem] shadow-2xl border border-slate-100 overflow-hidden">
-                  <img 
-                    src={mobileImg} 
-                    alt="Mobilité entreprise"
-                    className="rounded-[2rem] w-full h-auto object-cover"
-                  />
-                </div>
+                  <div className="relative bg-white p-4 rounded-[2.5rem] shadow-2xl border border-slate-100 overflow-hidden">
+                    <img 
+                      src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/ChatGPT-Image-29-dec.-2025-15_39_07-1767019163731.png?width=8000&height=8000&resize=contain" 
+                      alt="Mobilité entreprise"
+                      className="rounded-[2rem] w-full h-auto object-cover"
+                    />
+                  </div>
             </div>
           </div>
         </div>
