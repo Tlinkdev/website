@@ -150,11 +150,11 @@ export function Security() {
             </div>
             <div className="relative">
               <div className="relative z-10 bg-white/5 backdrop-blur-xl border border-white/10 p-2 rounded-[3rem]">
-                <img 
-                  src="https://images.unsplash.com/photo-1558494949-ef010cbdcc51?q=80&w=2070&auto=format&fit=crop" 
-                  alt="Security Data Center" 
-                  className="rounded-[2.8rem] w-full h-[600px] object-cover"
-                />
+                  <img 
+                    src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/image-1767020911778.png?width=8000&height=8000&resize=contain" 
+                    alt="Security Data Center" 
+                    className="rounded-[2.8rem] w-full h-[600px] object-cover"
+                  />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent rounded-[2.8rem]" />
                 <div className="absolute bottom-12 left-12 right-12">
                    <div className="flex items-center gap-4 p-6 bg-white/10 backdrop-blur-md border border-white/10 rounded-2xl">
