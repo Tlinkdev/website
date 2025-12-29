@@ -83,13 +83,13 @@ export function Sante() {
             <div className="w-full lg:w-7/12 relative min-h-[500px]">
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-primary/5 rounded-full blur-3xl" />
               <div className="grid grid-cols-12 grid-rows-6 h-full gap-4 relative z-10">
-                <div className="col-span-8 row-span-4 rounded-[2.5rem] overflow-hidden shadow-2xl">
-                  <img 
-                    src="https://images.unsplash.com/photo-1576091160550-2173599211d0?q=80&w=2070&auto=format&fit=crop" 
-                    alt="Healthcare communication" 
-                    className="w-full h-full object-cover"
-                  />
-                </div>
+                  <div className="col-span-8 row-span-4 rounded-[2.5rem] overflow-hidden shadow-2xl">
+                    <img 
+                      src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/image-1767020423323.png?width=8000&height=8000&resize=contain" 
+                      alt="Healthcare communication" 
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
                 <div className="col-span-4 row-span-3 col-start-9 row-start-2 rounded-[2rem] overflow-hidden shadow-xl border-4 border-white">
                   <img 
                     src="https://images.unsplash.com/photo-1551076805-e1869033e561?q=80&w=2070&auto=format&fit=crop" 
