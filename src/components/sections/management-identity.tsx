@@ -8,7 +8,7 @@ import { Users2, Shield, Zap, Sparkles } from 'lucide-react';
  */
 const ManagementIdentity = () => {
   return (
-    <section className="py-24 md:py-32 bg-[#0F172A] relative overflow-hidden">
+    <section className="py-24 md:py-32 bg-gradient-to-b from-[#0F172A] via-[#0F172A] to-background relative overflow-hidden">
       {/* Dynamic Background Elements */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-[#2DD4BF]/10 rounded-full blur-[120px] animate-pulse" />
@@ -101,9 +101,6 @@ const ManagementIdentity = () => {
           </motion.div>
         </div>
       </div>
-
-      {/* Subtle bottom separator */}
-      <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-slate-800 to-transparent" />
     </section>
   );
 };
