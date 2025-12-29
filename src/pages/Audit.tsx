@@ -44,7 +44,7 @@ const Audit = () => {
       {
         title: "ANALYSER LES COÛTS ET EXIGENCES",
         content: "Après avoir établi un diagnostic complet de vos besoins, une analyse des coûts et exigences liés à votre téléphonie professionnelle est faite. Ceci vous permettra de comparer les offres du marché qui correspondent le mieux à vos attentes.",
-        image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/ChatGPT-Image-29-dec.-2025-16_35_11-1767022540047.png?width=8000&height=8000&resize=contain",
+          image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/ChatGPT-Image-29-dec.-2025-16_36_54-1767022626825.png?width=8000&height=8000&resize=contain",
         icon: <BarChart3 className="h-6 w-6" />,
         color: "emerald",
         step: "04"
