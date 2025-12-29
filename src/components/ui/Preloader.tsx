@@ -74,43 +74,20 @@ export const Preloader = () => {
 
   if (!shouldRender) return null;
 
-  return (
-    <div
-      className={cn(
-        "fixed inset-0 z-[9999] flex items-center justify-center bg-[#0F172A] transition-opacity duration-400 ease-in-out",
-        !loading ? "opacity-0 pointer-events-none" : "opacity-100"
-      )}
-    >
-      <div className="flex flex-col items-center gap-6">
-        <div className="relative">
+    return (
+      <div
+        className={cn(
+          "fixed inset-0 z-[9999] flex items-center justify-center bg-white transition-opacity duration-500 ease-in-out",
+          !loading ? "opacity-0 pointer-events-none" : "opacity-100"
+        )}
+      >
+        <div className="flex flex-col items-center gap-4">
           <img
-            src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/logo-tlink-1767011686614.png?width=800&height=800&resize=contain"
+            src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/logo-tlink-D5qTB_pD-1.png"
             alt="T-Link Logo"
-            className="h-16 w-auto brightness-0 invert animate-pulse"
-            width="200"
-            height="64"
+            className="h-20 w-auto animate-pulse"
           />
-          <div className="absolute -inset-4 border-2 border-[#2DD4BF]/20 rounded-full animate-[spin_3s_linear_infinite]" />
-          <div className="absolute -inset-4 border-t-2 border-[#2DD4BF] rounded-full animate-[spin_1.5s_linear_infinite]" />
-        </div>
-        
-        <div className="flex flex-col items-center">
-          <div className="h-1 w-48 bg-white/10 rounded-full overflow-hidden">
-            <div className="h-full bg-gradient-to-r from-[#2DD4BF] to-[#2563EB] animate-[loading_2s_ease-in-out_infinite]" />
-          </div>
-          <p className="text-white/40 text-[12px] font-medium tracking-[0.2em] uppercase mt-4">
-            Chargement de votre espace
-          </p>
         </div>
       </div>
-
-      <style>{`
-        @keyframes loading {
-          0% { transform: translateX(-100%); }
-          50% { transform: translateX(0); }
-          100% { transform: translateX(100%); }
-        }
-      `}</style>
-    </div>
-  );
+    );
 };
