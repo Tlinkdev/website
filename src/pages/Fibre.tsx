@@ -2,9 +2,7 @@ import React from "react";
 import { Layout } from "@/components/layout/Layout";
 import { SEO } from "@/components/SEO";
 import { Link } from "react-router-dom";
-import mutualiseeImg from "../assets/pages/fibre/mutualisee.jpg";
 import mutualiseeNewImg from "../assets/pages/fibre/mutualisee_new.jpg";
-import dedieeImg from "../assets/pages/fibre/dediee.jpg";
 import { 
   Zap, 
   CheckCircle2, 
@@ -17,7 +15,7 @@ import {
   ArrowUpRight
 } from "lucide-react";
 
-const dedieeNewImg = "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/images-FIBRE-DEDIEE-1766163893091.jpg?width=8000&height=8000&resize=contain";
+const dedieeNewImg = "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/ChatGPT-Image-29-dec.-2025-15_42_16-1767019382646.png?width=8000&height=8000&resize=contain";
 
 export function Fibre() {
   const offers = [
