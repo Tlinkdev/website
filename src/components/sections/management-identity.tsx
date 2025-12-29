@@ -92,7 +92,7 @@ const ManagementIdentity = () => {
                     </div>
                     <div>
                       <h4 className="text-white font-semibold mb-0.5 md:mb-1">{item.title}</h4>
-                      <p className="text-slate-400 text-xs md:text-sm">{item.desc}</p>
+                      <p className="text-slate-200 text-xs md:text-sm">{item.desc}</p>
                     </div>
                   </motion.div>
                 ))}

@@ -52,7 +52,7 @@ const NosForcesSection = () => {
                 T-Link Network ?
               </span>
             </h2>
-            <p className="text-xl text-slate-400 leading-relaxed max-w-xl">
+            <p className="text-xl text-slate-200 leading-relaxed max-w-xl">
               Plus qu'un simple opérateur, nous sommes le partenaire stratégique de votre performance numérique.
             </p>
           </div>
@@ -87,7 +87,7 @@ const NosForcesSection = () => {
                 <h3 className="text-2xl font-bold text-white mb-4 font-display leading-tight">
                   {force.title}
                 </h3>
-                <p className="text-slate-400 leading-relaxed font-sans text-base">
+                <p className="text-slate-200 leading-relaxed font-sans text-base">
                   {force.description}
                 </p>
               </div>
