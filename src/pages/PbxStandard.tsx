@@ -87,11 +87,11 @@ export function PbxStandard() {
               <div className="relative grid grid-cols-2 gap-4">
                 <div className="space-y-4">
                   <div className="h-64 rounded-3xl overflow-hidden shadow-xl">
-                    <img 
-                      src="https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=2070&auto=format&fit=crop" 
-                      alt="Tech Infrastructure" 
-                      className="h-full w-full object-cover" 
-                    />
+                      <img 
+                        src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/image-1767019973595.png?width=8000&height=8000&resize=contain" 
+                        alt="Tech Infrastructure" 
+                        className="h-full w-full object-cover" 
+                      />
                   </div>
                   <div className="bg-primary p-8 rounded-3xl text-slate-900 shadow-xl">
                     <Globe className="h-8 w-8 mb-4 opacity-50" />
