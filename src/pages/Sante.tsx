@@ -196,22 +196,22 @@ export function Sante() {
                   color: "bg-accent",
                   textColor: "text-white"
                 },
-                { 
-                  icon: <Zap />, 
-                  title: "Agilité", 
-                  desc: "Adéquation totale avec les nouveaux logiciels de gestion cloud.",
-                  color: "bg-slate-50",
-                  textColor: "text-white"
-                }
-              ].map((box, i) => (
-                <div key={i} className={`p-10 rounded-[2.5rem] flex flex-col items-center text-center transition-all hover:-translate-y-4 hover:shadow-2xl ${box.color} ${box.textColor}`}>
-                  <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center mb-8">
-                    {React.cloneElement(box.icon, { className: "h-8 w-8" })}
+                  { 
+                    icon: <Zap />, 
+                    title: "Agilité", 
+                    desc: "Adéquation totale avec les nouveaux logiciels de gestion cloud.",
+                    color: "bg-slate-800",
+                    textColor: "text-white"
+                  }
+                ].map((box, i) => (
+                  <div key={i} className={`p-10 rounded-[2.5rem] flex flex-col items-center text-center transition-all hover:-translate-y-4 hover:shadow-2xl ${box.color} ${box.textColor}`}>
+                    <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center mb-8">
+                      {React.cloneElement(box.icon as React.ReactElement, { className: "h-8 w-8" })}
+                    </div>
+                    <h4 className={`text-2xl font-bold mb-4 ${box.textColor}`}>{box.title}</h4>
+                    <p className={`text-sm opacity-80 leading-relaxed font-medium italic ${box.textColor}`}>{box.desc}</p>
                   </div>
-                  <h4 className={`text-2xl font-bold mb-4 ${box.textColor}`}>{box.title}</h4>
-                  <p className="text-sm opacity-80 leading-relaxed font-medium italic">{box.desc}</p>
-                </div>
-              ))}
+                ))}
           </div>
         </div>
       </section>
