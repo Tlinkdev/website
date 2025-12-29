@@ -73,7 +73,7 @@ export const navigationConfig: NavItem[] = [
   },
     {
       label: "Support",
-      href: "https://support.tlinkoperateur.com/support/",
+      href: "/support",
     },
   {
     label: "Contactez-nous",

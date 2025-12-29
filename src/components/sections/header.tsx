@@ -74,7 +74,7 @@ const Header = () => {
       ],
     },
     { name: "Formation", href: "/formations.php" },
-    { name: "SUPPORT", href: "https://support.tlinkoperateur.com/support/" },
+    { name: "SUPPORT", href: "/support" },
     { name: "Contactez-nous", href: "/contact.php" },
   ];
 
