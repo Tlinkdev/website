@@ -47,7 +47,7 @@ export const Preloader = () => {
       showTimer = setTimeout(() => {
         setShouldRender(true);
         setLoading(true);
-      }, 50);
+      }, 10);
 
       // Fallback safety timeout if event never fires
       safetyTimer = setTimeout(() => {

@@ -12,7 +12,7 @@ export const Layout = ({ children }: LayoutProps) => {
     // Small delay to ensure the page content has started rendering
     const timer = setTimeout(() => {
       window.dispatchEvent(new CustomEvent('page-ready'));
-    }, 50);
+    }, 300);
     return () => clearTimeout(timer);
   }, []);
 
