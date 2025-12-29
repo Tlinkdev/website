@@ -24,14 +24,14 @@ const ManagementIdentity = () => {
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
-          {/* Left Content */}
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="flex-1 max-w-2xl text-center lg:text-left relative z-10"
-            >
+            {/* Left Content */}
+              <motion.div 
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+                className="flex-1 max-w-2xl text-center lg:text-left relative z-20"
+              >
               <motion.div 
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
@@ -43,18 +43,18 @@ const ManagementIdentity = () => {
                 <span>Personnalisation & Outils</span>
               </motion.div>
 
-              <h2 className="font-heading text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-6 md:mb-8 leading-[1.2] lg:leading-[1.1] tracking-tight">
-                Pour un accueil qui vous ressemble,{' '}
-                <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#2DD4BF] to-blue-400 italic block mt-2">
-                  votre gestion doit être unique
-                </span>
-              </h2>
+                <h2 className="font-heading text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-6 md:mb-8 leading-[1.2] lg:leading-[1.1] tracking-tight drop-shadow-2xl">
+                  Pour un accueil qui vous ressemble,{' '}
+                  <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#2DD4BF] to-blue-400 italic block mt-2">
+                    votre gestion doit être unique
+                  </span>
+                </h2>
 
-              <p className="font-sans text-base md:text-xl text-slate-300 leading-relaxed mb-8 md:mb-10 max-w-xl mx-auto lg:mx-0">
-                Nous entendons souvent parler de la manière dont est géré votre dossier télécom. 
-                Pour une meilleure gestion il est nécessaire de vous mettre à disposition des outils 
-                collaboratifs qui nous donnerons les clefs pour répondre de la meilleure manière à vos demandes.
-              </p>
+                <p className="font-sans text-base md:text-xl text-slate-100 lg:text-slate-300 leading-relaxed mb-8 md:mb-10 max-w-xl mx-auto lg:mx-0 drop-shadow-md">
+                  Nous entendons souvent parler de la manière dont est géré votre dossier télécom. 
+                  Pour une meilleure gestion il est nécessaire de vous mettre à disposition des outils 
+                  collaboratifs qui nous donnerons les clefs pour répondre de la meilleure manière à vos demandes.
+                </p>
 
               <motion.div 
                 className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6"
@@ -100,13 +100,13 @@ const ManagementIdentity = () => {
             </motion.div>
 
           {/* Visual Element - Acts as background on mobile, side element on desktop */}
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.8, rotate: -5 }}
-            whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1, ease: "easeOut" }}
-            className="absolute lg:relative inset-0 lg:inset-auto lg:flex-1 flex items-center justify-center lg:justify-end opacity-[0.2] lg:opacity-100 pointer-events-none lg:pointer-events-auto lg:order-last overflow-hidden lg:overflow-visible"
-          >
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.8, rotate: -5 }}
+              whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1, ease: "easeOut" }}
+              className="absolute lg:relative inset-0 lg:inset-auto lg:flex-1 flex items-center justify-center lg:justify-end opacity-[0.08] lg:opacity-100 pointer-events-none lg:pointer-events-auto lg:order-last overflow-hidden lg:overflow-visible"
+            >
             <div className="relative aspect-square w-full max-w-[450px] md:max-w-[550px] lg:max-w-none lg:w-full scale-150 lg:scale-100 transition-transform duration-1000">
               {/* Decorative rings with different speeds */}
               <div className="absolute inset-0 rounded-full border border-dashed border-[#2DD4BF]/20 animate-[spin_50s_linear_infinite]" />
