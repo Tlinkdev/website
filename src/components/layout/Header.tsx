@@ -98,10 +98,10 @@ export const Header = () => {
                   alt="T-Link Télécom"
                   width={150}
                   height={40}
-                  className={cn(
-                    "h-10 md:h-12 w-auto transition-all duration-500 group-hover:scale-105",
-                    !isScrolled && "brightness-0 invert"
-                  )}
+                    className={cn(
+                      "h-10 md:h-12 w-auto transition-all duration-500 group-hover:scale-105",
+                      isScrolled ? "brightness-100" : "brightness-0 invert"
+                    )}
                 />
             </Link>
 
