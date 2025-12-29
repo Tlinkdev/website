@@ -169,8 +169,8 @@ const Audit = () => {
         </div>
         <div className="container mx-auto px-4 relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-20">
-            <h2 className="text-3xl md:text-5xl font-display font-bold mb-6">
-              Notre processus <span className="text-[#2DD4BF]">d'accompagnement</span>
+            <h2 className="text-3xl md:text-5xl font-display font-bold mb-6 text-white">
+              Notre processus d'accompagnement
             </h2>
             <p className="text-white/60 text-lg">
               Une méthodologie rigoureuse pour transformer votre infrastructure et dégager des objectifs réalistes.
