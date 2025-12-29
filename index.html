@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" style="background-color: #001B3D;">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -28,7 +28,105 @@
   </head>
 
   <body style="background-color: #001B3D; margin: 0;">
-    <div id="root"></div>
+    <div id="root">
+      <!-- Static Preloader for instant display -->
+      <style>
+        .initial-preloader {
+          position: fixed;
+          inset: 0;
+          z-index: 9999;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          background-color: #001B3D;
+        }
+        .preloader-content {
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 32px;
+        }
+        .preloader-ring-outer {
+          position: absolute;
+          inset: -16px;
+          border-radius: 9999px;
+          border: 2px solid rgba(0, 107, 230, 0.2);
+          animation: spin 3s linear infinite;
+        }
+        .preloader-ring-inner {
+          position: absolute;
+          inset: -16px;
+          border-radius: 9999px;
+          border-top: 2px solid #006BE6;
+          animation: spin 1.5s ease-in-out infinite;
+        }
+        .preloader-logo {
+          height: 96px;
+          width: auto;
+          position: relative;
+          z-index: 10;
+          filter: brightness(0) invert(1);
+        }
+        .preloader-progress-container {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 8px;
+        }
+        .preloader-progress-track {
+          height: 4px;
+          width: 192px;
+          background-color: rgba(255, 255, 255, 0.1);
+          border-radius: 9999px;
+          overflow: hidden;
+        }
+        .preloader-progress-bar {
+          height: 100%;
+          background-color: #006BE6;
+          width: 100%;
+          transform-origin: left;
+          animation: loading 2s ease-in-out infinite;
+        }
+        .preloader-text {
+          color: rgba(255, 255, 255, 0.4);
+          font-size: 12px;
+          font-weight: 500;
+          letter-spacing: 0.2em;
+          text-transform: uppercase;
+          font-family: 'Inter', sans-serif;
+        }
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        @keyframes loading {
+          0% { transform: scaleX(0); }
+          50% { transform: scaleX(1); }
+          100% { transform: scaleX(0); transform-origin: right; }
+        }
+      </style>
+      <div class="initial-preloader">
+        <div class="preloader-content">
+          <div style="position: relative;">
+            <div class="preloader-ring-outer"></div>
+            <div class="preloader-ring-inner"></div>
+            <img 
+              src="https://slelguoygbfzlbpylpxfs.supabase.co/storage/v1/object/public/test-clones/b1e7e534-7b32-4e3d-af17-4697e8bd551c-t-link-operateur-vercel-app/assets/images/logo-tlink-D5qTB_pD-1.png" 
+              alt="T-Link Logo" 
+              class="preloader-logo"
+            >
+          </div>
+          <div class="preloader-progress-container">
+            <div class="preloader-progress-track">
+              <div class="preloader-progress-bar"></div>
+            </div>
+            <span class="preloader-text">Chargement...</span>
+          </div>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
