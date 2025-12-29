@@ -14,7 +14,6 @@ import {
   LayoutDashboard
 } from 'lucide-react';
 import { Link } from "react-router-dom";
-import telephonieMain from '@/assets/pages/telephonie-overview/main.jpg';
 import telephonieHero from '@/assets/pages/telephonie-overview/hero.jpg';
 
 const Audit = () => {
@@ -112,11 +111,11 @@ const Audit = () => {
             <div className="w-full lg:w-1/2 relative">
               <div className="absolute -top-12 -left-12 w-64 h-64 bg-primary/5 rounded-full blur-3xl" />
               <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl transform lg:-rotate-2">
-                <img 
-                  src={telephonieMain} 
-                  alt="Comprendre votre environnement" 
-                  className="w-full h-[500px] object-cover"
-                />
+                  <img 
+                    src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/ChatGPT-Image-29-dec.-2025-16_26_23-1767021991090.png?width=8000&height=8000&resize=contain" 
+                    alt="Comprendre votre environnement" 
+                    className="w-full h-[500px] object-cover"
+                  />
               </div>
               <div className="absolute -bottom-8 -right-8 bg-white p-8 rounded-3xl shadow-xl border border-slate-100 max-w-xs animate-bounce-slow">
                 <Activity className="h-10 w-10 text-primary mb-4" />
