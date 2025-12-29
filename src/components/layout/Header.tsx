@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ChevronDown, ChevronRight, Menu, X, Phone, Globe, Laptop } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-import logo from "@/assets/logo-tlink.png";
+const LOGO_URL = "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/tlink-network-operateur-resized-1767017095608.webp?width=8000&height=8000&resize=contain";
 
 export const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -93,16 +93,16 @@ export const Header = () => {
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between">
             <Link to="/" className="flex items-center group">
-                <img
-                  src={logo}
-                  alt="T-Link Télécom"
-                  width={150}
-                  height={40}
-                    className={cn(
-                      "h-10 md:h-12 w-auto transition-all duration-500 group-hover:scale-105",
-                      isScrolled ? "brightness-100" : "brightness-0 invert"
-                    )}
-                />
+                  <img
+                    src={LOGO_URL}
+                    alt="T-Link Télécom"
+                    width={150}
+                    height={40}
+                      className={cn(
+                        "h-10 md:h-12 w-auto transition-all duration-500 group-hover:scale-105",
+                        isScrolled ? "brightness-100" : "brightness-0 invert"
+                      )}
+                  />
             </Link>
 
             <nav className="hidden lg:flex items-center gap-1">

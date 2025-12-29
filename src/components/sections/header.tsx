@@ -5,6 +5,8 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import logo from "@/assets/logo-tlink.png";
 
+const LOGO_URL = "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/tlink-network-operateur-resized-1767017095608.webp?width=8000&height=8000&resize=contain";
+
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -90,13 +92,13 @@ const Header = () => {
         <div className="flex items-center justify-between">
           {/* Logo */}
             <a href="/index.php" className="shrink-0">
-              <img
-                src={logo}
-                alt="T-link Network Operateur"
-                width={135}
-                height={38}
-                className={cn("object-contain", !isScrolled && "brightness-0 invert")}
-              />
+                <img
+                  src={LOGO_URL}
+                  alt="T-link Network Operateur"
+                  width={135}
+                  height={38}
+                  className={cn("object-contain", !isScrolled && "brightness-0 invert")}
+                />
             </a>
 
           {/* Desktop Navigation */}

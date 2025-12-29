@@ -4,6 +4,8 @@ import { useLocation } from 'react-router-dom';
 
 import logo from "@/assets/logo-tlink.png";
 
+const LOGO_URL = "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/tlink-network-operateur-resized-1767017095608.webp?width=8000&height=8000&resize=contain";
+
 export const Preloader = () => {
   const [loading, setLoading] = useState(true);
   const [shouldRender, setShouldRender] = useState(true);
@@ -92,11 +94,11 @@ export const Preloader = () => {
           <div className="absolute -inset-4 rounded-full border-2 border-[#006BE6]/20 animate-[spin_3s_linear_infinite]" />
           <div className="absolute -inset-4 rounded-full border-t-2 border-[#006BE6] animate-[spin_1.5s_ease-in-out_infinite]" />
           
-            <img
-              src={logo}
-              alt="T-Link Logo"
-              className="h-24 w-auto relative z-10 brightness-0 invert"
-            />
+              <img
+                src={LOGO_URL}
+                alt="T-Link Logo"
+                className="h-24 w-auto relative z-10 brightness-0 invert"
+              />
         </div>
         
         <div className="flex flex-col items-center gap-2">

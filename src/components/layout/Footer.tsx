@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom';
 
 import logo from "@/assets/logo-tlink.png";
 
+const LOGO_URL = "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/tlink-network-operateur-resized-1767017095608.webp?width=8000&height=8000&resize=contain";
+
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
 
@@ -15,16 +17,16 @@ export const Footer = () => {
           
           {/* Company Information & Contact */}
           <div className="lg:col-span-4 flex flex-col space-y-8">
-              <div className="flex items-center">
-                  <img 
-                    src={logo}
-                    alt="T-Link Network Operateur"
-                    className="h-12 w-auto brightness-0 invert"
-                    width="200"
-                    height="48"
-                    loading="lazy"
-                  />
-              </div>
+                <div className="flex items-center">
+                    <img 
+                      src={LOGO_URL}
+                      alt="T-Link Network Operateur"
+                      className="h-12 w-auto brightness-0 invert"
+                      width="200"
+                      height="48"
+                      loading="lazy"
+                    />
+                </div>
             
             <p className="text-[#94a3b8] text-sm leading-relaxed max-w-sm">
               Opérateur télécom B2B spécialisé dans les solutions de communication d'entreprise. VoIP, Fibre, Cloud et Communication Unifiée.

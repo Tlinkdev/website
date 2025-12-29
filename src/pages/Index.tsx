@@ -17,12 +17,14 @@ const BlueCtaInfrastructure = lazy(() => import("@/components/sections/blue-cta-
 
 const SectionFallback = () => <div className="min-h-[200px] bg-[#0f172a]/5 animate-pulse" />;
 
+const LOGO_URL = "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/tlink-network-operateur-resized-1767017095608.webp?width=8000&height=8000&resize=contain";
+
 const Index = () => {
   const localBusinessData = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "T-Link Network Operateur",
-    "image": logo,
+    "image": LOGO_URL,
     "@id": "https://t-link.fr",
     "url": "https://t-link.fr",
     "telephone": "04 26 78 75 35",
