@@ -62,15 +62,15 @@ export const Preloader = () => {
     }
   }, [location.pathname, lastPath]);
 
-  // Handle animation out
-  useEffect(() => {
-    if (!loading) {
-      const timer = setTimeout(() => {
-        setShouldRender(false);
-      }, 400);
-      return () => clearTimeout(timer);
-    }
-  }, [loading]);
+    // Handle animation out
+    useEffect(() => {
+      if (!loading) {
+        const timer = setTimeout(() => {
+          setShouldRender(false);
+        }, 800);
+        return () => clearTimeout(timer);
+      }
+    }, [loading]);
 
   if (!shouldRender) return null;
 
