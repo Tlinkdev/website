@@ -48,6 +48,7 @@ const Engagements = lazy(() => import("./pages/Engagements"));
 const Equipements = lazy(() => import("./pages/Equipements"));
 const Support = lazy(() => import("./pages/Support"));
 const NouveauTicket = lazy(() => import("./pages/NouveauTicket"));
+const SuiviTicket = lazy(() => import("./pages/SuiviTicket"));
 const AdminTickets = lazy(() => import("./pages/AdminTickets"));
 
 const queryClient = new QueryClient();
@@ -102,9 +103,10 @@ const App = () => (
                   <Route path="/equipements" element={<Navigate to="/offres/equipements" replace />} />
                   <Route path="/equipement" element={<Navigate to="/offres/equipements" replace />} />
                     <Route path="/formation" element={<Formation />} />
-                <Route path="/support" element={<Support />} />
-                <Route path="/support/nouveau-ticket" element={<NouveauTicket />} />
-                <Route path="/contact" element={<Contact />} />
+                  <Route path="/support" element={<Support />} />
+                  <Route path="/support/nouveau-ticket" element={<NouveauTicket />} />
+                  <Route path="/support/suivi" element={<SuiviTicket />} />
+                  <Route path="/contact" element={<Contact />} />
               <Route path="/mentions-legales" element={<MentionsLegales />} />
               <Route path="/politique-confidentialite" element={<PolitiqueConfidentialite />} />
               

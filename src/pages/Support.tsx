@@ -9,10 +9,11 @@ import {
   Phone, 
   Clock,
   ShieldCheck,
-  Zap,
-  Ticket,
-  Plus
-} from "lucide-react";
+    Zap,
+    Ticket,
+    Plus,
+    Search
+  } from "lucide-react";
 
 export function Support() {
   const supportUrl = "https://support.tlinkoperateur.com/support/";
@@ -86,23 +87,36 @@ export function Support() {
                   ))}
                 </ul>
 
-<a 
-                    href={supportUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-3 bg-primary text-white px-8 py-4 rounded-2xl font-bold hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 group/btn"
-                  >
-                    Accéder au Portail Support
-                    <ExternalLink className="w-5 h-5 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform" />
-                  </a>
+                  <div className="flex flex-col sm:flex-row gap-4 mb-10">
+                    <Link 
+                      to="/support/nouveau-ticket"
+                      className="inline-flex items-center justify-center gap-3 bg-primary text-white px-8 py-4 rounded-2xl font-bold hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 group/btn"
+                    >
+                      <Plus className="w-5 h-5" />
+                      Créer un Ticket
+                    </Link>
 
-                  <Link 
-                    to="/support/nouveau-ticket"
-                    className="inline-flex items-center gap-3 bg-[#2DD4BF] text-white px-8 py-4 rounded-2xl font-bold hover:bg-[#2DD4BF]/90 transition-all shadow-lg shadow-[#2DD4BF]/20 group/btn ml-4"
-                  >
-                    <Plus className="w-5 h-5" />
-                    Créer un Ticket
-                  </Link>
+                    <Link 
+                      to="/support/suivi"
+                      className="inline-flex items-center justify-center gap-3 bg-white text-slate-700 border border-slate-200 px-8 py-4 rounded-2xl font-bold hover:bg-slate-50 transition-all group/btn"
+                    >
+                      <Search className="w-5 h-5 text-primary" />
+                      Suivre un Ticket
+                    </Link>
+                  </div>
+
+                  <div className="pt-6 border-t border-slate-100">
+                    <p className="text-sm text-slate-500 mb-4">Portail partenaire externe :</p>
+                    <a 
+                      href={supportUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-primary font-bold hover:underline group/ext"
+                    >
+                      Accéder au Portail Support Externe
+                      <ExternalLink className="w-4 h-4 transition-transform group-hover/ext:translate-x-1 group-hover/ext:-translate-y-1" />
+                    </a>
+                  </div>
               </div>
             </div>
 

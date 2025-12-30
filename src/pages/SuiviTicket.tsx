@@ -1,0 +1,317 @@
+import React, { useState } from "react";
+import { Layout } from "@/components/layout/Layout";
+import { SEO } from "@/components/SEO";
+import { supabase } from "@/lib/supabase";
+import { 
+  Search, 
+  Ticket as TicketIcon, 
+  Mail, 
+  AlertCircle,
+  Clock,
+  CheckCircle2,
+  AlertTriangle,
+  FileText,
+  Calendar,
+  Building,
+  User,
+  ArrowLeft
+} from "lucide-react";
+import { Link } from "react-router-dom";
+import { format } from "date-fns";
+import { fr } from "date-fns/locale";
+
+const statusConfig = {
+  open: { label: "Ouvert", color: "bg-blue-100 text-blue-700", icon: Clock },
+  in_progress: { label: "En cours", color: "bg-yellow-100 text-yellow-700", icon: AlertTriangle },
+  resolved: { label: "Résolu", color: "bg-green-100 text-green-700", icon: CheckCircle2 },
+  closed: { label: "Fermé", color: "bg-slate-100 text-slate-700", icon: TicketIcon },
+};
+
+const priorityConfig = {
+  low: { label: "Basse", color: "text-green-600" },
+  medium: { label: "Moyenne", color: "text-yellow-600" },
+  high: { label: "Haute", color: "text-orange-600" },
+  urgent: { label: "Urgente", color: "text-red-600" }
+};
+
+const categoryLabels: Record<string, string> = {
+  telephonie: "Téléphonie",
+  internet: "Internet / Connexion",
+  equipement: "Équipement",
+  facturation: "Facturation",
+  autre: "Autre"
+};
+
+export function SuiviTicket() {
+  const [ticketNumber, setTicketNumber] = useState("");
+  const [email, setEmail] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [ticket, setTicket] = useState<any>(null);
+  const [error, setError] = useState("");
+
+  const handleSearch = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
+    setError("");
+    setTicket(null);
+
+    try {
+      const { data, error: fetchError } = await supabase
+        .from("tickets")
+        .select("*")
+        .eq("ticket_number", ticketNumber.trim().toUpperCase())
+        .eq("email", email.trim().toLowerCase())
+        .single();
+
+      if (fetchError) {
+        if (fetchError.code === "PGRST116") {
+          throw new Error("Aucun ticket trouvé avec ces identifiants.");
+        }
+        throw fetchError;
+      }
+
+      setTicket(data);
+    } catch (err: any) {
+      console.error("Error fetching ticket:", err);
+      setError(err.message || "Une erreur est survenue lors de la recherche.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <Layout>
+      <SEO 
+        title="Suivi de Ticket | Support T-Link" 
+        description="Suivez l'avancement de votre demande de support en temps réel."
+      />
+      
+      <section className="relative min-h-[40vh] flex items-center pt-40 pb-16 overflow-hidden bg-deep-navy -mt-20">
+        <div className="absolute inset-0 z-0">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(37,99,235,0.2),transparent_70%)]" />
+          <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-slate-50 via-slate-50/40 to-transparent" />
+        </div>
+        
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 mb-6">
+              <Search className="w-4 h-4 text-[#2DD4BF]" />
+              <span className="text-white/90 text-[14px] font-semibold tracking-wide">SUIVI DE DEMANDE</span>
+            </div>
+            <h1 className="text-4xl md:text-5xl font-display font-extrabold text-white mb-6">
+              Suivre mon <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2DD4BF] to-[#2563EB]">
+                ticket
+              </span>
+            </h1>
+            <p className="text-lg text-white/70 max-w-2xl">
+              Entrez votre numéro de ticket et votre adresse email pour consulter l'état de votre demande.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 bg-slate-50 min-h-[60vh]">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto">
+            {!ticket ? (
+              <div className="bg-white rounded-3xl p-8 md:p-12 shadow-lg border border-slate-100 max-w-2xl mx-auto">
+                <form onSubmit={handleSearch} className="space-y-6">
+                  {error && (
+                    <div className="p-4 bg-red-50 border border-red-200 rounded-xl flex items-start gap-3">
+                      <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
+                      <p className="text-red-600 text-sm font-medium">{error}</p>
+                    </div>
+                  )}
+
+                  <div>
+                    <label className="flex items-center gap-2 text-sm font-semibold text-slate-700 mb-2">
+                      <TicketIcon className="w-4 h-4" />
+                      Numéro de ticket
+                    </label>
+                    <input
+                      type="text"
+                      value={ticketNumber}
+                      onChange={(e) => setTicketNumber(e.target.value)}
+                      required
+                      placeholder="Ex: TK231230-ABCD"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all uppercase"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="flex items-center gap-2 text-sm font-semibold text-slate-700 mb-2">
+                      <Mail className="w-4 h-4" />
+                      Email associé
+                    </label>
+                    <input
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      required
+                      placeholder="votre@email.fr"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={isLoading}
+                    className="w-full flex items-center justify-center gap-3 bg-primary text-white px-8 py-4 rounded-2xl font-bold hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 disabled:opacity-50"
+                  >
+                    {isLoading ? (
+                      <div className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                    ) : (
+                      <>
+                        <Search className="w-5 h-5" />
+                        Rechercher
+                      </>
+                    )}
+                  </button>
+                </form>
+              </div>
+            ) : (
+              <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+                <button
+                  onClick={() => setTicket(null)}
+                  className="flex items-center gap-2 text-slate-500 hover:text-primary transition-colors font-medium mb-4"
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                  Nouvelle recherche
+                </button>
+
+                <div className="bg-white rounded-3xl shadow-lg border border-slate-100 overflow-hidden">
+                  {/* Header */}
+                  <div className="bg-slate-900 p-8 text-white">
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                      <div>
+                        <div className="flex items-center gap-3 mb-2">
+                          <span className="text-[#2DD4BF] font-mono font-bold tracking-wider">
+                            {ticket.ticket_number}
+                          </span>
+                          <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${statusConfig[ticket.status as keyof typeof statusConfig]?.color || "bg-slate-100 text-slate-700"}`}>
+                            {statusConfig[ticket.status as keyof typeof statusConfig]?.label || ticket.status}
+                          </span>
+                        </div>
+                        <h2 className="text-2xl md:text-3xl font-bold">{ticket.subject}</h2>
+                      </div>
+                      <div className="text-left md:text-right">
+                        <div className="flex items-center md:justify-end gap-2 text-white/60 text-sm mb-1">
+                          <Calendar className="w-4 h-4" />
+                          Créé le {format(new Date(ticket.created_at), "d MMMM yyyy", { locale: fr })}
+                        </div>
+                        <div className="flex items-center md:justify-end gap-2 text-white/60 text-sm">
+                          <Clock className="w-4 h-4" />
+                          Dernière mise à jour : {format(new Date(ticket.updated_at || ticket.created_at), "d MMMM yyyy 'à' HH:mm", { locale: fr })}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Body */}
+                  <div className="p-8 md:p-12">
+                    <div className="grid md:grid-cols-3 gap-8">
+                      {/* Main Info */}
+                      <div className="md:col-span-2 space-y-8">
+                        <div>
+                          <h3 className="flex items-center gap-2 text-lg font-bold text-slate-900 mb-4">
+                            <FileText className="w-5 h-5 text-primary" />
+                            Description du problème
+                          </h3>
+                          <div className="bg-slate-50 rounded-2xl p-6 text-slate-700 whitespace-pre-wrap leading-relaxed border border-slate-100">
+                            {ticket.description}
+                          </div>
+                        </div>
+
+                        {/* Status timeline simplified */}
+                        <div>
+                          <h3 className="text-lg font-bold text-slate-900 mb-4">Historique</h3>
+                          <div className="space-y-4">
+                            <div className="flex gap-4">
+                              <div className="flex flex-col items-center">
+                                <div className="w-3 h-3 rounded-full bg-primary ring-4 ring-primary/20" />
+                                <div className="w-0.5 h-full bg-slate-200 mt-2" />
+                              </div>
+                              <div>
+                                <p className="font-semibold text-slate-900">Ticket créé</p>
+                                <p className="text-sm text-slate-500">Votre demande a été enregistrée avec succès.</p>
+                                <p className="text-xs text-slate-400 mt-1">{format(new Date(ticket.created_at), "d MMMM yyyy 'à' HH:mm", { locale: fr })}</p>
+                              </div>
+                            </div>
+                            
+                            {ticket.status !== 'open' && (
+                              <div className="flex gap-4">
+                                <div className="flex flex-col items-center">
+                                  <div className={`w-3 h-3 rounded-full ${ticket.status === 'resolved' || ticket.status === 'closed' ? 'bg-green-500' : 'bg-yellow-500'}`} />
+                                </div>
+                                <div>
+                                  <p className="font-semibold text-slate-900">
+                                    Statut mis à jour : {statusConfig[ticket.status as keyof typeof statusConfig]?.label}
+                                  </p>
+                                  <p className="text-sm text-slate-500">Notre équipe traite votre demande.</p>
+                                  <p className="text-xs text-slate-400 mt-1">{format(new Date(ticket.updated_at || ticket.created_at), "d MMMM yyyy 'à' HH:mm", { locale: fr })}</p>
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Sidebar Info */}
+                      <div className="space-y-6">
+                        <div className="bg-slate-50 rounded-2xl p-6 border border-slate-100">
+                          <h4 className="font-bold text-slate-900 mb-4 pb-2 border-b border-slate-200">Informations</h4>
+                          
+                          <div className="space-y-4">
+                            <div>
+                              <p className="text-xs font-semibold text-slate-400 uppercase mb-1">Catégorie</p>
+                              <p className="text-slate-700 font-medium">{categoryLabels[ticket.category] || ticket.category}</p>
+                            </div>
+                            <div>
+                              <p className="text-xs font-semibold text-slate-400 uppercase mb-1">Priorité</p>
+                              <p className={`font-bold ${priorityConfig[ticket.priority as keyof typeof priorityConfig]?.color || "text-slate-700"}`}>
+                                {priorityConfig[ticket.priority as keyof typeof priorityConfig]?.label || ticket.priority}
+                              </p>
+                            </div>
+                            <div>
+                              <p className="text-xs font-semibold text-slate-400 uppercase mb-1">Demandeur</p>
+                              <div className="flex items-center gap-2 text-slate-700">
+                                <User className="w-4 h-4 text-slate-400" />
+                                <span className="font-medium">{ticket.name}</span>
+                              </div>
+                            </div>
+                            {ticket.company && (
+                              <div>
+                                <p className="text-xs font-semibold text-slate-400 uppercase mb-1">Entreprise</p>
+                                <div className="flex items-center gap-2 text-slate-700">
+                                  <Building className="w-4 h-4 text-slate-400" />
+                                  <span className="font-medium">{ticket.company}</span>
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+
+                        <div className="bg-primary/5 rounded-2xl p-6 border border-primary/10">
+                          <h4 className="font-bold text-primary mb-2">Besoin d'aide ?</h4>
+                          <p className="text-sm text-slate-600 mb-4">
+                            Si vous avez des informations complémentaires à nous transmettre, n'hésitez pas à nous contacter par téléphone en rappelant votre numéro de ticket.
+                          </p>
+                          <a href="tel:0481683400" className="text-primary font-bold hover:underline">
+                            04 81 68 34 00
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    </Layout>
+  );
+}
+
+export default SuiviTicket;
