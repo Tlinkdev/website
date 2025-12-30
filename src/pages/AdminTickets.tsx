@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/lib/supabase";
+import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
@@ -22,19 +23,19 @@ import {
   Calendar,
   Menu,
   MoreVertical,
-    CheckCircle2,
-    Mail,
-    X,
-    FileText,
-    TrendingUp,
-    Clock,
-    Ticket,
-    AlertTriangle,
-    Building,
-    Phone,
-    Tag,
-    Send
-  } from "lucide-react";
+  CheckCircle2,
+  Mail,
+  X,
+  FileText,
+  TrendingUp,
+  Clock,
+  Ticket,
+  AlertTriangle,
+  Building,
+  Phone,
+  Tag,
+  Send
+} from "lucide-react";
 import { sendEmail } from "@/lib/email";
 
 interface UserSession {
@@ -96,11 +97,11 @@ export function AdminTickets() {
   const [searchTerm, setSearchTerm] = useState("");
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [currentUser, setCurrentUser] = useState<UserSession | null>(null);
-    const [selectedTicket, setSelectedTicket] = useState<TicketData | null>(null);
-    const [messages, setMessages] = useState<Message[]>([]);
-    const [newMessage, setNewMessage] = useState("");
-    const [isSendingMessage, setIsSendingMessage] = useState(false);
-    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [selectedTicket, setSelectedTicket] = useState<TicketData | null>(null);
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [newMessage, setNewMessage] = useState("");
+  const [isSendingMessage, setIsSendingMessage] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [statusFilter, setStatusFilter] = useState<string>("all");
 
   const navigate = useNavigate();
@@ -163,7 +164,6 @@ export function AdminTickets() {
 
     setIsSendingMessage(true);
     try {
-      // 1. Insert message into Supabase
       const { data, error } = await supabase
         .from("ticket_messages")
         .insert([{
@@ -176,30 +176,29 @@ export function AdminTickets() {
 
       if (error) throw error;
 
-        setMessages(prev => [...prev, data]);
-        setNewMessage("");
+      setMessages(prev => [...prev, data]);
+      setNewMessage("");
 
-        // 2. Notify client by email via Resend
-        await sendEmail({
-          to: selectedTicket.email,
-          subject: `Nouveau message pour votre ticket ${selectedTicket.ticket_number}`,
-          html: `
-            <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; rounded: 12px;">
-              <h2 style="color: #2563eb;">Support T-Link</h2>
-              <p>Bonjour ${selectedTicket.name},</p>
-              <p>Un administrateur a ajouté un nouveau message à votre ticket <strong>${selectedTicket.ticket_number}</strong> (${selectedTicket.subject}).</p>
-              <div style="background-color: #f8fafc; padding: 15px; border-radius: 8px; border-left: 4px solid #2563eb; margin: 20px 0;">
-                <p style="margin: 0; font-style: italic;">"${newMessage.trim()}"</p>
-              </div>
-              <p>Vous pouvez consulter l'historique complet et répondre ici :</p>
-              <a href="${window.location.origin}/support/suivi" style="display: inline-block; background-color: #2563eb; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; margin-top: 10px;">Suivre mon ticket</a>
-              <hr style="margin: 30px 0; border: 0; border-top: 1px solid #e2e8f0;" />
-              <p style="font-size: 12px; color: #64748b;">Ceci est un message automatique, merci de ne pas y répondre directement.</p>
+      await sendEmail({
+        to: selectedTicket.email,
+        subject: `Nouveau message pour votre ticket ${selectedTicket.ticket_number}`,
+        html: `
+          <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; rounded: 12px;">
+            <h2 style="color: #2563eb;">Support T-Link</h2>
+            <p>Bonjour ${selectedTicket.name},</p>
+            <p>Un administrateur a ajouté un nouveau message à votre ticket <strong>${selectedTicket.ticket_number}</strong> (${selectedTicket.subject}).</p>
+            <div style="background-color: #f8fafc; padding: 15px; border-radius: 8px; border-left: 4px solid #2563eb; margin: 20px 0;">
+              <p style="margin: 0; font-style: italic;">"${newMessage.trim()}"</p>
             </div>
-          `
-        });
+            <p>Vous pouvez consulter l'historique complet et répondre ici :</p>
+            <a href="${window.location.origin}/support/suivi" style="display: inline-block; background-color: #2563eb; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; margin-top: 10px;">Suivre mon ticket</a>
+            <hr style="margin: 30px 0; border: 0; border-top: 1px solid #e2e8f0;" />
+            <p style="font-size: 12px; color: #64748b;">Ceci est un message automatique, merci de ne pas y répondre directement.</p>
+          </div>
+        `
+      });
 
-        toast.success("Message envoyé et client notifié");
+      toast.success("Message envoyé et client notifié");
     } catch (err) {
       console.error("Error sending message:", err);
       toast.error("Erreur lors de l'envoi du message");
