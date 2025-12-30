@@ -17,8 +17,24 @@ import {
   ArrowLeft
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { format } from "date-fns";
-import { fr } from "date-fns/locale";
+
+const formatDate = (date: string | Date, showTime: boolean = false) => {
+  const d = new Date(date);
+  if (showTime) {
+    return d.toLocaleDateString('fr-FR', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    }).replace('à', 'à');
+  }
+  return d.toLocaleDateString('fr-FR', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  });
+};
 
 const statusConfig = {
   open: { label: "Ouvert", color: "bg-blue-100 text-blue-700", icon: Clock },
@@ -196,14 +212,14 @@ export function SuiviTicket() {
                         <h2 className="text-2xl md:text-3xl font-bold">{ticket.subject}</h2>
                       </div>
                       <div className="text-left md:text-right">
-                        <div className="flex items-center md:justify-end gap-2 text-white/60 text-sm mb-1">
-                          <Calendar className="w-4 h-4" />
-                          Créé le {format(new Date(ticket.created_at), "d MMMM yyyy", { locale: fr })}
-                        </div>
-                        <div className="flex items-center md:justify-end gap-2 text-white/60 text-sm">
-                          <Clock className="w-4 h-4" />
-                          Dernière mise à jour : {format(new Date(ticket.updated_at || ticket.created_at), "d MMMM yyyy 'à' HH:mm", { locale: fr })}
-                        </div>
+                          <div className="flex items-center md:justify-end gap-2 text-white/60 text-sm mb-1">
+                            <Calendar className="w-4 h-4" />
+                            Créé le {formatDate(ticket.created_at)}
+                          </div>
+                          <div className="flex items-center md:justify-end gap-2 text-white/60 text-sm">
+                            <Clock className="w-4 h-4" />
+                            Dernière mise à jour : {formatDate(ticket.updated_at || ticket.created_at, true)}
+                          </div>
                       </div>
                     </div>
                   </div>
@@ -233,24 +249,24 @@ export function SuiviTicket() {
                                 <div className="w-0.5 h-full bg-slate-200 mt-2" />
                               </div>
                               <div>
-                                <p className="font-semibold text-slate-900">Ticket créé</p>
-                                <p className="text-sm text-slate-500">Votre demande a été enregistrée avec succès.</p>
-                                <p className="text-xs text-slate-400 mt-1">{format(new Date(ticket.created_at), "d MMMM yyyy 'à' HH:mm", { locale: fr })}</p>
+                                  <p className="font-semibold text-slate-900">Ticket créé</p>
+                                  <p className="text-sm text-slate-500">Votre demande a été enregistrée avec succès.</p>
+                                  <p className="text-xs text-slate-400 mt-1">{formatDate(ticket.created_at, true)}</p>
+                                </div>
                               </div>
-                            </div>
-                            
-                            {ticket.status !== 'open' && (
-                              <div className="flex gap-4">
-                                <div className="flex flex-col items-center">
-                                  <div className={`w-3 h-3 rounded-full ${ticket.status === 'resolved' || ticket.status === 'closed' ? 'bg-green-500' : 'bg-yellow-500'}`} />
-                                </div>
-                                <div>
-                                  <p className="font-semibold text-slate-900">
-                                    Statut mis à jour : {statusConfig[ticket.status as keyof typeof statusConfig]?.label}
-                                  </p>
-                                  <p className="text-sm text-slate-500">Notre équipe traite votre demande.</p>
-                                  <p className="text-xs text-slate-400 mt-1">{format(new Date(ticket.updated_at || ticket.created_at), "d MMMM yyyy 'à' HH:mm", { locale: fr })}</p>
-                                </div>
+                              
+                              {ticket.status !== 'open' && (
+                                <div className="flex gap-4">
+                                  <div className="flex flex-col items-center">
+                                    <div className={`w-3 h-3 rounded-full ${ticket.status === 'resolved' || ticket.status === 'closed' ? 'bg-green-500' : 'bg-yellow-500'}`} />
+                                  </div>
+                                  <div>
+                                    <p className="font-semibold text-slate-900">
+                                      Statut mis à jour : {statusConfig[ticket.status as keyof typeof statusConfig]?.label}
+                                    </p>
+                                    <p className="text-sm text-slate-500">Notre équipe traite votre demande.</p>
+                                    <p className="text-xs text-slate-400 mt-1">{formatDate(ticket.updated_at || ticket.created_at, true)}</p>
+                                  </div>
                               </div>
                             )}
                           </div>
