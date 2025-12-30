@@ -722,7 +722,12 @@ export function AdminTickets() {
                               : "bg-slate-100 text-slate-800 rounded-tl-none"
                           )}
                         >
-                          <p className="text-sm leading-relaxed">{msg.message}</p>
+                            <p className={cn(
+                              "text-sm leading-relaxed",
+                              msg.sender_type === 'admin' ? "text-white" : "text-slate-800"
+                            )}>
+                              {msg.message}
+                            </p>
                           <span className={cn(
                             "text-[10px] mt-2 font-medium opacity-70",
                             msg.sender_type === 'admin' ? "text-blue-100" : "text-slate-500"
