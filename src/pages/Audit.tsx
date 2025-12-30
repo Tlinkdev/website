@@ -50,14 +50,14 @@ const Audit = () => {
             color: "emerald",
             step: "04"
           },
-        {
-          title: "COMMUNIQUER LES RÉSULTATS",
-          content: "Un rapport sur l'état des lieux de votre structure sera établi vous aurez alors une visibilité sur l'état général des équipements, de la répartition des coûts de votre téléphonie d'entreprise et sur vos différents états d'usages",
-          image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/image-1767081688153.png?width=8000&height=8000&resize=contain",
-          icon: <FileText className="h-6 w-6" />,
-          color: "violet",
-          step: "05"
-        },
+          {
+            title: "COMMUNIQUER LES RÉSULTATS",
+            content: "Un rapport sur l'état des lieux de votre structure sera établi vous aurez alors une visibilité sur l'état général des équipements, de la répartition des coûts de votre téléphonie d'entreprise et sur vos différents états d'usages",
+            image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/image-1767083843804.png?width=8000&height=8000&resize=contain",
+            icon: <FileText className="h-6 w-6" />,
+            color: "violet",
+            step: "05"
+          },
     {
       title: "PROPOSER UN PLAN D'ACTION",
       content: "Un plan d'action détaillé sera mis en œuvre avec différents axes d'améliorations contextuels, organisationnels et de développement. L'ensemble des résultats déterminera les objectifs financiers, technologiques et de mise en place de politiques télécoms au sein de l'entreprise. Ces objectifs seront suivis via des indicateurs clés identifiés et mesurés. Pour assurer la continuité des actions identifiées pendant l'audit, la mise en place d'une plateforme logicielle s'avèrera nécessaire. Un suivi simple et à la carte tout au long de votre projet d'Audit pour arriver à l'optimisation de votre structure.",
