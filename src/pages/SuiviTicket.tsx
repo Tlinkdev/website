@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { SEO } from "@/components/SEO";
 import { supabase } from "@/lib/supabase";
@@ -72,7 +72,37 @@ export function SuiviTicket() {
     const [forgotSuccess, setForgotSuccess] = useState(false);
     const [userTickets, setUserTickets] = useState<any[]>([]);
 
+    // Session management for 30 minutes
+    useEffect(() => {
+      const savedSession = localStorage.getItem("ticket_session");
+      if (savedSession) {
+        try {
+          const session = JSON.parse(savedSession);
+          const now = new Date().getTime();
+          // 30 minutes = 30 * 60 * 1000 ms
+          if (now < session.expiresAt) {
+            setTicket(session.ticket);
+            setTicketNumber(session.ticket.ticket_number);
+            setEmail(session.ticket.email);
+          } else {
+            localStorage.removeItem("ticket_session");
+          }
+        } catch (err) {
+          localStorage.removeItem("ticket_session");
+        }
+      }
+    }, []);
+
+    const saveSession = (ticketData: any) => {
+      const expiresAt = new Date().getTime() + (30 * 60 * 1000); // 30 minutes
+      localStorage.setItem("ticket_session", JSON.stringify({
+        ticket: ticketData,
+        expiresAt
+      }));
+    };
+
     const handleCopy = (text: string) => {
+
       navigator.clipboard.writeText(text);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
@@ -130,6 +160,7 @@ export function SuiviTicket() {
       }
 
       setTicket(data);
+      saveSession(data);
     } catch (err: any) {
       console.error("Error fetching ticket:", err);
       setError(err.message || "Une erreur est survenue lors de la recherche.");
@@ -350,11 +381,15 @@ export function SuiviTicket() {
                 </div>
               ) : (
 
-              <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-                <button
-                  onClick={() => setTicket(null)}
-                  className="flex items-center gap-2 text-slate-500 hover:text-primary transition-colors font-medium mb-4"
-                >
+                <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+                  <button
+                    onClick={() => {
+                      setTicket(null);
+                      localStorage.removeItem("ticket_session");
+                    }}
+                    className="flex items-center gap-2 text-slate-500 hover:text-primary transition-colors font-medium mb-4"
+                  >
+
                   <ArrowLeft className="w-4 h-4" />
                   Nouvelle recherche
                 </button>
