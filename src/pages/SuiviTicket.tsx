@@ -16,11 +16,14 @@ import {
     User,
     ArrowLeft,
     Copy,
-    Check
+    Check,
+    Send
   } from "lucide-react";
 import { Link } from "react-router-dom";
+import { toast } from "sonner";
 
 const formatDate = (date: string | Date, showTime: boolean = false) => {
+
   const d = new Date(date);
   if (showTime) {
     return d.toLocaleDateString('fr-FR', {
@@ -72,6 +75,8 @@ export function SuiviTicket() {
     const [forgotEmail, setForgotEmail] = useState("");
     const [forgotSuccess, setForgotSuccess] = useState(false);
     const [userTickets, setUserTickets] = useState<any[]>([]);
+    const [newMessage, setNewMessage] = useState("");
+    const [isSendingMessage, setIsSendingMessage] = useState(false);
 
     // Session management for 30 minutes
     useEffect(() => {
@@ -171,20 +176,68 @@ export function SuiviTicket() {
     }
   };
 
-  const fetchMessages = async (ticketId: string) => {
-    try {
-      const { data, error } = await supabase
-        .from("ticket_messages")
-        .select("*")
-        .eq("ticket_id", ticketId)
-        .order("created_at", { ascending: true });
-      
-      if (error) throw error;
-      setMessages(data || []);
-    } catch (err) {
-      console.error("Error fetching messages:", err);
-    }
-  };
+    const fetchMessages = async (ticketId: string) => {
+      try {
+        const { data, error } = await supabase
+          .from("ticket_messages")
+          .select("*")
+          .eq("ticket_id", ticketId)
+          .order("created_at", { ascending: true });
+        
+        if (error) throw error;
+        setMessages(data || []);
+      } catch (err) {
+        console.error("Error fetching messages:", err);
+      }
+    };
+
+    const handleSendMessage = async (e: React.FormEvent) => {
+      e.preventDefault();
+      if (!newMessage.trim() || !ticket || isSendingMessage) return;
+
+      setIsSendingMessage(true);
+      try {
+        // 1. Insert message into Supabase
+        const { data, error } = await supabase
+          .from("ticket_messages")
+          .insert([{
+            ticket_id: ticket.id,
+            sender_type: 'client',
+            message: newMessage.trim()
+          }])
+          .select()
+          .single();
+
+        if (error) throw error;
+
+        setMessages(prev => [...prev, data]);
+        setNewMessage("");
+
+        // 2. Notify support by email via Web3Forms
+        const web3Data = {
+          access_key: import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || "0b26ed92-9b5e-4395-bb82-006dec1f94a9",
+          from_name: ticket.name,
+          subject: `[TICKET ${ticket.ticket_number}] Nouveau message client`,
+          name: ticket.name,
+          email: ticket.email,
+          message: `Bonjour,\n\nUn client a répondu au ticket ${ticket.ticket_number} (${ticket.subject}).\n\nClient : ${ticket.name} (${ticket.email})\n\nMessage :\n"${newMessage.trim()}"\n\nVous pouvez répondre depuis la plateforme d'administration : ${window.location.origin}/admin/tickets`,
+        };
+
+        await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(web3Data),
+        });
+
+        toast.success("Message envoyé au support");
+      } catch (err) {
+        console.error("Error sending message:", err);
+        toast.error("Erreur lors de l'envoi du message");
+      } finally {
+        setIsSendingMessage(false);
+      }
+    };
+
 
   useEffect(() => {
     if (ticket?.id) {
@@ -539,10 +592,35 @@ export function SuiviTicket() {
                                       </span>
                                     </div>
                                   ))
-                                )}
+                                  )}
+                                </div>
+
+                                <form onSubmit={handleSendMessage} className="mt-8 relative">
+                                  <input
+                                    type="text"
+                                    placeholder="Répondre au support..."
+                                    value={newMessage}
+                                    onChange={(e) => setNewMessage(e.target.value)}
+                                    className="w-full pl-6 pr-14 py-4 rounded-2xl border border-slate-200 focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none transition-all shadow-sm text-sm"
+                                  />
+                                  <button
+                                    type="submit"
+                                    disabled={!newMessage.trim() || isSendingMessage}
+                                    className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 bg-primary text-white rounded-xl flex items-center justify-center hover:bg-primary/90 transition-all disabled:opacity-50"
+                                  >
+                                    {isSendingMessage ? (
+                                      <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                                    ) : (
+                                      <Send className="w-4 h-4" />
+                                    )}
+                                  </button>
+                                </form>
+                                <p className="text-[10px] text-slate-400 text-center mt-3 italic">
+                                  Le support recevra une notification dès l'envoi de votre message.
+                                </p>
                               </div>
                             </div>
-                          </div>
+
                         </div>
 
                       {/* Sidebar Info */}
