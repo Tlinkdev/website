@@ -12,33 +12,45 @@ serve(async (req) => {
     return new Response('ok', { headers: corsHeaders })
   }
 
-  try {
-    const { to, subject, html, from } = await req.json()
+    try {
+      const { to, subject, html, from } = await req.json()
+      
+      console.log(`Sending email to: ${to}, subject: ${subject}`)
 
-    const res = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${RESEND_API_KEY}`,
-      },
-      body: JSON.stringify({
-        from: from || 'T-Link Support <onboarding@resend.dev>',
-        to: Array.isArray(to) ? to : [to],
-        subject: subject,
-        html: html,
-      }),
-    })
+      if (!RESEND_API_KEY) {
+        throw new Error('RESEND_API_KEY is not set in environment variables')
+      }
 
-    const data = await res.json()
+      const res = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${RESEND_API_KEY}`,
+        },
+        body: JSON.stringify({
+          from: from || 'T-Link Support <onboarding@resend.dev>',
+          to: Array.isArray(to) ? to : [to],
+          subject: subject,
+          html: html,
+        }),
+      })
 
-    return new Response(JSON.stringify(data), {
-      status: res.status,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    })
-  } catch (error) {
-    return new Response(JSON.stringify({ error: error.message }), {
-      status: 500,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    })
-  }
+      const data = await res.json()
+      console.log('Resend API response:', data)
+
+      if (!res.ok) {
+        throw new Error(data.message || 'Error from Resend API')
+      }
+
+      return new Response(JSON.stringify(data), {
+        status: 200,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    } catch (error) {
+      console.error('Error in send-email function:', error)
+      return new Response(JSON.stringify({ error: error.message }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
 })
