@@ -67,6 +67,7 @@ export function SuiviTicket() {
     const [ticket, setTicket] = useState<any>(null);
     const [error, setError] = useState("");
     const [copied, setCopied] = useState(false);
+    const [messages, setMessages] = useState<any[]>([]);
     const [showForgot, setShowForgot] = useState(false);
     const [forgotEmail, setForgotEmail] = useState("");
     const [forgotSuccess, setForgotSuccess] = useState(false);
@@ -161,6 +162,7 @@ export function SuiviTicket() {
 
       setTicket(data);
       saveSession(data);
+      fetchMessages(data.id);
     } catch (err: any) {
       console.error("Error fetching ticket:", err);
       setError(err.message || "Une erreur est survenue lors de la recherche.");
@@ -168,6 +170,27 @@ export function SuiviTicket() {
       setIsLoading(false);
     }
   };
+
+  const fetchMessages = async (ticketId: string) => {
+    try {
+      const { data, error } = await supabase
+        .from("ticket_messages")
+        .select("*")
+        .eq("ticket_id", ticketId)
+        .order("created_at", { ascending: true });
+      
+      if (error) throw error;
+      setMessages(data || []);
+    } catch (err) {
+      console.error("Error fetching messages:", err);
+    }
+  };
+
+  useEffect(() => {
+    if (ticket?.id) {
+      fetchMessages(ticket.id);
+    }
+  }, [ticket?.id]);
 
   return (
     <Layout>
@@ -450,39 +473,77 @@ export function SuiviTicket() {
                           </div>
                         </div>
 
-                        {/* Status timeline simplified */}
-                        <div>
-                          <h3 className="text-lg font-bold text-slate-900 mb-4">Historique</h3>
-                          <div className="space-y-4">
-                            <div className="flex gap-4">
-                              <div className="flex flex-col items-center">
-                                <div className="w-3 h-3 rounded-full bg-primary ring-4 ring-primary/20" />
-                                <div className="w-0.5 h-full bg-slate-200 mt-2" />
-                              </div>
-                              <div>
-                                  <p className="font-semibold text-slate-900">Ticket créé</p>
-                                  <p className="text-sm text-slate-500">Votre demande a été enregistrée avec succès.</p>
-                                  <p className="text-xs text-slate-400 mt-1">{formatDate(ticket.created_at, true)}</p>
-                                </div>
-                              </div>
-                              
-                              {ticket.status !== 'open' && (
+                          {/* Status timeline simplified */}
+                          <div className="space-y-8">
+                            <div>
+                              <h3 className="text-lg font-bold text-slate-900 mb-4">Historique</h3>
+                              <div className="space-y-4">
                                 <div className="flex gap-4">
                                   <div className="flex flex-col items-center">
-                                    <div className={`w-3 h-3 rounded-full ${ticket.status === 'resolved' || ticket.status === 'closed' ? 'bg-green-500' : 'bg-yellow-500'}`} />
+                                    <div className="w-3 h-3 rounded-full bg-primary ring-4 ring-primary/20" />
+                                    <div className="w-0.5 h-full bg-slate-200 mt-2" />
                                   </div>
                                   <div>
-                                    <p className="font-semibold text-slate-900">
-                                      Statut mis à jour : {statusConfig[ticket.status as keyof typeof statusConfig]?.label}
-                                    </p>
-                                    <p className="text-sm text-slate-500">Notre équipe traite votre demande.</p>
-                                    <p className="text-xs text-slate-400 mt-1">{formatDate(ticket.updated_at || ticket.created_at, true)}</p>
+                                      <p className="font-semibold text-slate-900">Ticket créé</p>
+                                      <p className="text-sm text-slate-500">Votre demande a été enregistrée avec succès.</p>
+                                      <p className="text-xs text-slate-400 mt-1">{formatDate(ticket.created_at, true)}</p>
+                                    </div>
                                   </div>
+                                  
+                                  {ticket.status !== 'open' && (
+                                    <div className="flex gap-4">
+                                      <div className="flex flex-col items-center">
+                                        <div className={`w-3 h-3 rounded-full ${ticket.status === 'resolved' || ticket.status === 'closed' ? 'bg-green-500' : 'bg-yellow-500'}`} />
+                                      </div>
+                                      <div>
+                                        <p className="font-semibold text-slate-900">
+                                          Statut mis à jour : {statusConfig[ticket.status as keyof typeof statusConfig]?.label}
+                                        </p>
+                                        <p className="text-sm text-slate-500">Notre équipe traite votre demande.</p>
+                                        <p className="text-xs text-slate-400 mt-1">{formatDate(ticket.updated_at || ticket.created_at, true)}</p>
+                                      </div>
+                                  </div>
+                                )}
                               </div>
-                            )}
+                            </div>
+
+                            {/* Messaging Section */}
+                            <div>
+                              <h3 className="flex items-center gap-2 text-lg font-bold text-slate-900 mb-6">
+                                <Mail className="w-5 h-5 text-primary" />
+                                Échanges avec le support
+                              </h3>
+                              
+                              <div className="space-y-4">
+                                {messages.length === 0 ? (
+                                  <div className="bg-slate-50 border border-dashed border-slate-200 rounded-2xl p-8 text-center">
+                                    <p className="text-slate-400 text-sm italic">
+                                      Aucun message pour le moment. Vous recevrez un email dès qu'un conseiller vous répondra.
+                                    </p>
+                                  </div>
+                                ) : (
+                                  messages.map((msg) => (
+                                    <div 
+                                      key={msg.id} 
+                                      className={`flex flex-col max-w-[85%] rounded-2xl p-4 ${
+                                        msg.sender_type === 'admin' 
+                                          ? "bg-slate-100 text-slate-800 rounded-tl-none self-start" 
+                                          : "bg-primary text-white ml-auto rounded-tr-none"
+                                      }`}
+                                    >
+                                      <p className="text-sm leading-relaxed">{msg.message}</p>
+                                      <span className={`text-[10px] mt-2 font-medium opacity-70 ${
+                                        msg.sender_type === 'admin' ? "text-slate-500" : "text-white/80"
+                                      }`}>
+                                        {msg.sender_type === 'admin' ? "Support T-Link" : "Vous"} • {new Date(msg.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                                      </span>
+                                    </div>
+                                  ))
+                                )}
+                              </div>
+                            </div>
                           </div>
                         </div>
-                      </div>
 
                       {/* Sidebar Info */}
                       <div className="space-y-6">

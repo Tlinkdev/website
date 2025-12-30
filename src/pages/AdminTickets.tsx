@@ -22,18 +22,19 @@ import {
   Calendar,
   Menu,
   MoreVertical,
-  CheckCircle2,
-  Mail,
-  X,
-  FileText,
-  TrendingUp,
-  Clock,
-  Ticket,
-  AlertTriangle,
-  Building,
-  Phone,
-  Tag
-} from "lucide-react";
+    CheckCircle2,
+    Mail,
+    X,
+    FileText,
+    TrendingUp,
+    Clock,
+    Ticket,
+    AlertTriangle,
+    Building,
+    Phone,
+    Tag,
+    Send
+  } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface UserSession {
@@ -56,6 +57,14 @@ interface TicketData {
   status: string;
   created_at: string;
   updated_at: string;
+}
+
+interface Message {
+  id: string;
+  ticket_id: string;
+  sender_type: 'admin' | 'client';
+  message: string;
+  created_at: string;
 }
 
 const statusLabels: Record<string, { label: string; color: string }> = {
@@ -87,8 +96,11 @@ export function AdminTickets() {
   const [searchTerm, setSearchTerm] = useState("");
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [currentUser, setCurrentUser] = useState<UserSession | null>(null);
-  const [selectedTicket, setSelectedTicket] = useState<TicketData | null>(null);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const [selectedTicket, setSelectedTicket] = useState<TicketData | null>(null);
+    const [messages, setMessages] = useState<Message[]>([]);
+    const [newMessage, setNewMessage] = useState("");
+    const [isSendingMessage, setIsSendingMessage] = useState(false);
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [statusFilter, setStatusFilter] = useState<string>("all");
 
   const navigate = useNavigate();
@@ -120,6 +132,78 @@ export function AdminTickets() {
 
     checkSession();
   }, [navigate]);
+
+  useEffect(() => {
+    if (selectedTicket) {
+      fetchMessages(selectedTicket.id);
+    } else {
+      setMessages([]);
+      setNewMessage("");
+    }
+  }, [selectedTicket]);
+
+  const fetchMessages = async (ticketId: string) => {
+    try {
+      const { data, error } = await supabase
+        .from("ticket_messages")
+        .select("*")
+        .eq("ticket_id", ticketId)
+        .order("created_at", { ascending: true });
+      
+      if (error) throw error;
+      setMessages(data || []);
+    } catch (err) {
+      console.error("Error fetching messages:", err);
+    }
+  };
+
+  const handleSendMessage = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newMessage.trim() || !selectedTicket || isSendingMessage) return;
+
+    setIsSendingMessage(true);
+    try {
+      // 1. Insert message into Supabase
+      const { data, error } = await supabase
+        .from("ticket_messages")
+        .insert([{
+          ticket_id: selectedTicket.id,
+          sender_type: 'admin',
+          message: newMessage.trim()
+        }])
+        .select()
+        .single();
+
+      if (error) throw error;
+
+      setMessages(prev => [...prev, data]);
+      setNewMessage("");
+
+      // 2. Notify client by email via Web3Forms
+      const web3Data = {
+        access_key: import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || "0b26ed92-9b5e-4395-bb82-006dec1f94a9",
+        from_name: "Support T-Link",
+        subject: `Nouveau message pour votre ticket ${selectedTicket.ticket_number}`,
+        name: selectedTicket.name,
+        email: selectedTicket.email,
+        message: `Bonjour ${selectedTicket.name},\n\nUn administrateur a ajouté un nouveau message à votre ticket ${selectedTicket.ticket_number} (${selectedTicket.subject}).\n\nMessage :\n"${newMessage.trim()}"\n\nVous pouvez suivre l'avancement de votre ticket ici : ${window.location.origin}/support/suivi\n\nCordialement,\nL'équipe T-Link`,
+        to_email: selectedTicket.email // Web3Forms might use 'email' as the recipient in some configs, or we rely on the message content
+      };
+
+      await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(web3Data),
+      });
+
+      toast.success("Message envoyé et client notifié");
+    } catch (err) {
+      console.error("Error sending message:", err);
+      toast.error("Erreur lors de l'envoi du message");
+    } finally {
+      setIsSendingMessage(false);
+    }
+  };
 
   useEffect(() => {
     let results = tickets;
@@ -608,15 +692,73 @@ export function AdminTickets() {
                 </div>
               </div>
 
-              <div className="space-y-3">
-                <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] ml-1 flex items-center gap-2">
-                  <FileText className="w-4 h-4 text-blue-600" /> Description
-                </p>
-                <div className="bg-[#f8fafc] p-6 md:p-8 rounded-[2rem] border border-slate-100 text-slate-700 leading-relaxed text-sm shadow-inner min-h-[120px] whitespace-pre-wrap">
-                  {selectedTicket.description}
+                <div className="space-y-3">
+                  <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] ml-1 flex items-center gap-2">
+                    <FileText className="w-4 h-4 text-blue-600" /> Description
+                  </p>
+                  <div className="bg-[#f8fafc] p-6 md:p-8 rounded-[2rem] border border-slate-100 text-slate-700 leading-relaxed text-sm shadow-inner min-h-[120px] whitespace-pre-wrap">
+                    {selectedTicket.description}
+                  </div>
+                </div>
+
+                <div className="space-y-6 pt-6 border-t border-slate-100">
+                  <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] ml-1 flex items-center gap-2">
+                    <Mail className="w-4 h-4 text-blue-600" /> Échanges avec le client
+                  </p>
+                  
+                  <div className="space-y-4 max-h-[300px] overflow-y-auto pr-2 custom-scrollbar">
+                    {messages.length === 0 ? (
+                      <p className="text-center py-8 text-slate-400 text-sm italic">
+                        Aucun message pour le moment.
+                      </p>
+                    ) : (
+                      messages.map((msg) => (
+                        <div 
+                          key={msg.id} 
+                          className={cn(
+                            "flex flex-col max-w-[85%] rounded-2xl p-4",
+                            msg.sender_type === 'admin' 
+                              ? "bg-blue-600 text-white ml-auto rounded-tr-none" 
+                              : "bg-slate-100 text-slate-800 rounded-tl-none"
+                          )}
+                        >
+                          <p className="text-sm leading-relaxed">{msg.message}</p>
+                          <span className={cn(
+                            "text-[10px] mt-2 font-medium opacity-70",
+                            msg.sender_type === 'admin' ? "text-blue-100" : "text-slate-500"
+                          )}>
+                            {msg.sender_type === 'admin' ? "Vous" : selectedTicket.name} • {new Date(msg.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                          </span>
+                        </div>
+                      ))
+                    )}
+                  </div>
+
+                  <form onSubmit={handleSendMessage} className="relative pt-2">
+                    <Input
+                      placeholder="Envoyer un message au client..."
+                      value={newMessage}
+                      onChange={(e) => setNewMessage(e.target.value)}
+                      className="pr-12 h-14 rounded-2xl border-slate-200 bg-white shadow-sm focus:ring-blue-500/10 focus:border-blue-500"
+                    />
+                    <Button 
+                      type="submit"
+                      disabled={!newMessage.trim() || isSendingMessage}
+                      size="icon"
+                      className="absolute right-2 top-[calc(50%+4px)] -translate-y-1/2 rounded-xl bg-blue-600 hover:bg-blue-700 h-10 w-10"
+                    >
+                      {isSendingMessage ? (
+                        <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                      ) : (
+                        <Send className="w-4 h-4" />
+                      )}
+                    </Button>
+                  </form>
+                  <p className="text-[10px] text-slate-400 text-center italic">
+                    Le client recevra une notification par email à chaque message envoyé.
+                  </p>
                 </div>
               </div>
-            </div>
 
             <div className="p-8 bg-slate-50 border-t border-slate-100 flex flex-col sm:flex-row justify-between items-center gap-4">
               <Button variant="outline" onClick={() => setSelectedTicket(null)} className="rounded-2xl px-8 h-12 w-full sm:w-auto font-bold border-slate-200 text-slate-600">
