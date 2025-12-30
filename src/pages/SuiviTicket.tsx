@@ -67,11 +67,45 @@ export function SuiviTicket() {
     const [ticket, setTicket] = useState<any>(null);
     const [error, setError] = useState("");
     const [copied, setCopied] = useState(false);
+    const [showForgot, setShowForgot] = useState(false);
+    const [forgotEmail, setForgotEmail] = useState("");
+    const [forgotSuccess, setForgotSuccess] = useState(false);
+    const [userTickets, setUserTickets] = useState<any[]>([]);
 
     const handleCopy = (text: string) => {
       navigator.clipboard.writeText(text);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
+    };
+
+    const handleForgotSubmit = async (e: React.FormEvent) => {
+      e.preventDefault();
+      setIsLoading(true);
+      setError("");
+      setUserTickets([]);
+      setForgotSuccess(false);
+
+      try {
+        const { data, error: fetchError } = await supabase
+          .from("tickets")
+          .select("ticket_number, subject, created_at, status")
+          .eq("email", forgotEmail.trim().toLowerCase())
+          .order('created_at', { ascending: false });
+
+        if (fetchError) throw fetchError;
+
+        if (!data || data.length === 0) {
+          throw new Error("Aucun ticket trouvé pour cette adresse email.");
+        }
+
+        setUserTickets(data);
+        setForgotSuccess(true);
+      } catch (err: any) {
+        console.error("Error fetching tickets by email:", err);
+        setError(err.message || "Une erreur est survenue.");
+      } finally {
+        setIsLoading(false);
+      }
     };
 
   const handleSearch = async (e: React.FormEvent) => {
@@ -138,64 +172,184 @@ export function SuiviTicket() {
 
       <section className="py-16 bg-slate-50 min-h-[60vh]">
         <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            {!ticket ? (
-              <div className="bg-white rounded-3xl p-8 md:p-12 shadow-lg border border-slate-100 max-w-2xl mx-auto">
-                <form onSubmit={handleSearch} className="space-y-6">
-                  {error && (
-                    <div className="p-4 bg-red-50 border border-red-200 rounded-xl flex items-start gap-3">
-                      <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
-                      <p className="text-red-600 text-sm font-medium">{error}</p>
+            <div className="max-w-4xl mx-auto">
+              {!ticket ? (
+                <div className="bg-white rounded-3xl p-8 md:p-12 shadow-lg border border-slate-100 max-w-2xl mx-auto">
+                  {!showForgot ? (
+                    <form onSubmit={handleSearch} className="space-y-6">
+                      <div className="flex items-center justify-between mb-2">
+                        <h2 className="text-xl font-bold text-slate-900">Consulter un ticket</h2>
+                      </div>
+                      
+                      {error && (
+                        <div className="p-4 bg-red-50 border border-red-200 rounded-xl flex items-start gap-3">
+                          <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
+                          <p className="text-red-600 text-sm font-medium">{error}</p>
+                        </div>
+                      )}
+
+                      <div>
+                        <label className="flex items-center gap-2 text-sm font-semibold text-slate-700 mb-2">
+                          <TicketIcon className="w-4 h-4" />
+                          Numéro de ticket
+                        </label>
+                        <input
+                          type="text"
+                          value={ticketNumber}
+                          onChange={(e) => setTicketNumber(e.target.value)}
+                          required
+                          placeholder="Ex: TK231230-ABCD"
+                          className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all uppercase"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="flex items-center gap-2 text-sm font-semibold text-slate-700 mb-2">
+                          <Mail className="w-4 h-4" />
+                          Email associé
+                        </label>
+                        <input
+                          type="email"
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                          required
+                          placeholder="votre@email.fr"
+                          className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
+                        />
+                      </div>
+
+                      <button
+                        type="submit"
+                        disabled={isLoading}
+                        className="w-full flex items-center justify-center gap-3 bg-primary text-white px-8 py-4 rounded-2xl font-bold hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 disabled:opacity-50"
+                      >
+                        {isLoading ? (
+                          <div className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                        ) : (
+                          <>
+                            <Search className="w-5 h-5" />
+                            Rechercher
+                          </>
+                        )}
+                      </button>
+
+                      <div className="text-center pt-4">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setShowForgot(true);
+                            setError("");
+                          }}
+                          className="text-primary font-semibold hover:underline text-sm"
+                        >
+                          Numéro de ticket oublié ?
+                        </button>
+                      </div>
+                    </form>
+                  ) : (
+                    <div className="space-y-6">
+                      <button
+                        onClick={() => {
+                          setShowForgot(false);
+                          setError("");
+                          setForgotSuccess(false);
+                        }}
+                        className="flex items-center gap-2 text-slate-500 hover:text-primary transition-colors font-medium text-sm mb-4"
+                      >
+                        <ArrowLeft className="w-4 h-4" />
+                        Retour à la recherche
+                      </button>
+
+                      <div className="mb-6">
+                        <h2 className="text-xl font-bold text-slate-900 mb-2">Retrouver mes tickets</h2>
+                        <p className="text-slate-500 text-sm">
+                          Saisissez votre adresse email pour retrouver tous vos tickets en cours.
+                        </p>
+                      </div>
+
+                      {error && (
+                        <div className="p-4 bg-red-50 border border-red-200 rounded-xl flex items-start gap-3">
+                          <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
+                          <p className="text-red-600 text-sm font-medium">{error}</p>
+                        </div>
+                      )}
+
+                      {!forgotSuccess ? (
+                        <form onSubmit={handleForgotSubmit} className="space-y-6">
+                          <div>
+                            <label className="flex items-center gap-2 text-sm font-semibold text-slate-700 mb-2">
+                              <Mail className="w-4 h-4" />
+                              Votre adresse email
+                            </label>
+                            <input
+                              type="email"
+                              value={forgotEmail}
+                              onChange={(e) => setForgotEmail(e.target.value)}
+                              required
+                              placeholder="votre@email.fr"
+                              className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
+                            />
+                          </div>
+
+                          <button
+                            type="submit"
+                            disabled={isLoading}
+                            className="w-full flex items-center justify-center gap-3 bg-primary text-white px-8 py-4 rounded-2xl font-bold hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 disabled:opacity-50"
+                          >
+                            {isLoading ? (
+                              <div className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                            ) : (
+                              <>
+                                <Search className="w-5 h-5" />
+                                Retrouver mes tickets
+                              </>
+                            )}
+                          </button>
+                        </form>
+                      ) : (
+                        <div className="space-y-4">
+                          <div className="p-4 bg-green-50 border border-green-200 rounded-xl mb-6">
+                            <p className="text-green-700 text-sm font-medium">
+                              {userTickets.length} ticket(s) trouvé(s) pour {forgotEmail}
+                            </p>
+                          </div>
+                          
+                          <div className="space-y-3 max-h-[300px] overflow-y-auto pr-2 custom-scrollbar">
+                            {userTickets.map((t, idx) => (
+                              <div 
+                                key={idx}
+                                className="p-4 rounded-2xl border border-slate-100 bg-slate-50 hover:bg-white hover:shadow-md transition-all cursor-pointer group"
+                                onClick={() => {
+                                  setTicketNumber(t.ticket_number);
+                                  setEmail(forgotEmail);
+                                  setShowForgot(false);
+                                  handleSearch({ preventDefault: () => {} } as any);
+                                }}
+                              >
+                                <div className="flex justify-between items-start mb-1">
+                                  <span className="text-primary font-mono font-bold text-sm">
+                                    {t.ticket_number}
+                                  </span>
+                                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase ${statusConfig[t.status as keyof typeof statusConfig]?.color || "bg-slate-100 text-slate-700"}`}>
+                                    {statusConfig[t.status as keyof typeof statusConfig]?.label || t.status}
+                                  </span>
+                                </div>
+                                <h4 className="text-slate-900 font-bold text-sm line-clamp-1 group-hover:text-primary transition-colors">
+                                  {t.subject}
+                                </h4>
+                                <p className="text-[11px] text-slate-400 mt-1">
+                                  Créé le {formatDate(t.created_at)}
+                                </p>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                     </div>
                   )}
+                </div>
+              ) : (
 
-                  <div>
-                    <label className="flex items-center gap-2 text-sm font-semibold text-slate-700 mb-2">
-                      <TicketIcon className="w-4 h-4" />
-                      Numéro de ticket
-                    </label>
-                    <input
-                      type="text"
-                      value={ticketNumber}
-                      onChange={(e) => setTicketNumber(e.target.value)}
-                      required
-                      placeholder="Ex: TK231230-ABCD"
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all uppercase"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="flex items-center gap-2 text-sm font-semibold text-slate-700 mb-2">
-                      <Mail className="w-4 h-4" />
-                      Email associé
-                    </label>
-                    <input
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      required
-                      placeholder="votre@email.fr"
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={isLoading}
-                    className="w-full flex items-center justify-center gap-3 bg-primary text-white px-8 py-4 rounded-2xl font-bold hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 disabled:opacity-50"
-                  >
-                    {isLoading ? (
-                      <div className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                    ) : (
-                      <>
-                        <Search className="w-5 h-5" />
-                        Rechercher
-                      </>
-                    )}
-                  </button>
-                </form>
-              </div>
-            ) : (
               <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
                 <button
                   onClick={() => setTicket(null)}

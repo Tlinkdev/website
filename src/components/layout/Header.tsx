@@ -76,10 +76,9 @@ export const Header = () => {
           ],
       },
         { title: "Formation", href: "/formation" },
-        { title: "Suivi Ticket", href: "/support/suivi", icon: <Ticket className="h-4 w-4" /> },
-        { title: "Support", href: "/support" },
-        { title: "Contactez-nous", href: "/contact?subject=Prise%20de%20contact" },
-  ];
+          { title: "Support", href: "/support" },
+          { title: "Contactez-nous", href: "/contact?subject=Prise%20de%20contact" },
+    ];
 
   return (
     <>
