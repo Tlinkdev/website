@@ -158,21 +158,22 @@ const Audit = () => {
       {/* 3️⃣ Processus Section (Layered Approach) */}
         <section className="py-24 bg-slate-900 text-white relative overflow-hidden">
           <motion.div 
-            className="absolute inset-0 opacity-10"
+            className="absolute inset-0 opacity-15"
             animate={{ 
-              scale: [1, 1.1, 1],
-              rotate: [0, 2, 0]
+              scale: [1, 1.2, 1],
+              rotate: [0, 5, -5, 0],
+              opacity: [0.1, 0.2, 0.1]
             }}
             transition={{ 
-              duration: 20, 
+              duration: 12, 
               repeat: Infinity, 
-              ease: "linear" 
+              ease: "easeInOut" 
             }}
           >
             <svg viewBox="0 0 100 100" className="h-full w-full">
               <defs>
-                <pattern id="dotGridAudit" width="10" height="10" patternUnits="userSpaceOnUse">
-                  <circle cx="1" cy="1" r="0.5" fill="white" />
+                <pattern id="dotGridAudit" width="8" height="8" patternUnits="userSpaceOnUse">
+                  <circle cx="1" cy="1" r="0.6" fill="#2DD4BF" />
                 </pattern>
               </defs>
               <rect width="100" height="100" fill="url(#dotGridAudit)" />
@@ -192,25 +193,41 @@ const Audit = () => {
               {sections.map((section, index) => (
                 <motion.div 
                   key={index} 
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.8, delay: index * 0.1 }}
+                  initial={{ opacity: 0, x: index % 2 === 0 ? -40 : 40, y: 30 }}
+                  whileInView={{ opacity: 1, x: 0, y: 0 }}
+                  viewport={{ once: true, margin: "-100px" }}
+                  transition={{ 
+                    type: "spring",
+                    stiffness: 100,
+                    damping: 15,
+                    delay: index * 0.1 
+                  }}
                   className={`flex flex-col lg:flex-row items-center gap-16 ${index % 2 === 1 ? 'lg:flex-row-reverse' : ''}`}
                 >
                   <div className="w-full lg:w-1/2 relative">
-                    <div className="relative z-10 bg-white/5 backdrop-blur-xl border border-white/10 p-2 rounded-[3rem]">
+                    <motion.div 
+                      className="relative z-10 bg-white/5 backdrop-blur-xl border border-white/10 p-2 rounded-[3rem]"
+                      animate={section.step === '05' ? {
+                        y: [0, -15, 0],
+                        rotateZ: [0, 1, -1, 0],
+                      } : {}}
+                      transition={section.step === '05' ? {
+                        duration: 4,
+                        repeat: Infinity,
+                        ease: "easeInOut"
+                      } : {}}
+                    >
                       <img 
                         src={section.image} 
                         alt={section.title} 
-                        className="rounded-[2.8rem] w-full h-[450px] object-cover"
+                        className={`rounded-[2.8rem] w-full h-[450px] object-cover transition-transform duration-500 hover:scale-[1.02] ${section.step === '05' ? 'shadow-[0_0_50px_rgba(45,212,191,0.2)]' : ''}`}
                         width="800"
                         height="450"
                         loading="lazy"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent rounded-[2.8rem]" />
-                    </div>
-                  <div className="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110%] h-[110%] bg-blue-600/10 blur-[100px] rounded-full" />
+                    </motion.div>
+                  <div className={`absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110%] h-[110%] blur-[100px] rounded-full ${section.step === '05' ? 'bg-[#2DD4BF]/20 animate-pulse' : 'bg-blue-600/10'}`} />
                 </div>
 
                 <div className="w-full lg:w-1/2 space-y-8">
