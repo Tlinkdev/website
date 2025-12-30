@@ -13,7 +13,9 @@ import {
   Building,
   FileText,
   Tag,
-  AlertTriangle
+  AlertTriangle,
+  Copy,
+  Check
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -55,7 +57,16 @@ export function NouveauTicket() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
   const [ticketNumber, setTicketNumber] = useState<string | null>(null);
-  const [errorMessage, setErrorMessage] = useState("");
+    const [errorMessage, setErrorMessage] = useState("");
+    const [copied, setCopied] = useState(false);
+
+    const handleCopy = () => {
+      if (ticketNumber) {
+        navigator.clipboard.writeText(ticketNumber);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      }
+    };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData(prev => ({
@@ -116,10 +127,23 @@ export function NouveauTicket() {
               <p className="text-slate-600 mb-6">
                 Votre demande a été enregistrée. Notre équipe vous répondra dans les plus brefs délais.
               </p>
-              <div className="bg-white rounded-2xl p-6 border border-slate-200 mb-8">
-                <p className="text-sm text-slate-500 mb-2">Numéro de ticket</p>
-                <p className="text-2xl font-bold text-primary">{ticketNumber}</p>
-              </div>
+                <div className="bg-white rounded-2xl p-6 border border-slate-200 mb-8 relative group">
+                  <p className="text-sm text-slate-500 mb-2">Numéro de ticket</p>
+                  <div className="flex items-center justify-center gap-3">
+                    <p className="text-2xl font-bold text-primary">{ticketNumber}</p>
+                    <button
+                      onClick={handleCopy}
+                      className="p-2 hover:bg-slate-100 rounded-lg transition-colors text-slate-400 hover:text-primary relative"
+                      title="Copier le numéro"
+                    >
+                      {copied ? (
+                        <Check className="w-5 h-5 text-green-500" />
+                      ) : (
+                        <Copy className="w-5 h-5" />
+                      )}
+                    </button>
+                  </div>
+                </div>
               <p className="text-sm text-slate-500 mb-8">
                 Conservez ce numéro pour suivre l'avancement de votre demande.
               </p>

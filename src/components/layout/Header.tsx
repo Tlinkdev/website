@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ChevronDown, ChevronRight, Menu, X, Phone, Globe, Laptop } from "lucide-react";
+import { ChevronDown, ChevronRight, Menu, X, Phone, Globe, Laptop, Ticket } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const LOGO_URL = "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/tlink-network-operateur-resized-1767017095608.webp?width=8000&height=8000&resize=contain";
@@ -75,9 +75,10 @@ export const Header = () => {
             { label: "Engagements et valeurs", href: "/t-link/engagements" },
           ],
       },
-      { title: "Formation", href: "/formation" },
-      { title: "Support", href: "/support" },
-      { title: "Contactez-nous", href: "/contact?subject=Prise%20de%20contact" },
+        { title: "Formation", href: "/formation" },
+        { title: "Suivi Ticket", href: "/support/suivi", icon: <Ticket className="h-4 w-4" /> },
+        { title: "Support", href: "/support" },
+        { title: "Contactez-nous", href: "/contact?subject=Prise%20de%20contact" },
   ];
 
   return (
@@ -163,15 +164,16 @@ export const Header = () => {
                       </div>
                     </>
                   ) : (
-                    <Link
-                      to={link.href}
-                      className={cn(
-                        "px-4 py-2 rounded-full font-medium text-[13px] xl:text-[14px] transition-all duration-300",
-                        isScrolled ? "text-slate-700 hover:bg-slate-100 hover:text-[#2563EB]" : "text-white hover:bg-white/10"
-                      )}
-                    >
-                      {link.title}
-                    </Link>
+                      <Link
+                        to={link.href}
+                        className={cn(
+                          "px-4 py-2 rounded-full font-medium text-[13px] xl:text-[14px] transition-all duration-300 flex items-center gap-2",
+                          isScrolled ? "text-slate-700 hover:bg-slate-100 hover:text-[#2563EB]" : "text-white hover:bg-white/10"
+                        )}
+                      >
+                        {link.icon && link.icon}
+                        {link.title}
+                      </Link>
                   )}
                 </div>
               ))}
@@ -204,13 +206,14 @@ export const Header = () => {
             {navLinks.map((link, idx) => (
               <div key={idx} className="mb-2">
                 <div className="flex items-center justify-between">
-                  <Link
-                    to={link.href}
-                    className="flex-1 py-3 text-slate-900 font-bold text-[16px] hover:text-[#2563EB] transition-colors"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    {link.title}
-                  </Link>
+                    <Link
+                      to={link.href}
+                      className="flex-1 py-3 text-slate-900 font-bold text-[16px] hover:text-[#2563EB] transition-colors flex items-center gap-2"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                    >
+                      {link.icon && <span className="text-[#2563EB]">{link.icon}</span>}
+                      {link.title}
+                    </Link>
                   {link.submenu && (
                     <button
                       onClick={() => setActiveMobileSubmenu(activeMobileSubmenu === link.title ? null : link.title)}

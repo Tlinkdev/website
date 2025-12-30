@@ -13,9 +13,11 @@ import {
   FileText,
   Calendar,
   Building,
-  User,
-  ArrowLeft
-} from "lucide-react";
+    User,
+    ArrowLeft,
+    Copy,
+    Check
+  } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const formatDate = (date: string | Date, showTime: boolean = false) => {
@@ -62,8 +64,15 @@ export function SuiviTicket() {
   const [ticketNumber, setTicketNumber] = useState("");
   const [email, setEmail] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [ticket, setTicket] = useState<any>(null);
-  const [error, setError] = useState("");
+    const [ticket, setTicket] = useState<any>(null);
+    const [error, setError] = useState("");
+    const [copied, setCopied] = useState(false);
+
+    const handleCopy = (text: string) => {
+      navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    };
 
   const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -200,17 +209,30 @@ export function SuiviTicket() {
                   {/* Header */}
                   <div className="bg-slate-900 p-8 text-white">
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-                      <div>
-                        <div className="flex items-center gap-3 mb-2">
-                          <span className="text-[#2DD4BF] font-mono font-bold tracking-wider">
-                            {ticket.ticket_number}
-                          </span>
-                          <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${statusConfig[ticket.status as keyof typeof statusConfig]?.color || "bg-slate-100 text-slate-700"}`}>
-                            {statusConfig[ticket.status as keyof typeof statusConfig]?.label || ticket.status}
-                          </span>
+                        <div>
+                          <div className="flex items-center gap-3 mb-2">
+                            <div className="flex items-center gap-2">
+                              <span className="text-[#2DD4BF] font-mono font-bold tracking-wider">
+                                {ticket.ticket_number}
+                              </span>
+                              <button
+                                onClick={() => handleCopy(ticket.ticket_number)}
+                                className="p-1 hover:bg-white/10 rounded transition-colors text-white/40 hover:text-[#2DD4BF]"
+                                title="Copier le numéro"
+                              >
+                                {copied ? (
+                                  <Check className="w-3.5 h-3.5" />
+                                ) : (
+                                  <Copy className="w-3.5 h-3.5" />
+                                )}
+                              </button>
+                            </div>
+                            <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${statusConfig[ticket.status as keyof typeof statusConfig]?.color || "bg-slate-100 text-slate-700"}`}>
+                              {statusConfig[ticket.status as keyof typeof statusConfig]?.label || ticket.status}
+                            </span>
+                          </div>
+                          <h2 className="text-2xl md:text-3xl font-bold">{ticket.subject}</h2>
                         </div>
-                        <h2 className="text-2xl md:text-3xl font-bold">{ticket.subject}</h2>
-                      </div>
                       <div className="text-left md:text-right">
                           <div className="flex items-center md:justify-end gap-2 text-white/60 text-sm mb-1">
                             <Calendar className="w-4 h-4" />
