@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/lib/supabase";
-import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+
+// Local cn function to bypass import issues
+const cn = (...classes: any[]) => classes.filter(Boolean).join(" ");
+
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { toast } from "sonner";
@@ -263,6 +266,26 @@ export function AdminTickets() {
       toast.error("Erreur lors de la mise à jour");
     } else {
       toast.success("Statut mis à jour");
+      
+      const ticket = tickets.find(t => t.id === id);
+      if (ticket && newStatus === "resolved") {
+        await sendEmail({
+          to: ticket.email,
+          subject: `Votre ticket ${ticket.ticket_number} est résolu`,
+          html: `
+            <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 12px;">
+              <h2 style="color: #10b981;">Ticket Résolu</h2>
+              <p>Bonjour ${ticket.name},</p>
+              <p>Nous vous informons que votre ticket <strong>${ticket.ticket_number}</strong> (${ticket.subject}) a été marqué comme <strong>résolu</strong> par notre équipe technique.</p>
+              <p>Si vous avez d'autres questions, n'hésitez pas à nous recontacter.</p>
+              <a href="${window.location.origin}/support/suivi" style="display: inline-block; background-color: #2563eb; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; margin-top: 10px;">Voir les détails</a>
+              <hr style="margin: 30px 0; border: 0; border-top: 1px solid #e2e8f0;" />
+              <p style="font-size: 12px; color: #64748b;">Support T-Link</p>
+            </div>
+          `
+        });
+      }
+
       setTickets(prev => prev.map(t => 
         t.id === id ? { ...t, status: newStatus } : t
       ));

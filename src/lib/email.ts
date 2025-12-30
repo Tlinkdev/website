@@ -1,3 +1,4 @@
+import { supabase } from "./supabase";
 
 interface SendEmailParams {
   to: string;
@@ -6,38 +7,22 @@ interface SendEmailParams {
   from?: string;
 }
 
-export async function sendEmail({ to, subject, html, from = "T-Link Support <onboarding@resend.dev>" }: SendEmailParams) {
-  const apiKey = import.meta.env.VITE_RESEND_API_KEY;
-  
-  if (!apiKey) {
-    console.error("Resend API key is missing");
-    return { success: false, error: "Configuration manquante" };
-  }
-
+export async function sendEmail({ to, subject, html, from }: SendEmailParams) {
   try {
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        from: from,
-        to: to,
-        subject: subject,
-        html: html,
-      }),
+    const { data, error } = await supabase.functions.invoke('send-email', {
+      body: { to, subject, html, from },
     });
 
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.message || "Failed to send email");
-    }
-
+    if (error) throw error;
     return { success: true, data };
   } catch (error: any) {
-    console.error("Error sending email via Resend:", error);
-    return { success: false, error: error.message };
+    console.error("Error sending email via Supabase Function:", error);
+    
+    // Fallback logic or clear error for user
+    return { 
+      success: false, 
+      error: error.message,
+      details: "Assurez-vous que la fonction Edge 'send-email' est déployée et que la clé RESEND_API_KEY est configurée."
+    };
   }
 }
