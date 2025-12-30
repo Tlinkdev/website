@@ -42,14 +42,14 @@ const Audit = () => {
         color: "sky",
         step: "03"
       },
-        {
-          title: "ANALYSER LES COÛTS ET EXIGENCES",
-          content: "Après avoir établi un diagnostic complet de vos besoins, une analyse des coûts et exigences liés à votre téléphonie professionnelle est faite. Ceci vous permettra de comparer les offres du marché qui correspondent le mieux à vos attentes.",
-          image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/AUDIT-4-1766502348493.jpg?width=800&quality=85",
-          icon: <BarChart3 className="h-6 w-6" />,
-          color: "emerald",
-          step: "04"
-        },
+          {
+            title: "ANALYSER LES COÛTS ET EXIGENCES",
+            content: "Après avoir établi un diagnostic complet de vos besoins, une analyse des coûts et exigences liés à votre téléphonie professionnelle est faite. Ceci vous permettra de comparer les offres du marché qui correspondent le mieux à vos attentes.",
+            image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/2726ad2a-61ed-4384-bee0-340a443ca0f4-md-1767082835144.jpeg?width=8000&height=8000&resize=contain",
+            icon: <BarChart3 className="h-6 w-6" />,
+            color: "emerald",
+            step: "04"
+          },
         {
           title: "COMMUNIQUER LES RÉSULTATS",
           content: "Un rapport sur l'état des lieux de votre structure sera établi vous aurez alors une visibilité sur l'état général des équipements, de la répartition des coûts de votre téléphonie d'entreprise et sur vos différents états d'usages",
