@@ -32,7 +32,8 @@ import {
   TrendingUp,
   Clock,
   ExternalLink,
-  Plus
+  Plus,
+  Ticket
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -249,25 +250,37 @@ export function AdminDashboard() {
               )}
             </button>
             
-            {isAdmin && (
+{isAdmin && (
+                <button
+                  onClick={() => {
+                    setActiveTab("users");
+                    if (isMobile) setIsMobileMenuOpen(false);
+                  }}
+                  className={cn(
+                    "w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group",
+                    activeTab === "users" 
+                      ? "bg-blue-600 text-white font-semibold shadow-lg shadow-blue-900/40" 
+                      : "hover:bg-slate-800 hover:text-white",
+                    !isOpen && "justify-center px-0"
+                  )}
+                >
+                  <Users className={cn("w-5 h-5 shrink-0 transition-colors", activeTab === "users" ? "text-white" : "text-slate-400 group-hover:text-white")} />
+                  {isOpen && <span>Utilisateurs</span>}
+                </button>
+              )}
+
               <button
-                onClick={() => {
-                  setActiveTab("users");
-                  if (isMobile) setIsMobileMenuOpen(false);
-                }}
+                onClick={() => navigate("/admin/tickets")}
                 className={cn(
                   "w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group",
-                  activeTab === "users" 
-                    ? "bg-blue-600 text-white font-semibold shadow-lg shadow-blue-900/40" 
-                    : "hover:bg-slate-800 hover:text-white",
+                  "hover:bg-slate-800 hover:text-white",
                   !isOpen && "justify-center px-0"
                 )}
               >
-                <Users className={cn("w-5 h-5 shrink-0 transition-colors", activeTab === "users" ? "text-white" : "text-slate-400 group-hover:text-white")} />
-                {isOpen && <span>Utilisateurs</span>}
+                <Ticket className="w-5 h-5 shrink-0 text-slate-400 group-hover:text-white" />
+                {isOpen && <span>Tickets</span>}
               </button>
-            )}
-          </nav>
+            </nav>
         </div>
 
         <div className="p-4 mt-auto border-t border-slate-800">

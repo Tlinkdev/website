@@ -1,6 +1,7 @@
 import React from "react";
 import { Layout } from "@/components/layout/Layout";
 import { SEO } from "@/components/SEO";
+import { Link } from "react-router-dom";
 import { 
   ExternalLink, 
   LifeBuoy, 
@@ -9,7 +10,8 @@ import {
   Clock,
   ShieldCheck,
   Zap,
-  Ticket
+  Ticket,
+  Plus
 } from "lucide-react";
 
 export function Support() {
@@ -84,15 +86,23 @@ export function Support() {
                   ))}
                 </ul>
 
-                <a 
-                  href={supportUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 bg-primary text-white px-8 py-4 rounded-2xl font-bold hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 group/btn"
-                >
-                  Accéder au Portail Support
-                  <ExternalLink className="w-5 h-5 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform" />
-                </a>
+<a 
+                    href={supportUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-3 bg-primary text-white px-8 py-4 rounded-2xl font-bold hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 group/btn"
+                  >
+                    Accéder au Portail Support
+                    <ExternalLink className="w-5 h-5 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform" />
+                  </a>
+
+                  <Link 
+                    to="/support/nouveau-ticket"
+                    className="inline-flex items-center gap-3 bg-[#2DD4BF] text-white px-8 py-4 rounded-2xl font-bold hover:bg-[#2DD4BF]/90 transition-all shadow-lg shadow-[#2DD4BF]/20 group/btn ml-4"
+                  >
+                    <Plus className="w-5 h-5" />
+                    Créer un Ticket
+                  </Link>
               </div>
             </div>
 
