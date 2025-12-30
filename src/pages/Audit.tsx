@@ -1,5 +1,6 @@
 import React from 'react';
 import { Layout } from "@/components/layout/Layout";
+import { motion } from 'framer-motion';
 import { 
   CheckCircle2, 
   Target, 
@@ -155,17 +156,28 @@ const Audit = () => {
       </section>
 
       {/* 3️⃣ Processus Section (Layered Approach) */}
-      <section className="py-24 bg-slate-900 text-white relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <svg viewBox="0 0 100 100" className="h-full w-full">
-            <defs>
-              <pattern id="dotGridAudit" width="10" height="10" patternUnits="userSpaceOnUse">
-                <circle cx="1" cy="1" r="0.5" fill="white" />
-              </pattern>
-            </defs>
-            <rect width="100" height="100" fill="url(#dotGridAudit)" />
-          </svg>
-        </div>
+        <section className="py-24 bg-slate-900 text-white relative overflow-hidden">
+          <motion.div 
+            className="absolute inset-0 opacity-10"
+            animate={{ 
+              scale: [1, 1.1, 1],
+              rotate: [0, 2, 0]
+            }}
+            transition={{ 
+              duration: 20, 
+              repeat: Infinity, 
+              ease: "linear" 
+            }}
+          >
+            <svg viewBox="0 0 100 100" className="h-full w-full">
+              <defs>
+                <pattern id="dotGridAudit" width="10" height="10" patternUnits="userSpaceOnUse">
+                  <circle cx="1" cy="1" r="0.5" fill="white" />
+                </pattern>
+              </defs>
+              <rect width="100" height="100" fill="url(#dotGridAudit)" />
+            </svg>
+          </motion.div>
         <div className="container mx-auto px-4 relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-20">
             <h2 className="text-3xl md:text-5xl font-display font-bold mb-6 text-white">
@@ -176,13 +188,17 @@ const Audit = () => {
             </p>
           </div>
 
-          <div className="grid gap-24">
-            {sections.map((section, index) => (
-              <div 
-                key={index} 
-                className={`flex flex-col lg:flex-row items-center gap-16 ${index % 2 === 1 ? 'lg:flex-row-reverse' : ''}`}
-              >
-                <div className="w-full lg:w-1/2 relative">
+            <div className="grid gap-24">
+              {sections.map((section, index) => (
+                <motion.div 
+                  key={index} 
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.8, delay: index * 0.1 }}
+                  className={`flex flex-col lg:flex-row items-center gap-16 ${index % 2 === 1 ? 'lg:flex-row-reverse' : ''}`}
+                >
+                  <div className="w-full lg:w-1/2 relative">
                     <div className="relative z-10 bg-white/5 backdrop-blur-xl border border-white/10 p-2 rounded-[3rem]">
                       <img 
                         src={section.image} 
@@ -211,11 +227,11 @@ const Audit = () => {
                     <p className="text-white/60 text-lg leading-relaxed">
                       {section.content}
                     </p>
+                    </div>
                   </div>
-                </div>
-              </div>
-            ))}
-          </div>
+                </motion.div>
+              ))}
+            </div>
         </div>
       </section>
 
