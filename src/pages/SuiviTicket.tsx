@@ -22,6 +22,8 @@ import {
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
 
+import { sendEmail } from "@/lib/email";
+
 const formatDate = (date: string | Date, showTime: boolean = false) => {
 
   const d = new Date(date);
@@ -213,20 +215,22 @@ export function SuiviTicket() {
         setMessages(prev => [...prev, data]);
         setNewMessage("");
 
-        // 2. Notify support by email via Web3Forms
-        const web3Data = {
-          access_key: import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || "0b26ed92-9b5e-4395-bb82-006dec1f94a9",
-          from_name: ticket.name,
+        // 2. Notify support by email via Resend
+        await sendEmail({
+          to: "support@t-link.fr",
           subject: `[TICKET ${ticket.ticket_number}] Nouveau message client`,
-          name: ticket.name,
-          email: ticket.email,
-          message: `Bonjour,\n\nUn client a répondu au ticket ${ticket.ticket_number} (${ticket.subject}).\n\nClient : ${ticket.name} (${ticket.email})\n\nMessage :\n"${newMessage.trim()}"\n\nVous pouvez répondre depuis la plateforme d'administration : ${window.location.origin}/admin/tickets`,
-        };
-
-        await fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(web3Data),
+          html: `
+            <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 12px;">
+              <h2 style="color: #2563eb;">Support T-Link - Notification</h2>
+              <p>Un client a ajouté un nouveau message au ticket <strong>${ticket.ticket_number}</strong> (${ticket.subject}).</p>
+              <p><strong>Client :</strong> ${ticket.name} (${ticket.email})</p>
+              <div style="background-color: #f8fafc; padding: 15px; border-radius: 8px; border-left: 4px solid #2563eb; margin: 20px 0;">
+                <p style="margin: 0; font-style: italic;">"${newMessage.trim()}"</p>
+              </div>
+              <p>Vous pouvez répondre depuis la plateforme d'administration :</p>
+              <a href="${window.location.origin}/admin/tickets" style="display: inline-block; background-color: #2563eb; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; margin-top: 10px;">Gérer les tickets</a>
+            </div>
+          `
         });
 
         toast.success("Message envoyé au support");

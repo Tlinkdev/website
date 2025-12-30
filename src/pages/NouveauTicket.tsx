@@ -18,6 +18,7 @@ import {
   Check
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { sendEmail } from "@/lib/email";
 
 const categories = [
   { value: "telephonie", label: "Téléphonie" },
@@ -98,10 +99,58 @@ export function NouveauTicket() {
           status: "open"
         });
 
-      if (error) throw error;
+        if (error) throw error;
 
-      setTicketNumber(newTicketNumber);
-      setSubmitStatus("success");
+        // Notify support AND client via Resend
+        await Promise.all([
+          // Notification Support
+          sendEmail({
+            to: "support@t-link.fr",
+            subject: `[NOUVEAU TICKET] ${newTicketNumber} - ${formData.subject}`,
+            html: `
+              <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 12px;">
+                <h2 style="color: #2563eb;">Nouveau Ticket de Support</h2>
+                <p>Un nouveau ticket a été créé sur la plateforme.</p>
+                <div style="background-color: #f8fafc; padding: 20px; border-radius: 8px; margin: 20px 0;">
+                  <p><strong>Numéro :</strong> ${newTicketNumber}</p>
+                  <p><strong>Client :</strong> ${formData.name} (${formData.email})</p>
+                  <p><strong>Sujet :</strong> ${formData.subject}</p>
+                  <p><strong>Catégorie :</strong> ${formData.category}</p>
+                  <p><strong>Priorité :</strong> ${formData.priority}</p>
+                </div>
+                <p><strong>Description :</strong></p>
+                <div style="background-color: #f1f5f9; padding: 15px; border-radius: 8px; font-style: italic;">
+                  ${formData.description}
+                </div>
+                <a href="${window.location.origin}/admin/tickets" style="display: inline-block; background-color: #2563eb; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; margin-top: 25px;">Gérer les tickets</a>
+              </div>
+            `
+          }),
+          // Confirmation Client
+          sendEmail({
+            to: formData.email,
+            subject: `Confirmation de votre demande de support - ${newTicketNumber}`,
+            html: `
+              <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 12px;">
+                <h2 style="color: #2563eb;">Support T-Link</h2>
+                <p>Bonjour ${formData.name},</p>
+                <p>Nous avons bien reçu votre demande de support. Un conseiller l'étudiera dans les plus brefs délais.</p>
+                <div style="background-color: #f8fafc; padding: 20px; border-radius: 8px; margin: 20px 0; border: 1px solid #e2e8f0;">
+                  <p style="margin-top: 0;"><strong>Votre numéro de ticket :</strong></p>
+                  <p style="font-family: monospace; font-size: 24px; font-bold; color: #2563eb; margin: 10px 0;">${newTicketNumber}</p>
+                  <p style="margin-bottom: 0; font-size: 14px; color: #64748b;">Conservez précieusement ce numéro pour suivre votre demande.</p>
+                </div>
+                <p>Vous pouvez suivre l'avancement de votre ticket en temps réel ici :</p>
+                <a href="${window.location.origin}/support/suivi" style="display: inline-block; background-color: #2563eb; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; margin-top: 10px;">Suivre mon ticket</a>
+                <hr style="margin: 30px 0; border: 0; border-top: 1px solid #e2e8f0;" />
+                <p style="font-size: 12px; color: #64748b;">Ceci est un message automatique, merci de ne pas y répondre directement.</p>
+              </div>
+            `
+          })
+        ]);
+
+        setTicketNumber(newTicketNumber);
+        setSubmitStatus("success");
     } catch (error: any) {
       console.error("Error creating ticket:", error);
       setErrorMessage(error.message || "Une erreur est survenue");
