@@ -17,15 +17,47 @@ import {
 import { Link } from "react-router-dom";
 
 const Audit = () => {
-  const sections = [
-    {
-      title: "IDENTIFIER LES OBJECTIFS",
-      content: "L'audit permet de poser les bases d'un besoin clairement identifié et d'objectif réalistes et ambitieux. Comme toute entreprise vous disposez d'une organisation, d'un budget, de règles et de contraintes, le premier pas sera d'identifier ensemble les objectifs que vous souhaitez atteindre mais aussi les résultats que vous attendez. Un Audit a pour objectif d'apporter du confort de travail, une amélioration des performances, une vue d'ensemble limpide de vos outils de communication et une réduction tarifaire.",
-        image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/ChatGPT-Image-29-dec.-2025-16_29_38-1767022211075.png?width=8000&height=8000&resize=contain",
-      icon: <Target className="h-6 w-6" />,
-      color: "blue",
-      step: "01"
-    },
+    const sections = [
+      {
+        title: "IDENTIFIER LES OBJECTIFS",
+        content: "L'audit permet de poser les bases d'un besoin clairement identifié et d'objectif réalistes et ambitieux. Comme toute entreprise vous disposez d'une organisation, d'un budget, de règles et de contraintes, le premier pas sera d'identifier ensemble les objectifs que vous souhaitez atteindre mais aussi les résultats que vous attendez. Un Audit a pour objectif d'apporter du confort de travail, une amélioration des performances, une vue d'ensemble limpide de vos outils de communication et une réduction tarifaire.",
+          image: "https://images.unsplash.com/photo-1454165833767-027ffea9e772?auto=format&fit=crop&q=80&w=2000",
+        icon: <Target className="h-6 w-6" />,
+        color: "blue",
+        step: "01"
+      },
+      {
+        title: "IDENTIFIER LES RUBRIQUES ET CRITERES STRATEGIQUES",
+        content: "Il n'est pas évident de déterminer si la solution de téléphonie mise en œuvre au sein de votre organisation est la plus adaptée à vos besoins. Il est donc essentiel de fixer dans un premier temps les différentes rubriques sur lesquelles intervenir et orienter le processus d'audition selon des critères stratégiques qui correspondent à vos doléances.",
+        image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/element-screenshot-2025-12-31T11-11-21-367Z-1767179478685.png?width=8000&height=8000&resize=contain",
+        icon: <ClipboardList className="h-6 w-6" />,
+        color: "indigo",
+        step: "02"
+      },
+        {
+          title: "AUDITER VOTRE SITUATION",
+          content: "Auditer sa situation télécom est une des premières étapes de la réalisation d'un projet. L'audit passe par plusieurs postes de revue avec les équipements, la partie opérateur télécom, la partie internet ou encore même le réseau et les différents usages nécessaires dans votre structure. Votre chargé de projet vous accompagnera dans l'évaluation de vos équipements téléphoniques et ainsi aura les clefs pour vous orienter au mieux.",
+          image: "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&q=80&w=2000",
+          icon: <Search className="h-6 w-6" />,
+          color: "sky",
+          step: "03"
+        },
+            {
+              title: "ANALYSER LES COÛTS ET EXIGENCES",
+              content: "Après avoir établi un diagnostic complet de vos besoins, une analyse des coûts et exigences liés à votre téléphonie professionnelle est faite. Ceci vous permettra de comparer les offres du marché qui correspondent le mieux à vos attentes.",
+              image: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&q=80&w=2000",
+              icon: <BarChart3 className="h-6 w-6" />,
+              color: "emerald",
+              step: "04"
+            },
+            {
+              title: "COMMUNIQUER LES RÉSULTATS",
+              content: "Un rapport sur l'état des lieux de votre structure sera établi vous aurez alors une visibilité sur l'état général des équipements, de la répartition des coûts de votre téléphonie d'entreprise et sur vos différents états d'usages",
+              image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=2000",
+              icon: <FileText className="h-6 w-6" />,
+              color: "violet",
+              step: "05"
+            },
     {
       title: "IDENTIFIER LES RUBRIQUES ET CRITERES STRATEGIQUES",
       content: "Il n'est pas évident de déterminer si la solution de téléphonie mise en œuvre au sein de votre organisation est la plus adaptée à vos besoins. Il est donc essentiel de fixer dans un premier temps les différentes rubriques sur lesquelles intervenir et orienter le processus d'audition selon des critères stratégiques qui correspondent à vos doléances.",
