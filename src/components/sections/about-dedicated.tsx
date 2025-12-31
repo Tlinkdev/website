@@ -42,20 +42,12 @@ const AboutDedicated = () => {
                     <CircleCheck className="h-3.5 w-3.5 text-emerald-600" />
                   </div>
                   <span className="text-slate-700 font-medium text-sm">{item}</span>
-                </div>
-              ))}
+                  </div>
+                ))}
+              </div>
             </div>
-            
-            <a 
-              href="/a-propos" 
-              className="group inline-flex items-center justify-center px-8 py-4 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition-all shadow-lg shadow-blue-200 self-start"
-            >
-              En savoir plus sur notre expertise
-              <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-            </a>
-          </div>
 
-          {/* Right Column: Dynamic Cards */}
+            {/* Right Column: Dynamic Cards */}
           <div className="relative lg:h-[600px] flex items-center">
             {/* Main feature card */}
             <div className="relative z-20 w-full sm:w-4/5 lg:w-3/4 mx-auto p-8 bg-white rounded-[2.5rem] shadow-2xl shadow-blue-900/10 border border-slate-100">
@@ -80,7 +72,7 @@ const AboutDedicated = () => {
             </div>
 
             {/* Floating side card 2: Coverage */}
-            <div className="hidden sm:block absolute bottom-0 -left-4 lg:-left-8 z-30 w-56 p-6 bg-white rounded-3xl shadow-xl border border-slate-50 -translate-y-12 animate-float-delayed">
+            <div className="hidden sm:block absolute bottom-0 -left-4 lg:-left-8 z-30 w-56 p-6 bg-white rounded-3xl shadow-xl border border-slate-50 translate-y-4 animate-float-delayed">
               <div className="w-10 h-10 mb-4 rounded-xl bg-blue-50 flex items-center justify-center">
                 <Globe className="h-5 w-5 text-blue-600" />
               </div>
@@ -100,8 +92,8 @@ const AboutDedicated = () => {
           50% { transform: translateY(2rem); }
         }
         @keyframes float-delayed {
-          0%, 100% { transform: translateY(-3rem); }
-          50% { transform: translateY(-4rem); }
+          0%, 100% { transform: translateY(1rem); }
+          50% { transform: translateY(0rem); }
         }
         .animate-float {
           animation: float 6s ease-in-out infinite;
