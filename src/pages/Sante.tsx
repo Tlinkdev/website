@@ -239,16 +239,16 @@ export function Sante() {
               </p>
               
               <div className="grid sm:grid-cols-2 gap-8">
-                <div className="p-8 bg-white/5 rounded-3xl border border-white/10 backdrop-blur-sm group hover:bg-white/10 transition-colors">
-                  <Clock className="h-8 w-8 text-[#2DD4BF] mb-4" />
-                  <h4 className="text-xl font-bold mb-2">Gain de temps</h4>
-                  <p className="text-white/40 text-sm italic">Optimisation des circuits de déplacement des soignants.</p>
-                </div>
-                <div className="p-8 bg-white/5 rounded-3xl border border-white/10 backdrop-blur-sm group hover:bg-white/10 transition-colors">
-                  <UserCheck className="h-8 w-8 text-primary mb-4" />
-                  <h4 className="text-xl font-bold mb-2">Réactivité</h4>
-                  <p className="text-white/40 text-sm italic">Vérification de l'appel prioritaire en situation de mobilité.</p>
-                </div>
+                  <div className="p-8 bg-white/5 rounded-3xl border border-white/10 backdrop-blur-sm group hover:bg-white/10 transition-colors">
+                    <Clock className="h-8 w-8 text-[#2DD4BF] mb-4" />
+                    <h4 className="text-xl font-bold mb-2 text-white">Gain de temps</h4>
+                    <p className="text-white/40 text-sm italic">Optimisation des circuits de déplacement des soignants.</p>
+                  </div>
+                  <div className="p-8 bg-white/5 rounded-3xl border border-white/10 backdrop-blur-sm group hover:bg-white/10 transition-colors">
+                    <UserCheck className="h-8 w-8 text-primary mb-4" />
+                    <h4 className="text-xl font-bold mb-2 text-white">Réactivité</h4>
+                    <p className="text-white/40 text-sm italic">Vérification de l'appel prioritaire en situation de mobilité.</p>
+                  </div>
               </div>
             </div>
             <div className="w-full lg:w-1/2">
@@ -304,33 +304,33 @@ export function Sante() {
                    </div>
                 </div>
                 <div className="order-1 lg:order-2 space-y-8">
-                   <div className="inline-flex items-center gap-2 bg-accent/20 border border-accent/30 rounded-full px-4 py-2 text-accent font-bold text-xs">
-                      <Lock className="h-3 w-3" />
-                      SÉCURITÉ RÉSIDENTS
-                   </div>
-                   <h3 className="text-3xl font-display font-bold">Prévention des fugues <span className="text-[#2DD4BF]">automatisée</span></h3>
-                   <div className="space-y-6">
-                      <div className="flex gap-4 items-start">
-                         <div className="w-2 h-10 bg-accent rounded-full shrink-0 mt-1" />
-                         <div>
-                            <p className="font-bold text-xl mb-1">Bracelets & Médaillons</p>
-                            <p className="text-white/50 italic">Des dispositifs discrets et légers envoyant automatiquement la localisation précise du résident.</p>
-                         </div>
-                      </div>
-                      <div className="flex gap-4 items-start">
-                         <div className="w-2 h-10 bg-primary rounded-full shrink-0 mt-1" />
-                         <div>
-                            <p className="font-bold text-xl mb-1">Verrouillage Intelligent</p>
-                            <p className="text-white/50 italic">Blocage automatique des portes et fenêtres dès la détection d'un résident à risque à proximité.</p>
-                         </div>
-                      </div>
-                      <div className="flex gap-4 items-start">
-                         <div className="w-2 h-10 bg-white/20 rounded-full shrink-0 mt-1" />
-                         <div>
-                            <p className="font-bold text-xl mb-1">Alerte Immédiate</p>
-                            <p className="text-white/50 italic">Notification instantanée sur les terminaux mobiles du personnel en service.</p>
-                         </div>
-                      </div>
+                     <div className="inline-flex items-center gap-2 bg-accent/20 border border-accent/30 rounded-full px-4 py-2 text-accent font-bold text-xs">
+                        <Lock className="h-3 w-3" />
+                        SÉCURITÉ RÉSIDENTS
+                     </div>
+                     <h3 className="text-3xl font-display font-bold text-white">Prévention des fugues <span className="text-[#2DD4BF]">automatisée</span></h3>
+                     <div className="space-y-6">
+                        <div className="flex gap-4 items-start">
+                           <div className="w-2 h-10 bg-accent rounded-full shrink-0 mt-1" />
+                           <div>
+                              <p className="font-bold text-xl mb-1 text-white">Bracelets & Médaillons</p>
+                              <p className="text-white/50 italic">Des dispositifs discrets et légers envoyant automatiquement la localisation précise du résident.</p>
+                           </div>
+                        </div>
+                        <div className="flex gap-4 items-start">
+                           <div className="w-2 h-10 bg-primary rounded-full shrink-0 mt-1" />
+                           <div>
+                              <p className="font-bold text-xl mb-1 text-white">Verrouillage Intelligent</p>
+                              <p className="text-white/50 italic">Blocage automatique des portes et fenêtres dès la détection d'un résident à risque à proximité.</p>
+                           </div>
+                        </div>
+                        <div className="flex gap-4 items-start">
+                           <div className="w-2 h-10 bg-white/20 rounded-full shrink-0 mt-1" />
+                           <div>
+                              <p className="font-bold text-xl mb-1 text-white">Alerte Immédiate</p>
+                              <p className="text-white/50 italic">Notification instantanée sur les terminaux mobiles du personnel en service.</p>
+                           </div>
+                        </div>
                    </div>
                 </div>
              </div>
