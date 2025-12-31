@@ -273,7 +273,7 @@ export const Header = () => {
               </div>
             ))}
           </div>
-        </div>
+        </nav>
       )}
     </>
   );
