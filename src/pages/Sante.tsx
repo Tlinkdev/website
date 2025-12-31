@@ -343,11 +343,11 @@ export function Sante() {
         <div className="container mx-auto px-4 relative z-10 text-center">
             <div className="relative inline-block mb-12">
                <div className="absolute -inset-4 bg-primary/10 rounded-full blur-3xl opacity-0 hover:opacity-100 transition-opacity" />
-                 <img 
-                   src="https://images.unsplash.com/photo-1559839734-2b71f1e3c770?q=80&w=2070&auto=format&fit=crop" 
-                   alt="Expert Santé" 
-                   className="w-40 h-40 rounded-full object-cover border-8 border-white shadow-2xl relative z-10"
-                 />
+                   <img 
+                     src="https://images.unsplash.com/photo-1579153173746-8354fe97376e?q=80&w=2070&auto=format&fit=crop" 
+                     alt="Contact Sante" 
+                     className="w-48 h-48 rounded-full object-cover object-[center_20%] border-8 border-white shadow-2xl relative z-10"
+                   />
                <div className="absolute -bottom-2 -right-2 bg-accent p-3 rounded-full shadow-lg z-20">
                  <HeartPulse className="h-6 w-6 text-slate-900" />
                </div>
