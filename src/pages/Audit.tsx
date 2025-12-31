@@ -205,31 +205,33 @@ const Audit = () => {
                   className={`flex flex-col lg:flex-row items-center gap-16 ${index % 2 === 1 ? 'lg:flex-row-reverse' : ''}`}
                 >
                   <div className="w-full lg:w-1/2 relative">
-                    <motion.div 
-                      className="relative z-10 bg-white/5 backdrop-blur-xl border border-white/10 p-2 rounded-[3rem]"
-                      animate={section.step === '05' ? {
-                        y: [0, -15, 0],
-                        rotateZ: [0, 1, -1, 0],
-                      } : {}}
-                      transition={section.step === '05' ? {
-                        duration: 4,
-                        repeat: Infinity,
-                        ease: "easeInOut"
-                      } : {}}
-                    >
-                        <img 
-                          src={section.image} 
-                          alt={section.title} 
-                          className={`rounded-[2.8rem] w-full h-[450px] transition-transform duration-500 hover:scale-[1.02] ${
-                            section.step === '06' ? 'object-top' : 'object-cover'
-                          } ${section.step === '05' ? 'shadow-[0_0_50px_rgba(45,212,191,0.2)]' : ''}`}
-                          width="800"
-                          height="450"
-                          loading="lazy"
-                        />
-                      <div className={`absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent rounded-[2.8rem] ${section.step === '06' ? 'opacity-40' : ''}`} />
-                    </motion.div>
-                  <div className={`absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110%] h-[110%] blur-[100px] rounded-full ${section.step === '05' ? 'bg-[#2DD4BF]/20 animate-pulse' : 'bg-blue-600/10'}`} />
+                      <motion.div 
+                        className="relative z-10 bg-white/5 backdrop-blur-xl border border-white/10 p-2 rounded-[3rem]"
+                        animate={{
+                          y: [0, -15, 0],
+                          rotateZ: [0, 1, -1, 0],
+                        }}
+                        transition={{
+                          duration: 4,
+                          repeat: Infinity,
+                          ease: "easeInOut",
+                          delay: index * 0.4
+                        }}
+                      >
+                          <img 
+                            src={section.image} 
+                            alt={section.title} 
+                            className={`rounded-[2.8rem] w-full h-[450px] transition-transform duration-500 hover:scale-[1.02] shadow-[0_0_50px_rgba(45,212,191,0.15)] ${
+                              section.step === '06' ? 'object-top' : 'object-cover'
+                            }`}
+                            width="800"
+                            height="450"
+                            loading="lazy"
+                          />
+                        <div className={`absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent rounded-[2.8rem] ${section.step === '06' ? 'opacity-40' : ''}`} />
+                      </motion.div>
+                    <div className="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110%] h-[110%] blur-[100px] rounded-full bg-[#2DD4BF]/10 animate-pulse" />
+
                 </div>
 
                 <div className="w-full lg:w-1/2 space-y-8">
