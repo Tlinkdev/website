@@ -275,7 +275,7 @@ export function CentreAppel() {
               </div>
 
               <div className="p-8 bg-slate-900 rounded-3xl text-white">
-                <h4 className="text-xl font-bold mb-4">Un service à la carte :</h4>
+                  <h4 className="text-xl font-bold mb-4 text-white">Un service à la carte :</h4>
                 <div className="flex gap-4 flex-wrap">
                   <span className="px-4 py-2 bg-white/10 rounded-lg border border-white/20">Illimité</span>
                   <span className="px-4 py-2 bg-white/10 rounded-lg border border-white/20">Hebdomadaire</span>
