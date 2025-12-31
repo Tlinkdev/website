@@ -40,7 +40,11 @@ const partners = [
 
 const TrustLogos = () => {
   return (
-    <section className="py-24 bg-white relative overflow-hidden">
+    <section 
+      className="py-24 bg-white relative overflow-hidden"
+      role="region"
+      aria-label="Nos partenaires"
+    >
       {/* Background Decorative Element */}
       <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-border to-transparent opacity-50" />
       
@@ -56,24 +60,32 @@ const TrustLogos = () => {
 
           <div className="relative mt-8 overflow-hidden">
             <div className="flex animate-scroll whitespace-nowrap gap-12 w-max">
-            {[...partners, ...partners].map((partner, index) => (
-              <div 
-                key={partner.name + index}
-                className="inline-flex items-center justify-center bg-white border border-[#E2E8F0] rounded-xl px-10 py-6 h-28 w-52 shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 shrink-0"
-              >
-                <div className="relative w-full h-full flex items-center justify-center">
-                    <img
-                      src={partner.logo}
-                      alt={partner.name}
-                      loading="lazy"
-                      width={200}
-                      height={100}
-                      className="transition-all duration-500 object-contain w-full h-full"
-                    />
+              {[partners, partners].map((set, setIndex) => (
+                <div 
+                  key={`set-${setIndex}`}
+                  className="flex gap-12"
+                  aria-hidden={setIndex > 0 ? "true" : "false"}
+                >
+                  {set.map((partner, index) => (
+                    <div 
+                      key={partner.name + index}
+                      className="inline-flex items-center justify-center bg-white border border-[#E2E8F0] rounded-xl px-10 py-6 h-28 w-52 shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 shrink-0"
+                    >
+                      <div className="relative w-full h-full flex items-center justify-center">
+                          <img
+                            src={partner.logo}
+                            alt={partner.name}
+                            loading="lazy"
+                            width={200}
+                            height={100}
+                            className="transition-all duration-500 object-contain w-full h-full"
+                          />
+                      </div>
+                    </div>
+                  ))}
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
 
           {/* Masking gradients for smooth entry/exit */}
           <div className="absolute top-0 left-0 w-32 h-full bg-gradient-to-r from-white to-transparent z-10" />

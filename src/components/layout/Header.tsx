@@ -178,29 +178,34 @@ export const Header = () => {
               ))}
             </nav>
 
-            <div className="lg:hidden flex items-center gap-2">
-              <button
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className={cn(
-                  "p-2.5 rounded-2xl transition-all duration-200",
-                  isScrolled 
-                    ? "bg-slate-100 text-slate-900" 
-                    : "bg-white/10 text-white hover:bg-white/20"
-                )}
-                aria-label="Menu"
-              >
-                {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-              </button>
+              <div className="lg:hidden flex items-center gap-2">
+                <button
+                  onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                  className={cn(
+                    "p-2.5 rounded-2xl transition-all duration-200",
+                    isScrolled 
+                      ? "bg-slate-100 text-slate-900" 
+                      : "bg-white/10 text-white hover:bg-white/20"
+                  )}
+                  aria-label={isMobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+                  aria-expanded={isMobileMenuOpen}
+                  aria-controls="mobile-menu"
+                >
+                  {isMobileMenuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-      </header>
+        </header>
 
-      {/* Mobile Menu Overlay */}
-      {isMobileMenuOpen && (
-        <div
-          className="lg:hidden fixed inset-x-0 top-20 bg-white/95 backdrop-blur-xl border-b border-slate-100 shadow-2xl z-40 overflow-hidden"
-        >
+        {/* Mobile Menu Overlay */}
+        {isMobileMenuOpen && (
+          <nav
+            id="mobile-menu"
+            role="navigation"
+            aria-label="Menu mobile"
+            className="lg:hidden fixed inset-x-0 top-20 bg-white/95 backdrop-blur-xl border-b border-slate-100 shadow-2xl z-40 overflow-hidden"
+          >
           <div className="container mx-auto px-4 py-6 max-h-[80vh] overflow-y-auto">
             {navLinks.map((link, idx) => (
               <div key={idx} className="mb-2">

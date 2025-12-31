@@ -104,42 +104,45 @@ export const ServicesGrid = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 auto-rows-[200px]">
-          {services.map((service, index) => (
-            <Link
-              key={service.title}
-              to={service.href}
-              className={cn(
-                "group relative rounded-3xl overflow-hidden border border-white/5 bg-slate-900/50 backdrop-blur-sm transition-all duration-500 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10",
-                service.className
-              )}
-            >
-              {/* Background Image with Overlay */}
-              <div 
-                className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-110 opacity-40 group-hover:opacity-60"
-                style={{ backgroundImage: `url(${service.image})` }}
-              />
-              <div className={cn("absolute inset-0 bg-gradient-to-br transition-opacity duration-500", service.color)} />
-              <div className="absolute inset-0 bg-slate-950/40 group-hover:bg-slate-950/20 transition-colors duration-500" />
-              
-              {/* Content */}
-              <div className="relative h-full p-8 flex flex-col justify-between z-10">
-                <div className="flex justify-between items-start">
-                  <div className="w-12 h-12 rounded-2xl bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/10 group-hover:bg-primary group-hover:border-primary transition-all duration-500 group-hover:scale-110 group-hover:rotate-3">
-                    <service.icon className="h-6 w-6 text-white" strokeWidth={1.5} />
-                  </div>
-                  <ArrowUpRight className="h-6 w-6 text-white/30 group-hover:text-white group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300" />
-                </div>
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 auto-rows-[200px]" role="list">
+            {services.map((service, index) => (
+              <Link
+                key={service.title}
+                to={service.href}
+                className={cn(
+                  "group relative rounded-3xl overflow-hidden border border-white/5 bg-slate-900/50 backdrop-blur-sm transition-all duration-500 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10",
+                  service.className
+                )}
+                aria-label={`En savoir plus sur notre service ${service.title}`}
+                role="listitem"
+              >
+                {/* Background Image with Overlay */}
+                <div 
+                  className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-110 opacity-40 group-hover:opacity-60"
+                  style={{ backgroundImage: `url(${service.image})` }}
+                  aria-hidden="true"
+                />
+                <div className={cn("absolute inset-0 bg-gradient-to-br transition-opacity duration-500", service.color)} aria-hidden="true" />
+                <div className="absolute inset-0 bg-slate-950/40 group-hover:bg-slate-950/20 transition-colors duration-500" aria-hidden="true" />
                 
-                <div>
-                  <h3 className="text-2xl font-display font-bold text-white mb-2 group-hover:text-primary transition-colors duration-300">
-                    {service.title}
-                  </h3>
-                  <p className="text-slate-400 text-sm leading-relaxed max-w-[240px] group-hover:text-slate-200 transition-colors duration-300">
-                    {service.description}
-                  </p>
+                {/* Content */}
+                <div className="relative h-full p-8 flex flex-col justify-between z-10">
+                  <div className="flex justify-between items-start">
+                    <div className="w-12 h-12 rounded-2xl bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/10 group-hover:bg-primary group-hover:border-primary transition-all duration-500 group-hover:scale-110 group-hover:rotate-3">
+                      <service.icon className="h-6 w-6 text-white" strokeWidth={1.5} aria-hidden="true" />
+                    </div>
+                    <ArrowUpRight className="h-6 w-6 text-white/30 group-hover:text-white group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300" aria-hidden="true" />
+                  </div>
+                  
+                  <div>
+                    <h3 className="text-2xl font-display font-bold text-white mb-2 group-hover:text-primary transition-colors duration-300">
+                      {service.title}
+                    </h3>
+                    <p className="text-slate-400 text-sm leading-relaxed max-w-[240px] group-hover:text-slate-200 transition-colors duration-300">
+                      {service.description}
+                    </p>
+                  </div>
                 </div>
-              </div>
 
               {/* Decorative line on hover */}
               <div className="absolute bottom-0 left-0 h-1 w-0 bg-primary transition-all duration-500 group-hover:w-full" />

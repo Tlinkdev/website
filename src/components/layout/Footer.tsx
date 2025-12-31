@@ -66,51 +66,57 @@ export const Footer = () => {
 
           {/* Links Sections */}
             <div className="lg:col-span-2">
-              <h3 className="text-white font-bold text-sm uppercase tracking-wider mb-8">Offres</h3>
-              <ul className="space-y-4">
-                {[
-                  { label: 'Téléphonie', href: '/offres/telephonie' },
-                  { label: 'Internet', href: '/offres/internet' },
-                  { label: 'Équipements', href: '/offres/equipements' },
-                  { label: 'Mobile', href: '/offres/mobile' }
-                ].map((item) => (
-                  <li key={item.label}>
-                    <Link to={item.href} className="text-[#94a3b8] text-sm hover:text-white transition-colors">{item.label}</Link>
-                  </li>
-                ))}
-              </ul>
+              <h2 className="text-white font-bold text-sm uppercase tracking-wider mb-8">Offres</h2>
+              <nav aria-label="Liens des offres">
+                <ul className="space-y-4">
+                  {[
+                    { label: 'Téléphonie', href: '/offres/telephonie' },
+                    { label: 'Internet', href: '/offres/internet' },
+                    { label: 'Équipements', href: '/offres/equipements' },
+                    { label: 'Mobile', href: '/offres/mobile' }
+                  ].map((item) => (
+                    <li key={item.label}>
+                      <Link to={item.href} className="text-[#94a3b8] text-sm hover:text-white transition-colors">{item.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
             </div>
 
           <div className="lg:col-span-2">
-            <h3 className="text-white font-bold text-sm uppercase tracking-wider mb-8">Solutions</h3>
-            <ul className="space-y-4">
-              {['Fibre', 'WiFi', 'Studio musical', 'Supervision'].map((item) => (
-                <li key={item}>
-                  <Link to={`/solutions/${item.toLowerCase().replace(' ', '-')}`} className="text-[#94a3b8] text-sm hover:text-white transition-colors">{item}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-            <div className="lg:col-span-2">
-              <h3 className="text-white font-bold text-sm uppercase tracking-wider mb-8">T-Link</h3>
-                <ul className="space-y-4">
-                    {[
-                      { label: 'À propos', href: '/a-propos' },
-                      { label: 'Nos partenaires', href: '/t-link/partenaires' },
-                      { label: 'Engagements', href: '/t-link/engagements' }
-                    ].map((item) => (
-                  <li key={item.label}>
-                    <Link to={item.href} className="text-[#94a3b8] text-sm hover:text-white transition-colors">{item.label}</Link>
+            <h2 className="text-white font-bold text-sm uppercase tracking-wider mb-8">Solutions</h2>
+            <nav aria-label="Liens des solutions">
+              <ul className="space-y-4">
+                {['Fibre', 'WiFi', 'Studio musical', 'Supervision'].map((item) => (
+                  <li key={item}>
+                    <Link to={`/solutions/${item.toLowerCase().replace(' ', '-')}`} className="text-[#94a3b8] text-sm hover:text-white transition-colors">{item}</Link>
                   </li>
                 ))}
               </ul>
+            </nav>
+          </div>
+
+            <div className="lg:col-span-2">
+              <h2 className="text-white font-bold text-sm uppercase tracking-wider mb-8">T-Link</h2>
+                <nav aria-label="Liens institutionnels">
+                  <ul className="space-y-4">
+                      {[
+                        { label: 'À propos', href: '/a-propos' },
+                        { label: 'Nos partenaires', href: '/t-link/partenaires' },
+                        { label: 'Engagements', href: '/t-link/engagements' }
+                      ].map((item) => (
+                    <li key={item.label}>
+                      <Link to={item.href} className="text-[#94a3b8] text-sm hover:text-white transition-colors">{item.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
             </div>
 
 
           {/* Opening Hours */}
           <div className="lg:col-span-2">
-            <h3 className="text-white font-bold text-sm uppercase tracking-wider mb-8">Horaires</h3>
+            <h2 className="text-white font-bold text-sm uppercase tracking-wider mb-8">Horaires</h2>
             <div className="space-y-4">
               <div>
                 <p className="text-[#94a3b8] text-sm">Lun - Ven : 09:00 - 18:30</p>

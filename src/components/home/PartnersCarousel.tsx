@@ -74,7 +74,11 @@ export const PartnersCarousel = () => {
   };
 
   return (
-    <section className="py-16 bg-surface-subtle overflow-hidden">
+    <section 
+      className="py-16 bg-surface-subtle overflow-hidden"
+      role="region"
+      aria-label="Carousel des partenaires"
+    >
       <div className="container mx-auto px-4 mb-12">
         <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground text-center mb-4">
           Ils Nous Font Confiance
@@ -99,25 +103,31 @@ export const PartnersCarousel = () => {
           onTouchEnd={() => setIsPaused(false)}
           onScroll={handleScroll}
         >
-          {/* Three sets of logos for seamless infinite loop */}
-          {[...Array(3)].map((_, setIndex) => (
-            partners.map((partner, index) => (
-                <div
-                  key={`set-${setIndex}-${index}`}
-                  className="flex-shrink-0 mx-8 flex items-center justify-center h-24 w-48"
-                >
-                  <img
-                    src={partner.logo}
-                    alt={partner.name}
-                    className="max-h-16 max-w-full object-contain hover:scale-110 transition-transform duration-300"
-                    draggable={false}
-                    width="160"
-                    height="64"
-                    loading="lazy"
-                  />
-                </div>
-            ))
-          ))}
+            {/* Three sets of logos for seamless infinite loop */}
+            {[...Array(3)].map((_, setIndex) => (
+              <div 
+                key={`set-${setIndex}`} 
+                className="flex"
+                aria-hidden={setIndex > 0 ? "true" : "false"}
+              >
+                {partners.map((partner, index) => (
+                    <div
+                      key={`set-${setIndex}-${index}`}
+                      className="flex-shrink-0 mx-8 flex items-center justify-center h-24 w-48"
+                    >
+                      <img
+                        src={partner.logo}
+                        alt={partner.name}
+                        className="max-h-16 max-w-full object-contain hover:scale-110 transition-transform duration-300"
+                        draggable={false}
+                        width="160"
+                        height="64"
+                        loading="lazy"
+                      />
+                    </div>
+                ))}
+              </div>
+            ))}
         </div>
       </div>
     </section>

@@ -228,142 +228,159 @@ export function Contact() {
                     </div>
 
                     <form className="space-y-8" onSubmit={handleSubmit}>
-                      <div className="grid md:grid-cols-2 gap-6">
-                        <div className="space-y-2">
-                          <label className="text-sm font-semibold text-slate-700 ml-1">
-                            Nom et Prénom <span className="text-red-500">*</span>
-                          </label>
-                          <input 
-                            name="nom"
-                            type="text" 
-                            required
-                            placeholder="Jean Dupont"
-                            className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 ring-[#2DD4BF]/10 focus:border-[#2DD4BF] transition-all"
-                          />
-                        </div>
-
-                        <div className="space-y-2">
-                          <label className="text-sm font-semibold text-slate-700 ml-1">
-                            Entreprise <span className="text-red-500">*</span>
-                          </label>
-                          <input 
-                            name="entreprise"
-                            type="text" 
-                            required
-                            placeholder="Votre société"
-                            className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 ring-[#2DD4BF]/10 focus:border-[#2DD4BF] transition-all"
-                          />
-                        </div>
-                      </div>
-
-                      <div className="grid md:grid-cols-2 gap-6">
-                        <div className="space-y-2">
-                          <label className="text-sm font-semibold text-slate-700 ml-1">
-                            Fonction <span className="text-red-500">*</span>
-                          </label>
-                          <input 
-                            name="fonction"
-                            type="text" 
-                            required
-                            placeholder="Directeur IT, Gérant..."
-                            className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 ring-[#2DD4BF]/10 focus:border-[#2DD4BF] transition-all"
-                          />
-                        </div>
-
-                        <div className="space-y-2">
-                          <label className="text-sm font-semibold text-slate-700 ml-1">
-                            Secteur d'activité <span className="text-red-500">*</span>
-                          </label>
-                          <input 
-                            name="secteur"
-                            type="text" 
-                            required
-                            placeholder="Informatique, Santé..."
-                            className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 ring-[#2DD4BF]/10 focus:border-[#2DD4BF] transition-all"
-                          />
-                        </div>
-                      </div>
-
-                      <div className="grid md:grid-cols-2 gap-6">
-                        <div className="space-y-2">
-                          <label className="text-sm font-semibold text-slate-700 ml-1">
-                            Email professionnel <span className="text-red-500">*</span>
-                          </label>
-                          <input 
-                            name="email"
-                            type="email" 
-                            required
-                            placeholder="jean.dupont@entreprise.fr"
-                            className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 ring-[#2DD4BF]/10 focus:border-[#2DD4BF] transition-all"
-                          />
-                        </div>
-
-                        <div className="space-y-2">
-                          <label className="text-sm font-semibold text-slate-700 ml-1">
-                            Numéro de téléphone <span className="text-red-500">*</span>
-                          </label>
-                          <input 
-                            name="telephone"
-                            type="tel" 
-                            required
-                            placeholder="06 00 00 00 00"
-                            className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 ring-[#2DD4BF]/10 focus:border-[#2DD4BF] transition-all"
-                          />
-                        </div>
-                      </div>
+                        <div className="grid md:grid-cols-2 gap-6">
+                          <div className="space-y-2">
+                            <label htmlFor="nom" className="text-sm font-semibold text-slate-700 ml-1">
+                              Nom et Prénom <span className="text-red-500" aria-hidden="true">*</span>
+                            </label>
+                            <input 
+                              id="nom"
+                              name="nom"
+                              type="text" 
+                              required
+                              aria-required="true"
+                              placeholder="Jean Dupont"
+                              className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 ring-[#2DD4BF]/10 focus:border-[#2DD4BF] transition-all"
+                            />
+                          </div>
 
                           <div className="space-y-2">
-                          <label className="text-sm font-semibold text-slate-700 ml-1">
-                            Objet de votre demande <span className="text-red-500">*</span>
+                            <label htmlFor="entreprise" className="text-sm font-semibold text-slate-700 ml-1">
+                              Entreprise <span className="text-red-500" aria-hidden="true">*</span>
+                            </label>
+                            <input 
+                              id="entreprise"
+                              name="entreprise"
+                              type="text" 
+                              required
+                              aria-required="true"
+                              placeholder="Votre société"
+                              className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 ring-[#2DD4BF]/10 focus:border-[#2DD4BF] transition-all"
+                            />
+                          </div>
+                        </div>
+
+                        <div className="grid md:grid-cols-2 gap-6">
+                          <div className="space-y-2">
+                            <label htmlFor="fonction" className="text-sm font-semibold text-slate-700 ml-1">
+                              Fonction <span className="text-red-500" aria-hidden="true">*</span>
+                            </label>
+                            <input 
+                              id="fonction"
+                              name="fonction"
+                              type="text" 
+                              required
+                              aria-required="true"
+                              placeholder="Directeur IT, Gérant..."
+                              className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 ring-[#2DD4BF]/10 focus:border-[#2DD4BF] transition-all"
+                            />
+                          </div>
+
+                          <div className="space-y-2">
+                            <label htmlFor="secteur" className="text-sm font-semibold text-slate-700 ml-1">
+                              Secteur d'activité <span className="text-red-500" aria-hidden="true">*</span>
+                            </label>
+                            <input 
+                              id="secteur"
+                              name="secteur"
+                              type="text" 
+                              required
+                              aria-required="true"
+                              placeholder="Informatique, Santé..."
+                              className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 ring-[#2DD4BF]/10 focus:border-[#2DD4BF] transition-all"
+                            />
+                          </div>
+                        </div>
+
+                        <div className="grid md:grid-cols-2 gap-6">
+                          <div className="space-y-2">
+                            <label htmlFor="email" className="text-sm font-semibold text-slate-700 ml-1">
+                              Email professionnel <span className="text-red-500" aria-hidden="true">*</span>
+                            </label>
+                            <input 
+                              id="email"
+                              name="email"
+                              type="email" 
+                              required
+                              aria-required="true"
+                              placeholder="jean.dupont@entreprise.fr"
+                              className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 ring-[#2DD4BF]/10 focus:border-[#2DD4BF] transition-all"
+                            />
+                          </div>
+
+                          <div className="space-y-2">
+                            <label htmlFor="telephone" className="text-sm font-semibold text-slate-700 ml-1">
+                              Numéro de téléphone <span className="text-red-500" aria-hidden="true">*</span>
+                            </label>
+                            <input 
+                              id="telephone"
+                              name="telephone"
+                              type="tel" 
+                              required
+                              aria-required="true"
+                              placeholder="06 00 00 00 00"
+                              className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 ring-[#2DD4BF]/10 focus:border-[#2DD4BF] transition-all"
+                            />
+                          </div>
+                        </div>
+
+                            <div className="space-y-2">
+                            <label htmlFor="objet" className="text-sm font-semibold text-slate-700 ml-1">
+                              Objet de votre demande <span className="text-red-500" aria-hidden="true">*</span>
+                            </label>
+                            <input 
+                              id="objet"
+                              name="objet"
+                              type="text" 
+                              required
+                              aria-required="true"
+                              value={subjectValue}
+                              onChange={(e) => setSubjectValue(e.target.value)}
+                              placeholder="Audit réseau, Devis installation..."
+                              className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 ring-[#2DD4BF]/10 focus:border-[#2DD4BF] transition-all"
+                            />
+                          </div>
+
+                        <div className="space-y-2">
+                          <label htmlFor="message" className="text-sm font-semibold text-slate-700 ml-1">
+                            Message <span className="text-red-500" aria-hidden="true">*</span>
                           </label>
-                          <input 
-                            name="objet"
-                            type="text" 
+                          <textarea 
+                            id="message"
+                            name="message"
+                            rows={5}
                             required
-                            value={subjectValue}
-                            onChange={(e) => setSubjectValue(e.target.value)}
-                            placeholder="Audit réseau, Devis installation..."
-                            className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 ring-[#2DD4BF]/10 focus:border-[#2DD4BF] transition-all"
-                          />
+                            aria-required="true"
+                            placeholder="Dites-nous en plus sur votre projet..."
+                            className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 ring-[#2DD4BF]/10 focus:border-[#2DD4BF] transition-all resize-none"
+                          ></textarea>
                         </div>
 
-                      <div className="space-y-2">
-                        <label className="text-sm font-semibold text-slate-700 ml-1">
-                          Message <span className="text-red-500">*</span>
-                        </label>
-                        <textarea 
-                          name="message"
-                          rows={5}
-                          required
-                          placeholder="Dites-nous en plus sur votre projet..."
-                          className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 ring-[#2DD4BF]/10 focus:border-[#2DD4BF] transition-all resize-none"
-                        ></textarea>
-                      </div>
-
-                      <div className="space-y-2">
-                        <label className="text-sm font-semibold text-slate-700 ml-1 flex items-center gap-2">
-                          <ImageIcon className="w-4 h-4" />
-                          Image / Capture d'écran (optionnel)
-                        </label>
-                        <div className="relative group">
-                          <input 
-                            type="file"
-                            accept="image/*"
-                            onChange={handleFileChange}
-                            className="hidden"
-                            id="image-upload"
-                          />
-                          <label 
-                            htmlFor="image-upload"
-                            className="flex items-center gap-3 w-full bg-slate-50 border-2 border-dashed border-slate-200 rounded-2xl px-6 py-4 cursor-pointer hover:border-[#2DD4BF] hover:bg-[#2DD4BF]/5 transition-all"
-                          >
-                            <Upload className="w-5 h-5 text-slate-400 group-hover:text-[#2DD4BF]" />
-                            <span className="text-slate-500 group-hover:text-[#2DD4BF]">
-                              {imageFile ? imageFile.name : "Cliquez pour ajouter une image"}
-                            </span>
+                        <div className="space-y-2">
+                          <label className="text-sm font-semibold text-slate-700 ml-1 flex items-center gap-2">
+                            <ImageIcon className="w-4 h-4" aria-hidden="true" />
+                            Image / Capture d'écran (optionnel)
                           </label>
+                          <div className="relative group">
+                            <input 
+                              type="file"
+                              accept="image/*"
+                              onChange={handleFileChange}
+                              className="hidden"
+                              id="image-upload"
+                            />
+                            <label 
+                              htmlFor="image-upload"
+                              className="flex items-center gap-3 w-full bg-slate-50 border-2 border-dashed border-slate-200 rounded-2xl px-6 py-4 cursor-pointer hover:border-[#2DD4BF] hover:bg-[#2DD4BF]/5 transition-all"
+                              aria-label="Sélectionner une image ou une capture d'écran"
+                            >
+                              <Upload className="w-5 h-5 text-slate-400 group-hover:text-[#2DD4BF]" aria-hidden="true" />
+                              <span className="text-slate-500 group-hover:text-[#2DD4BF]">
+                                {imageFile ? imageFile.name : "Cliquez pour ajouter une image"}
+                              </span>
+                            </label>
+                          </div>
                         </div>
-                      </div>
 
                       <div className="pt-4 flex flex-col md:flex-row items-center justify-between gap-6">
                         <p className="text-xs text-slate-400 max-w-xs">
