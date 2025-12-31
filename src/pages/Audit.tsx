@@ -58,14 +58,14 @@ const Audit = () => {
             color: "violet",
             step: "05"
           },
-    {
-      title: "PROPOSER UN PLAN D'ACTION",
-      content: "Un plan d'action détaillé sera mis en œuvre avec différents axes d'améliorations contextuels, organisationnels et de développement. L'ensemble des résultats déterminera les objectifs financiers, technologiques et de mise en place de politiques télécoms au sein de l'entreprise. Ces objectifs seront suivis via des indicateurs clés identifiés et mesurés. Pour assurer la continuité des actions identifiées pendant l'audit, la mise en place d'une plateforme logicielle s'avèrera nécessaire. Un suivi simple et à la carte tout au long de votre projet d'Audit pour arriver à l'optimisation de votre structure.",
-      image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/AUDIT-6-1766502348492.jpg?width=800&quality=85",
-      icon: <CheckCircle2 className="h-6 w-6" />,
-      color: "primary",
-      step: "06"
-    },
+      {
+        title: "PROPOSER UN PLAN D'ACTION",
+        content: "Un plan d'action détaillé sera mis en œuvre avec différents axes d'améliorations contextuels, organisationnels et de développement. L'ensemble des résultats déterminera les objectifs financiers, technologiques et de mise en place de politiques télécoms au sein de l'entreprise. Ces objectifs seront suivis via des indicateurs clés identifiés et mesurés. Pour assurer la continuité des actions identifiées pendant l'audit, la mise en place d'une plateforme logicielle s'avèrera nécessaire. Un suivi simple et à la carte tout au long de votre projet d'Audit pour arriver à l'optimisation de votre structure.",
+        image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/image-1767179909068.png?width=8000&height=8000&resize=contain",
+        icon: <CheckCircle2 className="h-6 w-6" />,
+        color: "primary",
+        step: "06"
+      },
   ];
 
   return (
@@ -217,15 +217,17 @@ const Audit = () => {
                         ease: "easeInOut"
                       } : {}}
                     >
-                      <img 
-                        src={section.image} 
-                        alt={section.title} 
-                        className={`rounded-[2.8rem] w-full h-[450px] object-cover transition-transform duration-500 hover:scale-[1.02] ${section.step === '05' ? 'shadow-[0_0_50px_rgba(45,212,191,0.2)]' : ''}`}
-                        width="800"
-                        height="450"
-                        loading="lazy"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent rounded-[2.8rem]" />
+                        <img 
+                          src={section.image} 
+                          alt={section.title} 
+                          className={`rounded-[2.8rem] w-full h-[450px] transition-transform duration-500 hover:scale-[1.02] ${
+                            section.step === '06' ? 'object-top' : 'object-cover'
+                          } ${section.step === '05' ? 'shadow-[0_0_50px_rgba(45,212,191,0.2)]' : ''}`}
+                          width="800"
+                          height="450"
+                          loading="lazy"
+                        />
+                      <div className={`absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent rounded-[2.8rem] ${section.step === '06' ? 'opacity-40' : ''}`} />
                     </motion.div>
                   <div className={`absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110%] h-[110%] blur-[100px] rounded-full ${section.step === '05' ? 'bg-[#2DD4BF]/20 animate-pulse' : 'bg-blue-600/10'}`} />
                 </div>
