@@ -1,31 +1,30 @@
-import { memo, lazy, Suspense } from "react";
 import { Link } from "react-router-dom";
 import { 
   Phone, 
-  Wifi, 
-  Globe, 
-  Shield, 
-  Server, 
-  Zap, 
   CheckCircle2, 
   ArrowRight,
-  Headphones,
   Building2,
   Clock,
   Users,
   Cloud,
   Network,
-  Mic2,
+  Globe,
   MessageSquare,
   Lock,
   Activity,
   Cpu,
   Star,
   Award,
-  MapPin
+  MapPin,
+  Zap,
+  Headphones,
+  Wifi,
+  Shield,
+  Server,
+  Mic2
 } from "lucide-react";
 
-const LOGO_URL = "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/tlink-network-operateur-resized-1767017095608.webp?width=200&height=200&resize=contain&quality=80";
+const LOGO_URL = "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/tlink-network-operateur-resized-1767017095608.webp?width=120&height=120&resize=contain&quality=70&format=webp";
 
 export function LandingPub() {
   const stats = [
