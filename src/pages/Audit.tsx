@@ -29,7 +29,7 @@ const Audit = () => {
     {
       title: "IDENTIFIER LES RUBRIQUES ET CRITERES STRATEGIQUES",
       content: "Il n'est pas évident de déterminer si la solution de téléphonie mise en œuvre au sein de votre organisation est la plus adaptée à vos besoins. Il est donc essentiel de fixer dans un premier temps les différentes rubriques sur lesquelles intervenir et orienter le processus d'audition selon des critères stratégiques qui correspondent à vos doléances.",
-      image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/AUDIT-2-1766502348491.jpg?width=800&quality=85",
+      image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/b1e7e534-7b32-4e3d-af17-4697e8bd551c/image-1767349018440.png?width=8000&height=8000&resize=contain",
       icon: <ClipboardList className="h-6 w-6" />,
       color: "indigo",
       step: "02"
