@@ -520,7 +520,7 @@ export function SuiviTicket() {
                               {statusConfig[ticket.status as keyof typeof statusConfig]?.label || ticket.status}
                             </span>
                           </div>
-                          <h2 className="text-2xl md:text-3xl font-bold">{ticket.subject}</h2>
+                          <h2 className="text-2xl md:text-3xl font-bold text-white">{ticket.subject}</h2>
                         </div>
                       <div className="text-left md:text-right">
                           <div className="flex items-center md:justify-end gap-2 text-white/60 text-sm mb-1">
