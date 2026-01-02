@@ -50,6 +50,7 @@ const Support = lazy(() => import("./pages/Support"));
 const NouveauTicket = lazy(() => import("./pages/NouveauTicket"));
 const SuiviTicket = lazy(() => import("./pages/SuiviTicket"));
 const AdminTickets = lazy(() => import("./pages/AdminTickets"));
+const LandingPub = lazy(() => import("./pages/LandingPub"));
 
 const queryClient = new QueryClient();
 
@@ -114,9 +115,10 @@ const App = () => (
               <Route path="/admin" element={<Navigate to="/admin/login" replace />} />
 <Route path="/admin/login" element={<AdminLogin />} />
                   <Route path="/admin/dashboard" element={<AdminDashboard />} />
-                  <Route path="/admin/tickets" element={<AdminTickets />} />
+                    <Route path="/admin/tickets" element={<AdminTickets />} />
+                    <Route path="/pub" element={<LandingPub />} />
 
-                    <Route path="*" element={<NotFound />} />
+                      <Route path="*" element={<NotFound />} />
 
                 </Routes>
             </Suspense>
