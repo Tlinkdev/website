@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { ChevronDown, ChevronRight, Menu, X, Phone, Globe, Laptop, Ticket } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -9,6 +9,12 @@ export const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeMobileSubmenu, setActiveMobileSubmenu] = useState<string | null>(null);
+  const location = useLocation();
+
+  const isActiveLink = (href: string) => {
+    if (href === "/") return location.pathname === "/";
+    return location.pathname === href || location.pathname.startsWith(href + "/");
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -111,12 +117,13 @@ export const Header = () => {
                   {link.submenu ? (
                     <>
                       <Link
-                        to={link.href}
-                        className={cn(
-                          "flex items-center gap-1 px-4 py-2 rounded-full font-medium text-[13px] xl:text-[14px] transition-all duration-300",
-                          isScrolled ? "text-slate-700 hover:bg-slate-100 hover:text-[#2563EB]" : "text-white hover:bg-white/10"
-                        )}
-                      >
+                          to={link.href}
+                          className={cn(
+                            "flex items-center gap-1 px-4 py-2 rounded-full text-[13px] xl:text-[14px] transition-all duration-300",
+                            isScrolled ? "text-slate-700 hover:bg-slate-100 hover:text-[#2563EB]" : "text-white hover:bg-white/10",
+                            isActiveLink(link.href) ? "font-bold" : "font-medium"
+                          )}
+                        >
                         {link.title}
                         <ChevronDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-180" />
                       </Link>
@@ -164,12 +171,13 @@ export const Header = () => {
                     </>
                   ) : (
                       <Link
-                        to={link.href}
-                        className={cn(
-                          "px-4 py-2 rounded-full font-medium text-[13px] xl:text-[14px] transition-all duration-300 flex items-center gap-2",
-                          isScrolled ? "text-slate-700 hover:bg-slate-100 hover:text-[#2563EB]" : "text-white hover:bg-white/10"
-                        )}
-                      >
+                          to={link.href}
+                          className={cn(
+                            "px-4 py-2 rounded-full text-[13px] xl:text-[14px] transition-all duration-300 flex items-center gap-2",
+                            isScrolled ? "text-slate-700 hover:bg-slate-100 hover:text-[#2563EB]" : "text-white hover:bg-white/10",
+                            isActiveLink(link.href) ? "font-bold" : "font-medium"
+                          )}
+                        >
                         {link.icon && link.icon}
                         {link.title}
                       </Link>
