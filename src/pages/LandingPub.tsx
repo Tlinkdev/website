@@ -126,10 +126,10 @@ export function LandingPub() {
               className="h-20 md:h-24 mx-auto mb-8 drop-shadow-2xl"
             />
             
-            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-2 mb-8">
-              <span className="w-2 h-2 bg-[#2DD4BF] rounded-full animate-pulse"></span>
-              <span className="text-white/90 text-sm font-semibold">Opérateur Télécom B2B agréé ARCEP</span>
-            </div>
+              <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-2 mb-8">
+                <span className="w-2 h-2 bg-[#2DD4BF] rounded-full animate-pulse"></span>
+                <span className="text-white/90 text-sm font-semibold">Opérateur Télécom agréé ARCEP</span>
+              </div>
 
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white mb-6 leading-tight">
               VoIP, Fibre & Cloud
