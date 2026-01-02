@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" style="background-color: #001B3D;">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,66 +8,53 @@
     <meta name="author" content="T-Link Operateur" />
     <link rel="icon" type="image/png" href="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/logo-tlink-1767011686614.png?width=32&height=32&resize=contain&quality=80" />
     
-    <!-- Preconnect to critical domains -->
     <link rel="preconnect" href="https://slelguoygbfzlpylpxfs.supabase.co" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="dns-prefetch" href="https://lgeteqvnnhlvjmjopigb.supabase.co">
 
-    <!-- Critical CSS inlined for faster FCP -->
     <style>
-      body { margin: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-      #root { min-height: 100vh; }
+      :root{--bg-navy:#001B3D;--bg-slate:#0F172A;--primary:#2563EB;--accent:#2DD4BF}
+      *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+      html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+      body{font-family:Inter,system-ui,-apple-system,sans-serif;line-height:1.6;background:var(--bg-navy);color:#fff;min-height:100vh;-webkit-font-smoothing:antialiased}
+      #root{min-height:100vh;contain:layout style}
+      .hero-shell{min-height:100vh;background:var(--bg-navy);position:relative;display:flex;align-items:center;contain:layout}
+      .hero-shell.pub{background:var(--bg-slate)}
+      .nav-shell{height:80px;width:100%;position:fixed;top:0;z-index:50}
+      .container{max-width:1280px;margin:0 auto;padding:0 1rem}
+      h1{font-size:clamp(2rem,5vw,4.5rem);font-weight:800;line-height:1.1;color:#fff}
+      .btn-primary{display:inline-flex;align-items:center;gap:0.5rem;background:var(--primary);color:#fff;padding:1rem 2rem;border-radius:0.75rem;font-weight:600;text-decoration:none}
+      @keyframes spin{to{transform:rotate(360deg)}}
+      .preloader{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:var(--bg-navy)}
+      .preloader.hidden{display:none}
+      .spinner{width:40px;height:40px;border:3px solid rgba(0,107,230,0.2);border-top-color:#006BE6;border-radius:50%;animation:spin 0.8s linear infinite}
+      @media(max-width:767px){.hero-shell{min-height:100svh}h1{font-size:2rem}}
     </style>
-
-    <!-- Device-aware preloading strategy -->
-    <script>
-      (function() {
-        var path = window.location.pathname;
-        var isMobile = window.innerWidth < 768;
-        var link = document.createElement('link');
-        link.rel = 'preload';
-        link.as = 'image';
-        link.fetchPriority = 'high';
-        
-        if (path === '/pub') {
-          link.href = isMobile 
-            ? 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/tlink-network-operateur-resized-1767017095608.webp?width=120&height=120&resize=contain&quality=70&format=webp'
-            : 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/tlink-network-operateur-resized-1767017095608.webp?width=200&height=200&resize=contain&quality=85&format=webp';
-        } else {
-          link.href = '/src/assets/home/hero-bg.png';
-        }
-        document.head.appendChild(link);
-        
-        window.__DEVICE_TYPE__ = isMobile ? 'mobile' : 'desktop';
-      })();
-    </script>
-
-    <!-- Fonts: immediate load on desktop, deferred on mobile -->
-    <script>
-      if (window.innerWidth >= 768) {
-        var fontLink = document.createElement('link');
-        fontLink.rel = 'stylesheet';
-        fontLink.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap';
-        document.head.appendChild(fontLink);
-      }
-    </script>
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" media="(max-width: 767px)">
   </head>
 
-  <body style="background-color: #001B3D; margin: 0;">
+  <body>
     <div id="root">
-      <!-- Minimal preloader - hidden on /pub for LCP -->
-      <div class="initial-preloader" id="static-preloader" style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#001B3D;">
-        <div style="text-align:center;">
-          <div style="width:48px;height:48px;border:3px solid rgba(0,107,230,0.2);border-top-color:#006BE6;border-radius:50%;margin:0 auto 16px;animation:spin 1s linear infinite;"></div>
-          <span style="color:rgba(255,255,255,0.5);font-size:12px;letter-spacing:0.1em;">Chargement...</span>
-        </div>
-      </div>
-      <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
-      <script>if(location.pathname==='/pub'){document.getElementById('static-preloader').style.display='none';document.body.style.backgroundColor='#0F172A';}</script>
+      <div class="preloader" id="preloader"><div class="spinner"></div></div>
+      <div class="nav-shell"></div>
+      <div class="hero-shell" id="hero-shell"></div>
     </div>
+    
+    <script>
+      (function(){
+        var p=location.pathname,m=window.innerWidth<768;
+        if(p==='/pub'){
+          document.getElementById('hero-shell').className='hero-shell pub';
+          document.body.style.background='#0F172A';
+        }
+        document.getElementById('preloader').className=p==='/pub'?'preloader hidden':'preloader';
+        window.__IS_MOBILE__=m;
+      })();
+    </script>
+    
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
+    
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

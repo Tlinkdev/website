@@ -118,13 +118,15 @@ export function LandingPub() {
           <div className="container mx-auto px-4 py-16 md:py-20 relative z-10">
             <div className="text-center max-w-4xl mx-auto">
               <img 
-                src={LOGO_URL} 
-                alt="T-Link Network Operateur" 
-                width="96"
-                height="96"
-                className="h-20 md:h-24 mx-auto mb-8"
-                fetchPriority="high"
-              />
+                  src={LOGO_URL} 
+                  alt="T-Link Network Operateur" 
+                  width="96"
+                  height="96"
+                  className="h-20 md:h-24 mx-auto mb-8"
+                  loading="eager"
+                  decoding="async"
+                  style={{ minWidth: '80px', minHeight: '80px' }}
+                />
             
               <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-2 mb-8">
                 <span className="w-2 h-2 bg-[#2DD4BF] rounded-full"></span>

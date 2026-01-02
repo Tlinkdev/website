@@ -1,21 +1,22 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useLayoutEffect } from 'react';
 import { cn } from '@/lib/utils';
 import { useLocation } from 'react-router-dom';
-import { useIsMobile } from '@/hooks/use-mobile';
 
 export const Preloader = () => {
   const [loading, setLoading] = useState(true);
   const [shouldRender, setShouldRender] = useState(true);
   const location = useLocation();
   const lastPathRef = useRef(location.pathname);
-  const isMobile = useIsMobile();
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
 
   const isLandingPage = location.pathname === '/pub';
-  
-  const INITIAL_DELAY = isMobile ? 200 : 100;
-  const MAX_TIMEOUT = isMobile ? 1500 : 800;
-  const FADE_DURATION = isMobile ? 300 : 400;
-  const ROUTE_SAFETY_TIMEOUT = isMobile ? 2000 : 1500;
+
+  useLayoutEffect(() => {
+    const staticPreloader = document.getElementById('preloader');
+    if (staticPreloader) {
+      staticPreloader.style.display = 'none';
+    }
+  }, []);
 
   useEffect(() => {
     if (isLandingPage) {
@@ -25,70 +26,51 @@ export const Preloader = () => {
     }
 
     const handleLoad = () => setLoading(false);
+    const timeout = setTimeout(handleLoad, isMobile ? 800 : 400);
 
     if (document.readyState === 'complete') {
-      const timeout = setTimeout(handleLoad, INITIAL_DELAY);
-      return () => clearTimeout(timeout);
-    } else {
-      window.addEventListener('load', handleLoad);
-      const timeout = setTimeout(handleLoad, MAX_TIMEOUT);
-      return () => {
-        window.removeEventListener('load', handleLoad);
-        clearTimeout(timeout);
-      };
+      clearTimeout(timeout);
+      setTimeout(handleLoad, isMobile ? 150 : 50);
     }
-  }, [isLandingPage, INITIAL_DELAY, MAX_TIMEOUT]);
+
+    return () => clearTimeout(timeout);
+  }, [isLandingPage, isMobile]);
 
   useEffect(() => {
     if (isLandingPage) return;
     if (location.pathname === lastPathRef.current) return;
     
     lastPathRef.current = location.pathname;
-    
-    let showTimer: ReturnType<typeof setTimeout>;
-    let safetyTimer: ReturnType<typeof setTimeout>;
+    setShouldRender(true);
+    setLoading(true);
 
-    const handlePageReady = () => {
-      if (showTimer) clearTimeout(showTimer);
-      setLoading(false);
-    };
-
-    window.addEventListener('page-ready', handlePageReady);
-
-    showTimer = setTimeout(() => {
-      setShouldRender(true);
-      setLoading(true);
-    }, 20);
-
-    safetyTimer = setTimeout(() => setLoading(false), ROUTE_SAFETY_TIMEOUT);
-
-    return () => {
-      window.removeEventListener('page-ready', handlePageReady);
-      if (showTimer) clearTimeout(showTimer);
-      if (safetyTimer) clearTimeout(safetyTimer);
-    };
-  }, [location.pathname, isLandingPage, ROUTE_SAFETY_TIMEOUT]);
+    const safetyTimer = setTimeout(() => setLoading(false), isMobile ? 1200 : 800);
+    return () => clearTimeout(safetyTimer);
+  }, [location.pathname, isLandingPage, isMobile]);
 
   useEffect(() => {
     if (!loading) {
-      const timer = setTimeout(() => setShouldRender(false), FADE_DURATION);
+      const timer = setTimeout(() => setShouldRender(false), 200);
       return () => clearTimeout(timer);
     }
-  }, [loading, FADE_DURATION]);
+  }, [loading]);
 
   if (!shouldRender) return null;
 
   return (
     <div
       className={cn(
-        "fixed inset-0 z-[9999] flex items-center justify-center bg-[#001B3D]",
-        isMobile ? "transition-opacity duration-200" : "transition-opacity duration-300",
+        "fixed inset-0 z-[9999] flex items-center justify-center bg-[#001B3D] transition-opacity duration-200",
         !loading ? "opacity-0 pointer-events-none" : "opacity-100"
       )}
+      style={{ contain: 'strict' }}
     >
-      <div className="text-center">
-        <div className="w-12 h-12 border-3 border-[#006BE6]/20 border-t-[#006BE6] rounded-full mx-auto mb-4 animate-spin" />
-        <span className="text-white/40 text-xs tracking-widest uppercase">Chargement...</span>
+      <div className="text-center" style={{ width: '48px', height: '72px' }}>
+        <div 
+          className="w-10 h-10 border-[3px] border-[#006BE6]/20 border-t-[#006BE6] rounded-full mx-auto mb-3 animate-spin"
+          style={{ minWidth: '40px', minHeight: '40px' }}
+        />
+        <span className="text-white/40 text-xs tracking-widest uppercase">...</span>
       </div>
     </div>
   );
