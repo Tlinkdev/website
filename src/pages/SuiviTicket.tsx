@@ -600,15 +600,15 @@ export function SuiviTicket() {
                                   </div>
                                 ) : (
                                   messages.map((msg) => (
-                                    <div 
-                                      key={msg.id} 
-                                      className={`flex flex-col max-w-[85%] rounded-2xl p-4 ${
-                                        msg.sender_type === 'admin' 
-                                          ? "bg-slate-100 text-slate-800 rounded-tl-none self-start" 
-                                          : "bg-primary text-white ml-auto rounded-tr-none"
-                                      }`}
-                                    >
-                                      <p className="text-sm leading-relaxed">{msg.message}</p>
+                                      <div 
+                                        key={msg.id} 
+                                        className={`flex flex-col max-w-[85%] rounded-2xl p-4 ${
+                                          msg.sender_type === 'admin' 
+                                            ? "bg-slate-100 text-slate-800 rounded-tl-none self-start" 
+                                            : "bg-primary text-white ml-auto rounded-tr-none"
+                                        }`}
+                                      >
+                                        <p className={`text-sm leading-relaxed ${msg.sender_type === 'admin' ? "text-slate-800" : "text-white"}`}>{msg.message}</p>
                                       <span className={`text-[10px] mt-2 font-medium opacity-70 ${
                                         msg.sender_type === 'admin' ? "text-slate-500" : "text-white/80"
                                       }`}>
