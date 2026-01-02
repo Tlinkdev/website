@@ -12,8 +12,17 @@ export const Preloader = () => {
   const location = useLocation();
   const lastPathRef = useRef(location.pathname);
 
+  // Skip preloader for /pub page (landing page for ads)
+  const isLandingPage = location.pathname === '/pub';
+
   // Initial Load
   useEffect(() => {
+    if (isLandingPage) {
+      setLoading(false);
+      setShouldRender(false);
+      return;
+    }
+
     const handleLoad = () => {
       setLoading(false);
     };
@@ -29,10 +38,13 @@ export const Preloader = () => {
         clearTimeout(timeout);
       };
     }
-  }, []);
+  }, [isLandingPage]);
 
   // Handle route changes
   useEffect(() => {
+    // Skip for landing page
+    if (isLandingPage) return;
+    
     // Only trigger if path actually changed
     if (location.pathname === lastPathRef.current) return;
     
