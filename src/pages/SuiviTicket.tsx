@@ -19,7 +19,7 @@ import {
     Check,
     Send
   } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 
 import { sendEmail } from "@/lib/email";
@@ -66,6 +66,7 @@ const categoryLabels: Record<string, string> = {
 };
 
 export function SuiviTicket() {
+  const [searchParams] = useSearchParams();
   const [ticketNumber, setTicketNumber] = useState("");
   const [email, setEmail] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -79,6 +80,15 @@ export function SuiviTicket() {
     const [userTickets, setUserTickets] = useState<any[]>([]);
     const [newMessage, setNewMessage] = useState("");
     const [isSendingMessage, setIsSendingMessage] = useState(false);
+    const [ticketFromUrl, setTicketFromUrl] = useState(false);
+
+    useEffect(() => {
+      const ticketParam = searchParams.get("ticket");
+      if (ticketParam) {
+        setTicketNumber(ticketParam.toUpperCase());
+        setTicketFromUrl(true);
+      }
+    }, [searchParams]);
 
     // Session management for 30 minutes
     useEffect(() => {
@@ -286,13 +296,23 @@ export function SuiviTicket() {
             <div className="max-w-4xl mx-auto">
               {!ticket ? (
                 <div className="bg-white rounded-3xl p-8 md:p-12 shadow-lg border border-slate-100 max-w-2xl mx-auto">
-                  {!showForgot ? (
-                    <form onSubmit={handleSearch} className="space-y-6">
-                      <div className="flex items-center justify-between mb-2">
-                        <h2 className="text-xl font-bold text-slate-900">Consulter un ticket</h2>
-                      </div>
-                      
-                      {error && (
+                    {!showForgot ? (
+                      <form onSubmit={handleSearch} className="space-y-6">
+                        <div className="flex items-center justify-between mb-2">
+                          <h2 className="text-xl font-bold text-slate-900">Consulter un ticket</h2>
+                        </div>
+
+                        {ticketFromUrl && ticketNumber && (
+                          <div className="p-4 bg-primary/5 border border-primary/20 rounded-xl flex items-start gap-3">
+                            <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+                            <div>
+                              <p className="text-primary font-medium text-sm">Numéro de ticket pré-rempli</p>
+                              <p className="text-slate-600 text-sm">Entrez votre email pour accéder à votre ticket.</p>
+                            </div>
+                          </div>
+                        )}
+                        
+                        {error && (
                         <div className="p-4 bg-red-50 border border-red-200 rounded-xl flex items-start gap-3">
                           <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
                           <p className="text-red-600 text-sm font-medium">{error}</p>

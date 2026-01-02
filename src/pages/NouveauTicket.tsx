@@ -15,10 +15,27 @@ import {
   Tag,
   AlertTriangle,
   Copy,
-  Check
+  Check,
+  Loader2,
+  Clock,
+  Search,
+  Calendar
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { sendEmail } from "@/lib/email";
+
+type SubmissionStep = {
+  id: number;
+  label: string;
+  status: "pending" | "in_progress" | "completed" | "error";
+};
+
+const priorityDelays: Record<string, string> = {
+  low: "48-72 heures",
+  medium: "24-48 heures", 
+  high: "12-24 heures",
+  urgent: "4-12 heures"
+};
 
 const categories = [
   { value: "telephonie", label: "Téléphonie" },
@@ -58,8 +75,28 @@ export function NouveauTicket() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
   const [ticketNumber, setTicketNumber] = useState<string | null>(null);
-    const [errorMessage, setErrorMessage] = useState("");
-    const [copied, setCopied] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [copied, setCopied] = useState(false);
+  const [submittedData, setSubmittedData] = useState<typeof formData | null>(null);
+  const [submissionSteps, setSubmissionSteps] = useState<SubmissionStep[]>([
+    { id: 1, label: "Enregistrement du ticket", status: "pending" },
+    { id: 2, label: "Envoi de la confirmation", status: "pending" },
+    { id: 3, label: "Ticket créé avec succès", status: "pending" }
+  ]);
+
+  const updateStep = (stepId: number, status: SubmissionStep["status"]) => {
+    setSubmissionSteps(prev => prev.map(step => 
+      step.id === stepId ? { ...step, status } : step
+    ));
+  };
+
+  const resetSteps = () => {
+    setSubmissionSteps([
+      { id: 1, label: "Enregistrement du ticket", status: "pending" },
+      { id: 2, label: "Envoi de la confirmation", status: "pending" },
+      { id: 3, label: "Ticket créé avec succès", status: "pending" }
+    ]);
+  };
 
     const handleCopy = () => {
       if (ticketNumber) {
@@ -80,10 +117,13 @@ export function NouveauTicket() {
     e.preventDefault();
     setIsSubmitting(true);
     setErrorMessage("");
+    resetSteps();
 
     const newTicketNumber = generateTicketNumber();
 
     try {
+      updateStep(1, "in_progress");
+      
       const { error } = await supabase
         .from("tickets")
         .insert({
@@ -99,11 +139,15 @@ export function NouveauTicket() {
           status: "open"
         });
 
-        if (error) throw error;
+        if (error) {
+          updateStep(1, "error");
+          throw error;
+        }
+        
+        updateStep(1, "completed");
+        updateStep(2, "in_progress");
 
-        // Notify support AND client via Resend
         await Promise.all([
-          // Notification Support
           sendEmail({
             to: "support@t-link.fr",
             subject: `[NOUVEAU TICKET] ${newTicketNumber} - ${formData.subject}`,
@@ -126,7 +170,6 @@ export function NouveauTicket() {
               </div>
             `
           }),
-          // Confirmation Client
           sendEmail({
             to: formData.email,
             subject: `Confirmation de votre demande de support - ${newTicketNumber}`,
@@ -149,6 +192,10 @@ export function NouveauTicket() {
           })
         ]);
 
+        updateStep(2, "completed");
+        updateStep(3, "completed");
+        
+        setSubmittedData({ ...formData });
         setTicketNumber(newTicketNumber);
         setSubmitStatus("success");
     } catch (error: any) {
@@ -161,51 +208,137 @@ export function NouveauTicket() {
   };
 
   if (submitStatus === "success") {
+    const categoryLabel = categories.find(c => c.value === submittedData?.category)?.label || submittedData?.category;
+    const priorityInfo = priorities.find(p => p.value === submittedData?.priority);
+    
     return (
       <Layout>
         <SEO title="Ticket Créé | Support T-Link" />
         <section className="min-h-screen flex items-center pt-40 pb-24 bg-slate-50">
           <div className="container mx-auto px-4">
-            <div className="max-w-lg mx-auto text-center">
-              <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-8">
-                <CheckCircle className="w-10 h-10 text-green-600" />
+            <div className="max-w-2xl mx-auto">
+              <div className="text-center mb-8">
+                <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                  <CheckCircle className="w-10 h-10 text-green-600" />
+                </div>
+                <h1 className="text-3xl font-bold text-slate-900 mb-3">
+                  Ticket créé avec succès !
+                </h1>
+                <p className="text-slate-600">
+                  Votre demande a été enregistrée et notre équipe a été notifiée.
+                </p>
               </div>
-              <h1 className="text-3xl font-bold text-slate-900 mb-4">
-                Ticket créé avec succès !
-              </h1>
-              <p className="text-slate-600 mb-6">
-                Votre demande a été enregistrée. Notre équipe vous répondra dans les plus brefs délais.
-              </p>
-                <div className="bg-white rounded-2xl p-6 border border-slate-200 mb-8 relative group">
-                  <p className="text-sm text-slate-500 mb-2">Numéro de ticket</p>
-                  <div className="flex items-center justify-center gap-3">
-                    <p className="text-2xl font-bold text-primary">{ticketNumber}</p>
+
+              <div className="bg-white rounded-2xl p-6 border border-slate-200 mb-6">
+                <div className="flex items-center justify-between mb-4">
+                  <p className="text-sm text-slate-500">Numéro de ticket</p>
+                  <div className="flex items-center gap-2">
+                    <span className="text-2xl font-bold text-primary font-mono">{ticketNumber}</span>
                     <button
                       onClick={handleCopy}
-                      className="p-2 hover:bg-slate-100 rounded-lg transition-colors text-slate-400 hover:text-primary relative"
+                      className="p-2 hover:bg-slate-100 rounded-lg transition-colors text-slate-400 hover:text-primary"
                       title="Copier le numéro"
                     >
-                      {copied ? (
-                        <Check className="w-5 h-5 text-green-500" />
-                      ) : (
-                        <Copy className="w-5 h-5" />
-                      )}
+                      {copied ? <Check className="w-5 h-5 text-green-500" /> : <Copy className="w-5 h-5" />}
                     </button>
                   </div>
                 </div>
-              <p className="text-sm text-slate-500 mb-8">
-                Conservez ce numéro pour suivre l'avancement de votre demande.
-              </p>
+                
+                <div className="border-t border-slate-100 pt-4 mt-4">
+                  <div className="flex items-center gap-2 text-green-600 text-sm mb-2">
+                    <Mail className="w-4 h-4" />
+                    <span>Un email de confirmation a été envoyé à <strong>{submittedData?.email}</strong></span>
+                  </div>
+                  <div className="flex items-center gap-2 text-slate-500 text-sm">
+                    <Clock className="w-4 h-4" />
+                    <span>Délai de réponse estimé : <strong>{priorityDelays[submittedData?.priority || "medium"]}</strong></span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-white rounded-2xl p-6 border border-slate-200 mb-6">
+                <h3 className="font-semibold text-slate-900 mb-4 flex items-center gap-2">
+                  <FileText className="w-5 h-5 text-primary" />
+                  Récapitulatif de votre demande
+                </h3>
+                <div className="space-y-3 text-sm">
+                  <div className="flex justify-between py-2 border-b border-slate-100">
+                    <span className="text-slate-500">Nom</span>
+                    <span className="font-medium text-slate-900">{submittedData?.name}</span>
+                  </div>
+                  <div className="flex justify-between py-2 border-b border-slate-100">
+                    <span className="text-slate-500">Email</span>
+                    <span className="font-medium text-slate-900">{submittedData?.email}</span>
+                  </div>
+                  {submittedData?.phone && (
+                    <div className="flex justify-between py-2 border-b border-slate-100">
+                      <span className="text-slate-500">Téléphone</span>
+                      <span className="font-medium text-slate-900">{submittedData.phone}</span>
+                    </div>
+                  )}
+                  {submittedData?.company && (
+                    <div className="flex justify-between py-2 border-b border-slate-100">
+                      <span className="text-slate-500">Entreprise</span>
+                      <span className="font-medium text-slate-900">{submittedData.company}</span>
+                    </div>
+                  )}
+                  <div className="flex justify-between py-2 border-b border-slate-100">
+                    <span className="text-slate-500">Sujet</span>
+                    <span className="font-medium text-slate-900">{submittedData?.subject}</span>
+                  </div>
+                  <div className="flex justify-between py-2 border-b border-slate-100">
+                    <span className="text-slate-500">Catégorie</span>
+                    <span className="font-medium text-slate-900">{categoryLabel}</span>
+                  </div>
+                  <div className="flex justify-between py-2 border-b border-slate-100">
+                    <span className="text-slate-500">Priorité</span>
+                    <span className={`font-medium ${priorityInfo?.color}`}>{priorityInfo?.label}</span>
+                  </div>
+                  <div className="pt-2">
+                    <span className="text-slate-500 block mb-2">Description</span>
+                    <p className="text-slate-700 bg-slate-50 p-3 rounded-lg text-sm">{submittedData?.description}</p>
+                  </div>
+                  <div className="flex justify-between py-2 border-b border-slate-100">
+                    <span className="text-slate-500">Date de création</span>
+                    <span className="font-medium text-slate-900 flex items-center gap-2">
+                      <Calendar className="w-4 h-4" />
+                      {new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-gradient-to-r from-primary/10 to-[#2DD4BF]/10 rounded-2xl p-6 border border-primary/20 mb-8">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 bg-primary/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <Search className="w-6 h-6 text-primary" />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="font-semibold text-slate-900 mb-1">Vérifiez le statut de votre ticket</h3>
+                    <p className="text-sm text-slate-600 mb-4">Suivez l'avancement de votre demande en temps réel avec votre numéro de ticket.</p>
+                    <Link
+                      to={`/support/suivi?ticket=${ticketNumber}`}
+                      className="inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-xl font-semibold hover:bg-primary/90 transition-colors text-sm"
+                    >
+                      <Search className="w-4 h-4" />
+                      Suivre mon ticket
+                    </Link>
+                  </div>
+                </div>
+              </div>
+
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link
                   to="/support"
-                  className="inline-flex items-center justify-center gap-2 bg-primary text-white px-6 py-3 rounded-xl font-semibold hover:bg-primary/90 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 bg-slate-100 text-slate-700 px-6 py-3 rounded-xl font-semibold hover:bg-slate-200 transition-colors"
                 >
                   Retour au Support
                 </Link>
                 <button
                   onClick={() => {
                     setSubmitStatus("idle");
+                    setSubmittedData(null);
+                    resetSteps();
                     setFormData({
                       name: "",
                       email: "",
@@ -217,8 +350,9 @@ export function NouveauTicket() {
                       description: ""
                     });
                   }}
-                  className="inline-flex items-center justify-center gap-2 bg-slate-100 text-slate-700 px-6 py-3 rounded-xl font-semibold hover:bg-slate-200 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 bg-primary text-white px-6 py-3 rounded-xl font-semibold hover:bg-primary/90 transition-colors"
                 >
+                  <Ticket className="w-5 h-5" />
                   Créer un autre ticket
                 </button>
               </div>
@@ -399,39 +533,71 @@ export function NouveauTicket() {
                   Description détaillée *
                 </label>
                 <textarea
-                  name="description"
-                  value={formData.description}
-                  onChange={handleChange}
-                  required
-                  rows={6}
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all resize-none"
-                  placeholder="Décrivez votre problème ou question en détail. Plus vous donnez d'informations, plus nous pourrons vous aider efficacement."
-                />
-              </div>
+                    name="description"
+                    value={formData.description}
+                    onChange={handleChange}
+                    required
+                    rows={6}
+                    className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all resize-none"
+                    placeholder="Décrivez votre problème ou question en détail. Plus vous donnez d'informations, plus nous pourrons vous aider efficacement."
+                  />
+                </div>
 
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full flex items-center justify-center gap-3 bg-primary text-white px-8 py-4 rounded-2xl font-bold hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {isSubmitting ? (
-                  <>
-                    <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                    Envoi en cours...
-                  </>
-                ) : (
-                  <>
-                    <Send className="w-5 h-5" />
-                    Envoyer le ticket
-                  </>
+                {isSubmitting && (
+                  <div className="mb-6 p-4 bg-slate-50 rounded-xl border border-slate-200">
+                    <p className="text-sm font-medium text-slate-700 mb-3">Traitement en cours...</p>
+                    <div className="space-y-2">
+                      {submissionSteps.map((step) => (
+                        <div key={step.id} className="flex items-center gap-3">
+                          {step.status === "pending" && (
+                            <div className="w-5 h-5 rounded-full border-2 border-slate-300" />
+                          )}
+                          {step.status === "in_progress" && (
+                            <Loader2 className="w-5 h-5 text-primary animate-spin" />
+                          )}
+                          {step.status === "completed" && (
+                            <CheckCircle className="w-5 h-5 text-green-500" />
+                          )}
+                          {step.status === "error" && (
+                            <AlertCircle className="w-5 h-5 text-red-500" />
+                          )}
+                          <span className={`text-sm ${
+                            step.status === "completed" ? "text-green-600 font-medium" : 
+                            step.status === "in_progress" ? "text-primary font-medium" :
+                            step.status === "error" ? "text-red-600" :
+                            "text-slate-400"
+                          }`}>
+                            {step.label}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 )}
-              </button>
-            </form>
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full flex items-center justify-center gap-3 bg-primary text-white px-8 py-4 rounded-2xl font-bold hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="w-5 h-5 animate-spin" />
+                      Traitement en cours...
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-5 h-5" />
+                      Envoyer le ticket
+                    </>
+                  )}
+                </button>
+              </form>
+            </div>
           </div>
-        </div>
-      </section>
-    </Layout>
-  );
+        </section>
+      </Layout>
+    );
 }
 
 export default NouveauTicket;
