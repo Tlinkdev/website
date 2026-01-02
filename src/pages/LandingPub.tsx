@@ -259,7 +259,7 @@ export function LandingPub() {
             <div className="flex items-center gap-4 text-white/80">
               <a href="tel:0426787535" className="hover:text-white transition-colors">04 26 78 75 35</a>
               <span className="text-white/30">|</span>
-              <Link to="/" className="hover:text-white transition-colors">www.t-link.fr</Link>
+              <Link to="/" className="hover:text-white transition-colors">tlinkoperateur.com</Link>
             </div>
           </div>
         </div>
