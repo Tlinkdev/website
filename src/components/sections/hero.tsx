@@ -1,9 +1,12 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useIsMobile } from '@/hooks/use-mobile';
 import heroBg from '@/assets/home/hero-bg.png';
 
 const Hero = () => {
+  const isMobile = useIsMobile();
+  
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden -mt-20">
       <img 
@@ -15,14 +18,13 @@ const Hero = () => {
         loading="eager"
         decoding="async"
         aria-hidden="true"
-        style={{ contentVisibility: 'auto' }}
       />
       
       <div className="absolute inset-0 bg-gradient-to-br from-[#0F172A]/95 via-[#0F172A]/85 to-[#2563EB]/40" />
       
       <div className="container mx-auto px-4 relative z-10 pt-32 lg:pt-40">
         <div className="max-w-4xl">
-          <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-2 mb-8">
+          <div className={`inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-2 mb-8 ${!isMobile ? 'backdrop-blur-md' : ''}`}>
             <span className="w-2 h-2 bg-[#2DD4BF] rounded-full"></span>
             <span className="text-white/90 text-sm font-semibold tracking-wide">Opérateur Télécom B2B</span>
           </div>
@@ -41,14 +43,14 @@ const Hero = () => {
           <div className="flex flex-wrap gap-4 mb-16">
             <Link 
               to="/offres" 
-              className="group inline-flex items-center gap-2 bg-[#2563EB] text-white px-8 py-4 rounded-xl font-semibold transition-colors"
+              className={`group inline-flex items-center gap-2 bg-[#2563EB] text-white px-8 py-4 rounded-xl font-semibold transition-all ${!isMobile ? 'hover:bg-[#2563EB]/90 hover:-translate-y-1 shadow-[0_20px_25px_-5px_rgba(37,99,235,0.3)]' : ''}`}
             >
               Nos Offres
-              <ArrowRight className="h-5 w-5" />
+              <ArrowRight className={`h-5 w-5 ${!isMobile ? 'group-hover:translate-x-1 transition-transform' : ''}`} />
             </Link>
             <Link 
               to="/contact?subject=Demande%20de%20devis" 
-              className="inline-flex items-center px-8 py-4 rounded-xl font-semibold border border-white/20 bg-white/5 text-white transition-colors"
+              className={`inline-flex items-center px-8 py-4 rounded-xl font-semibold border border-white/20 bg-white/5 text-white transition-all ${!isMobile ? 'backdrop-blur-md hover:bg-white/10 hover:-translate-y-1' : ''}`}
             >
               Demander un devis
             </Link>

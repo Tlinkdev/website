@@ -20,27 +20,40 @@
       #root { min-height: 100vh; }
     </style>
 
-    <!-- Preload LCP elements based on page -->
+    <!-- Device-aware preloading strategy -->
     <script>
       (function() {
         var path = window.location.pathname;
+        var isMobile = window.innerWidth < 768;
         var link = document.createElement('link');
         link.rel = 'preload';
         link.as = 'image';
         link.fetchPriority = 'high';
         
         if (path === '/pub') {
-          link.href = 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/tlink-network-operateur-resized-1767017095608.webp?width=150&height=150&resize=contain&quality=75&format=webp';
+          link.href = isMobile 
+            ? 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/tlink-network-operateur-resized-1767017095608.webp?width=120&height=120&resize=contain&quality=70&format=webp'
+            : 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/tlink-network-operateur-resized-1767017095608.webp?width=200&height=200&resize=contain&quality=85&format=webp';
         } else {
           link.href = '/src/assets/home/hero-bg.png';
         }
         document.head.appendChild(link);
+        
+        window.__DEVICE_TYPE__ = isMobile ? 'mobile' : 'desktop';
       })();
     </script>
 
-    <!-- Load fonts with display swap - deferred for non-critical -->
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <!-- Fonts: immediate load on desktop, deferred on mobile -->
+    <script>
+      if (window.innerWidth >= 768) {
+        var fontLink = document.createElement('link');
+        fontLink.rel = 'stylesheet';
+        fontLink.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap';
+        document.head.appendChild(fontLink);
+      }
+    </script>
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" media="(max-width: 767px)">
   </head>
 
   <body style="background-color: #001B3D; margin: 0;">

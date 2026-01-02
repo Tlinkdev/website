@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { 
   Phone, 
   CheckCircle2, 
@@ -24,9 +25,13 @@ import {
   Mic2
 } from "lucide-react";
 
-const LOGO_URL = "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/tlink-network-operateur-resized-1767017095608.webp?width=120&height=120&resize=contain&quality=70&format=webp";
+const LOGO_URL_MOBILE = "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/tlink-network-operateur-resized-1767017095608.webp?width=120&height=120&resize=contain&quality=70&format=webp";
+const LOGO_URL_DESKTOP = "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/tlink-network-operateur-resized-1767017095608.webp?width=200&height=200&resize=contain&quality=85&format=webp";
 
 export function LandingPub() {
+  const isMobile = useIsMobile();
+  const LOGO_URL = isMobile ? LOGO_URL_MOBILE : LOGO_URL_DESKTOP;
+  
   const stats = [
     { value: "15+", label: "Années d'expertise" },
     { value: "500+", label: "Entreprises connectées" },
