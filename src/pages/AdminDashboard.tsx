@@ -122,6 +122,14 @@ export function AdminDashboard() {
         setSubmissions(subs);
         setFilteredSubmissions(subs);
       }
+
+      const { data: usersData } = await supabase
+        .from("users_management")
+        .select("*");
+      
+      if (usersData) {
+        setUsers(usersData);
+      }
     } catch (err) {
       toast.error("Erreur de chargement des données");
     } finally {
