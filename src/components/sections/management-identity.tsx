@@ -8,9 +8,9 @@ import { Users2, Shield, Zap, Sparkles } from 'lucide-react';
  */
 const ManagementIdentity = () => {
   return (
-<section className="py-16 md:py-32 bg-gradient-to-b from-[#0F172A] via-[#0F172A] via-80% to-background relative overflow-hidden -mt-[1px]">
-
-{/* Dynamic Background Elements */}
+    <section className="py-16 md:py-32 bg-gradient-to-b from-[#0F172A] via-[#0F172A] via-80% to-background relative overflow-hidden -mt-[1px]">
+      
+      {/* Dynamic Background Elements */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-0 left-1/4 w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-[#2DD4BF]/10 rounded-full blur-[80px] md:blur-[120px] animate-pulse" />
         <div className="absolute bottom-0 right-1/4 w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-blue-500/10 rounded-full blur-[80px] md:blur-[120px]" />
