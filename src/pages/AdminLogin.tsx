@@ -25,8 +25,9 @@ export function AdminLogin() {
       setLoading(true);
   
       try {
+        const trimmedUsername = username.trim();
         const { data, error } = await supabase.auth.signInWithPassword({
-          email: username.includes("@") ? username : `${username}@t-link.fr`,
+          email: trimmedUsername.includes("@") ? trimmedUsername : `${trimmedUsername}@t-link.fr`,
           password: password,
         });
   
