@@ -192,62 +192,12 @@ export function AdminDashboard() {
 
     const createUser = async (e: React.FormEvent) => {
       e.preventDefault();
-      if (currentUser?.role !== "admin") {
-        toast.error("Action non autorisée");
-        return;
-      }
-  
-      setLoading(true);
-      try {
-        const { data, error } = await supabase.rpc('admin_manage_user', {
-          action: 'create',
-          target_username: newUsername,
-          new_password: newPassword
-        });
-  
-        if (error || data?.error) {
-          toast.error(`Erreur: ${error?.message || data?.error}`);
-          return;
-        }
-  
-        toast.success("Utilisateur créé avec succès");
-        setNewUsername("");
-        setNewPassword("");
-        fetchData();
-      } catch (err) {
-        toast.error("Une erreur est survenue");
-      } finally {
-        setLoading(false);
-      }
+      toast.error("La création d'utilisateurs est désactivée pour des raisons de sécurité. Veuillez contacter l'administrateur système.");
     };
   
     const updateUserPassword = async (e: React.FormEvent) => {
       e.preventDefault();
-      if (!editingUser || !editPassword) return;
-  
-      setLoading(true);
-      try {
-        const { data, error } = await supabase.rpc('admin_manage_user', {
-          action: 'update_password',
-          target_id: editingUser.id,
-          target_username: editingUser.username,
-          new_password: editPassword
-        });
-  
-        if (error || data?.error) {
-          toast.error(`Erreur: ${error?.message || data?.error}`);
-          return;
-        }
-  
-        toast.success("Mot de passe mis à jour");
-        setEditingUser(null);
-        setEditPassword("");
-        fetchData();
-      } catch (err) {
-        toast.error("Erreur technique");
-      } finally {
-        setLoading(false);
-      }
+      toast.error("La modification de mot de passe est désactivée pour des raisons de sécurité.");
     };
 
   const deleteUser = async (id: string) => {
