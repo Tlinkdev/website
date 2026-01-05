@@ -5,12 +5,12 @@ import { motion } from 'framer-motion';
 
 const CustomizableOffers = () => {
   return (
-    <section className="py-24 bg-[#020617] relative overflow-hidden -mt-[1px]">
+    <section className="py-24 bg-gradient-to-b from-[#0f172a] via-[#020617] to-[#0f172a] relative overflow-hidden -mt-[1px]">
       {/* Background Elements for continuity */}
       <div className="absolute inset-0 z-0">
-        <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_50%,#1e293b,transparent)] opacity-30" />
-        <div className="absolute inset-0 opacity-10" 
-             style={{ backgroundImage: 'radial-gradient(#2563EB 0.5px, transparent 0.5px)', backgroundSize: '24px 24px' }}>
+        <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_50%,#2563EB,transparent)] opacity-10" />
+        <div className="absolute inset-0 opacity-20" 
+             style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0)', backgroundSize: '40px 40px' }}>
         </div>
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#2563EB]/5 blur-[120px] rounded-full pointer-events-none" />
       </div>

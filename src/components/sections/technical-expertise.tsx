@@ -42,7 +42,10 @@ const TechnicalExpertise = () => {
   ];
 
   return (
-    <section className="py-32 bg-[#020617] relative overflow-hidden -mt-[1px]">
+    <section className="py-32 bg-gradient-to-b from-[#020617] to-[#0f172a] relative overflow-hidden -mt-[1px]">
+      {/* Top Transition from previous section */}
+      <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-white to-transparent opacity-100 z-20 pointer-events-none" />
+
       {/* Background Elements */}
       <div className="absolute inset-0 z-0">
         <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_-20%,#1e293b,transparent)] opacity-50" />

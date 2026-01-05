@@ -190,10 +190,10 @@ const ServicesCarousel = () => {
   }, [isOverlayOpen]);
 
     return (
-      <section className="relative py-32 bg-[#020617] overflow-hidden -mt-[1px]">
+      <section className="relative py-32 bg-gradient-to-b from-[#0f172a] to-[#020617] overflow-hidden -mt-[1px]">
         {/* Background Grid Pattern */}
-        <div className="absolute inset-0 opacity-10" 
-             style={{ backgroundImage: 'radial-gradient(#2563EB 0.5px, transparent 0.5px)', backgroundSize: '24px 24px' }}>
+        <div className="absolute inset-0 opacity-20" 
+             style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0)', backgroundSize: '40px 40px' }}>
         </div>
 
         {/* Dynamic Light Blurs */}
