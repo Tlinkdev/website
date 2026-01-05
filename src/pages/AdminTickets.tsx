@@ -68,6 +68,7 @@ interface Message {
   ticket_id: string;
   sender_type: 'admin' | 'client';
   message: string;
+  admin_name?: string;
   created_at: string;
 }
 
@@ -172,7 +173,8 @@ export function AdminTickets() {
         .insert([{
           ticket_id: selectedTicket.id,
           sender_type: 'admin',
-          message: newMessage.trim()
+          message: newMessage.trim(),
+          admin_name: currentUser?.username
         }])
         .select()
         .single();
@@ -753,12 +755,14 @@ export function AdminTickets() {
                             )}>
                               {msg.message}
                             </p>
-                          <span className={cn(
-                            "text-[10px] mt-2 font-medium opacity-70",
-                            msg.sender_type === 'admin' ? "text-blue-100" : "text-slate-500"
-                          )}>
-                            {msg.sender_type === 'admin' ? "Vous" : selectedTicket.name} • {new Date(msg.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                          </span>
+                            <span className={cn(
+                              "text-[10px] mt-2 font-medium opacity-70",
+                              msg.sender_type === 'admin' ? "text-blue-100" : "text-slate-500"
+                            )}>
+                              {msg.sender_type === 'admin' 
+                                ? (msg.admin_name || "Admin") 
+                                : selectedTicket.name} • {new Date(msg.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                            </span>
                         </div>
                       ))
                     )}
