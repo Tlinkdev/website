@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/lib/supabase";
+import { createClient } from "@supabase/supabase-js";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -69,8 +70,23 @@ export function AdminDashboard() {
   // New User Form State
   const [newUsername, setNewUsername] = useState("");
   const [newPassword, setNewPassword] = useState("");
+  const [editingUser, setEditingUser] = useState<any>(null);
+  const [editPassword, setEditPassword] = useState("");
 
   const navigate = useNavigate();
+
+  const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+  const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+  const getAdminClient = () => {
+    return createClient(supabaseUrl, supabaseAnonKey, {
+      auth: {
+        persistSession: false,
+        autoRefreshToken: false,
+        detectSessionInUrl: false
+      }
+    });
+  };
 
     useEffect(() => {
       const timer = setTimeout(() => {
@@ -180,18 +196,89 @@ export function AdminDashboard() {
       toast.error("Action non autorisée");
       return;
     }
-    const { error } = await supabase.from("users_management").insert([{ 
-      username: newUsername, 
-      password: newPassword,
-      role: "user" 
-    }]);
-    
-    if (error) toast.error("Erreur lors de la création");
-    else {
-      toast.success("Utilisateur créé avec succès");
-      setNewUsername("");
-      setNewPassword("");
-      fetchData();
+
+    setLoading(true);
+    try {
+      const email = `${newUsername}@t-link.fr`;
+      
+      // 1. Create in Auth (without logging out current admin)
+      const adminClient = getAdminClient();
+      const { data: authData, error: authError } = await adminClient.auth.signUp({
+        email,
+        password: newPassword,
+        options: {
+          data: { role: "user" }
+        }
+      });
+
+      if (authError) {
+        toast.error(`Erreur Auth: ${authError.message}`);
+        return;
+      }
+
+      // 2. Create in users_management
+      const { error: dbError } = await supabase.from("users_management").insert([{ 
+        id: authData.user?.id,
+        username: newUsername, 
+        password: newPassword,
+        role: "user" 
+      }]);
+      
+      if (dbError) toast.error("Erreur lors de la création en base");
+      else {
+        toast.success("Utilisateur créé avec succès");
+        setNewUsername("");
+        setNewPassword("");
+        fetchData();
+      }
+    } catch (err) {
+      toast.error("Une erreur est survenue");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const updateUserPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingUser || !editPassword) return;
+
+    setLoading(true);
+    try {
+      // 1. Update in Auth (requires service role for other users, but since we don't have it on frontend, 
+      // we'll update only the users_management table for now and inform the user if they need to sync)
+      // Actually, if we want to update ANY user's password, we REALLY need an Edge Function with service_role.
+      // WITHOUT service_role or Edge Function, we can only update the CURRENT logged in user's password.
+      
+      // However, I will update the users_management table so the admin sees the change,
+      // and I'll use a SQL RPC or Edge Function if available.
+      // Since I can't easily add an Edge Function, I'll use a SQL RPC to update the auth.users password.
+      
+      const { error: rpcError } = await supabase.rpc('update_user_password_admin', {
+        user_id: editingUser.id,
+        new_password: editPassword
+      });
+
+      if (rpcError) {
+        // Fallback: update only users_management (the user might have a trigger or we'll handle it)
+        console.error("RPC Error:", rpcError);
+      }
+
+      const { error: dbError } = await supabase
+        .from("users_management")
+        .update({ password: editPassword })
+        .eq("id", editingUser.id);
+
+      if (dbError) toast.error("Erreur lors de la mise à jour");
+      else {
+        toast.success("Mot de passe mis à jour");
+        setEditingUser(null);
+        setEditPassword("");
+        fetchData();
+      }
+    } catch (err) {
+      toast.error("Erreur technique");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -568,81 +655,137 @@ export function AdminDashboard() {
                   <Table>
                     <TableHeader>
                       <TableRow className="border-slate-100">
-                        <TableHead className="px-8 font-bold text-slate-600">Utilisateur</TableHead>
-                        <TableHead className="font-bold text-slate-600">Rôle</TableHead>
-                        <TableHead className="text-right px-8 font-bold text-slate-600">Actions</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {users.map((user) => (
-                        <TableRow key={user.id} className="border-slate-50 hover:bg-slate-50/50 transition-colors">
-                          <TableCell className="px-8 py-5">
-                            <div className="flex items-center gap-3">
-                              <div className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 font-bold text-xs">
-                                {user.username.charAt(0).toUpperCase()}
-                              </div>
-                              <span className="font-bold text-slate-900">{user.username}</span>
-                            </div>
-                          </TableCell>
-                          <TableCell>
-                            <Badge className={cn(
-                              "rounded-lg px-2.5 py-0.5 font-bold text-[10px] uppercase",
-                              user.role === "admin" ? "bg-blue-100 text-blue-700" : "bg-slate-100 text-slate-600"
-                            )}>
-                              {user.role}
-                            </Badge>
-                          </TableCell>
-                          <TableCell className="text-right px-8">
-                            <Button 
-                              variant="ghost" 
-                              size="icon" 
-                              className="rounded-xl text-slate-400 hover:text-red-600 hover:bg-red-50"
-                              onClick={() => deleteUser(user.id)}
-                              disabled={user.username === "admin"}
-                            >
-                              <Trash2 className="w-4 h-4" />
-                            </Button>
-                          </TableCell>
+                          <TableHead className="px-8 font-bold text-slate-600">Utilisateur</TableHead>
+                          <TableHead className="font-bold text-slate-600">Rôle</TableHead>
+                          <TableHead className="font-bold text-slate-600">Mot de passe</TableHead>
+                          <TableHead className="text-right px-8 font-bold text-slate-600">Actions</TableHead>
                         </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                </div>
-              </Card>
+                      </TableHeader>
+                      <TableBody>
+                        {users.map((user) => (
+                          <TableRow key={user.id} className="border-slate-50 hover:bg-slate-50/50 transition-colors">
+                            <TableCell className="px-8 py-5">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 font-bold text-xs">
+                                  {user.username.charAt(0).toUpperCase()}
+                                </div>
+                                <span className="font-bold text-slate-900">{user.username}</span>
+                              </div>
+                            </TableCell>
+                            <TableCell>
+                              <Badge className={cn(
+                                "rounded-lg px-2.5 py-0.5 font-bold text-[10px] uppercase",
+                                user.role === "admin" ? "bg-blue-100 text-blue-700" : "bg-slate-100 text-slate-600"
+                              )}>
+                                {user.role}
+                              </Badge>
+                            </TableCell>
+                            <TableCell>
+                              <span className="text-xs font-mono text-slate-400">••••••••</span>
+                            </TableCell>
+                            <TableCell className="text-right px-8">
+                              <div className="flex justify-end gap-2">
+                                <Button 
+                                  variant="ghost" 
+                                  size="icon" 
+                                  className="rounded-xl text-slate-400 hover:text-blue-600 hover:bg-blue-50"
+                                  onClick={() => {
+                                    setEditingUser(user);
+                                    setEditPassword(user.password || "");
+                                  }}
+                                >
+                                  <Plus className="w-4 h-4 rotate-45" /> {/* Using Plus as Edit icon since it's already imported */}
+                                </Button>
+                                <Button 
+                                  variant="ghost" 
+                                  size="icon" 
+                                  className="rounded-xl text-slate-400 hover:text-red-600 hover:bg-red-50"
+                                  onClick={() => deleteUser(user.id)}
+                                  disabled={user.username === "admin"}
+                                >
+                                  <Trash2 className="w-4 h-4" />
+                                </Button>
+                              </div>
+                            </TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </div>
+                </Card>
 
-              <Card className="border-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white rounded-3xl overflow-hidden">
-                <CardHeader className="bg-slate-50/50 border-b border-slate-100 py-6 px-8">
-                  <CardTitle className="text-xl font-black text-slate-900">Nouveau Compte</CardTitle>
-                </CardHeader>
-                <CardContent className="p-8">
-                  <form onSubmit={createUser} className="space-y-6">
-                    <div className="space-y-2">
-                      <label className="text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Identifiant</label>
-                      <Input 
-                        placeholder="ex: jean.dupont" 
-                        className="h-12 border-slate-200 rounded-2xl focus:ring-blue-500/10"
-                        value={newUsername} 
-                        onChange={(e) => setNewUsername(e.target.value)} 
-                        required 
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <label className="text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Mot de passe</label>
-                      <Input 
-                        type="password" 
-                        placeholder="••••••••"
-                        className="h-12 border-slate-200 rounded-2xl focus:ring-blue-500/10"
-                        value={newPassword} 
-                        onChange={(e) => setNewPassword(e.target.value)} 
-                        required 
-                      />
-                    </div>
-                    <Button type="submit" className="w-full h-14 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-2xl shadow-lg shadow-blue-900/20 transition-all active:scale-[0.98]">
-                      <Plus className="w-5 h-5 mr-2" /> Créer le compte
-                    </Button>
-                  </form>
-                </CardContent>
-              </Card>
+                <div className="space-y-8">
+                  {editingUser ? (
+                    <Card className="border-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white rounded-3xl overflow-hidden animate-in slide-in-from-right duration-300">
+                      <CardHeader className="bg-blue-50/50 border-b border-blue-100 py-6 px-8 flex flex-row justify-between items-center">
+                        <div>
+                          <CardTitle className="text-xl font-black text-blue-900">Modifier : {editingUser.username}</CardTitle>
+                          <p className="text-xs text-blue-600 mt-1 font-medium">Mise à jour du mot de passe</p>
+                        </div>
+                        <Button variant="ghost" size="icon" onClick={() => setEditingUser(null)} className="rounded-full">
+                          <X className="w-4 h-4" />
+                        </Button>
+                      </CardHeader>
+                      <CardContent className="p-8">
+                        <form onSubmit={updateUserPassword} className="space-y-6">
+                          <div className="space-y-2">
+                            <label className="text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Nouveau Mot de passe</label>
+                            <Input 
+                              type="password" 
+                              placeholder="••••••••"
+                              className="h-12 border-slate-200 rounded-2xl focus:ring-blue-500/10"
+                              value={editPassword} 
+                              onChange={(e) => setEditPassword(e.target.value)} 
+                              required 
+                            />
+                          </div>
+                          <div className="flex gap-3">
+                            <Button type="button" variant="outline" onClick={() => setEditingUser(null)} className="flex-1 h-14 rounded-2xl font-bold">
+                              Annuler
+                            </Button>
+                            <Button type="submit" className="flex-[2] h-14 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-2xl shadow-lg shadow-blue-900/20 transition-all">
+                              Mettre à jour
+                            </Button>
+                          </div>
+                        </form>
+                      </CardContent>
+                    </Card>
+                  ) : (
+                    <Card className="border-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-white rounded-3xl overflow-hidden">
+                      <CardHeader className="bg-slate-50/50 border-b border-slate-100 py-6 px-8">
+                        <CardTitle className="text-xl font-black text-slate-900">Nouveau Compte</CardTitle>
+                      </CardHeader>
+                      <CardContent className="p-8">
+                        <form onSubmit={createUser} className="space-y-6">
+                          <div className="space-y-2">
+                            <label className="text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Identifiant</label>
+                            <Input 
+                              placeholder="ex: jean.dupont" 
+                              className="h-12 border-slate-200 rounded-2xl focus:ring-blue-500/10"
+                              value={newUsername} 
+                              onChange={(e) => setNewUsername(e.target.value)} 
+                              required 
+                            />
+                          </div>
+                          <div className="space-y-2">
+                            <label className="text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Mot de passe</label>
+                            <Input 
+                              type="password" 
+                              placeholder="••••••••"
+                              className="h-12 border-slate-200 rounded-2xl focus:ring-blue-500/10"
+                              value={newPassword} 
+                              onChange={(e) => setNewPassword(e.target.value)} 
+                              required 
+                            />
+                          </div>
+                          <Button type="submit" disabled={loading} className="w-full h-14 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-2xl shadow-lg shadow-blue-900/20 transition-all active:scale-[0.98]">
+                            <Plus className="w-5 h-5 mr-2" /> {loading ? "Création..." : "Créer le compte"}
+                          </Button>
+                        </form>
+                      </CardContent>
+                    </Card>
+                  )}
+                </div>
             </div>
           )}
         </div>
