@@ -190,97 +190,65 @@ export function AdminDashboard() {
     }
   };
 
-  const createUser = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (currentUser?.role !== "admin") {
-      toast.error("Action non autorisée");
-      return;
-    }
-
-    setLoading(true);
-    try {
-      const email = `${newUsername}@t-link.fr`;
-      
-      // 1. Create in Auth (without logging out current admin)
-      const adminClient = getAdminClient();
-      const { data: authData, error: authError } = await adminClient.auth.signUp({
-        email,
-        password: newPassword,
-        options: {
-          data: { role: "user" }
-        }
-      });
-
-      if (authError) {
-        toast.error(`Erreur Auth: ${authError.message}`);
+    const createUser = async (e: React.FormEvent) => {
+      e.preventDefault();
+      if (currentUser?.role !== "admin") {
+        toast.error("Action non autorisée");
         return;
       }
-
-      // 2. Create in users_management
-      const { error: dbError } = await supabase.from("users_management").insert([{ 
-        id: authData.user?.id,
-        username: newUsername, 
-        password: newPassword,
-        role: "user" 
-      }]);
-      
-      if (dbError) toast.error("Erreur lors de la création en base");
-      else {
+  
+      setLoading(true);
+      try {
+        const { data, error } = await supabase.rpc('admin_manage_user', {
+          action: 'create',
+          target_username: newUsername,
+          new_password: newPassword
+        });
+  
+        if (error || data?.error) {
+          toast.error(`Erreur: ${error?.message || data?.error}`);
+          return;
+        }
+  
         toast.success("Utilisateur créé avec succès");
         setNewUsername("");
         setNewPassword("");
         fetchData();
+      } catch (err) {
+        toast.error("Une erreur est survenue");
+      } finally {
+        setLoading(false);
       }
-    } catch (err) {
-      toast.error("Une erreur est survenue");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const updateUserPassword = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!editingUser || !editPassword) return;
-
-    setLoading(true);
-    try {
-      // 1. Update in Auth (requires service role for other users, but since we don't have it on frontend, 
-      // we'll update only the users_management table for now and inform the user if they need to sync)
-      // Actually, if we want to update ANY user's password, we REALLY need an Edge Function with service_role.
-      // WITHOUT service_role or Edge Function, we can only update the CURRENT logged in user's password.
-      
-      // However, I will update the users_management table so the admin sees the change,
-      // and I'll use a SQL RPC or Edge Function if available.
-      // Since I can't easily add an Edge Function, I'll use a SQL RPC to update the auth.users password.
-      
-      const { error: rpcError } = await supabase.rpc('update_user_password_admin', {
-        user_id: editingUser.id,
-        new_password: editPassword
-      });
-
-      if (rpcError) {
-        // Fallback: update only users_management (the user might have a trigger or we'll handle it)
-        console.error("RPC Error:", rpcError);
-      }
-
-      const { error: dbError } = await supabase
-        .from("users_management")
-        .update({ password: editPassword })
-        .eq("id", editingUser.id);
-
-      if (dbError) toast.error("Erreur lors de la mise à jour");
-      else {
+    };
+  
+    const updateUserPassword = async (e: React.FormEvent) => {
+      e.preventDefault();
+      if (!editingUser || !editPassword) return;
+  
+      setLoading(true);
+      try {
+        const { data, error } = await supabase.rpc('admin_manage_user', {
+          action: 'update_password',
+          target_id: editingUser.id,
+          target_username: editingUser.username,
+          new_password: editPassword
+        });
+  
+        if (error || data?.error) {
+          toast.error(`Erreur: ${error?.message || data?.error}`);
+          return;
+        }
+  
         toast.success("Mot de passe mis à jour");
         setEditingUser(null);
         setEditPassword("");
         fetchData();
+      } catch (err) {
+        toast.error("Erreur technique");
+      } finally {
+        setLoading(false);
       }
-    } catch (err) {
-      toast.error("Erreur technique");
-    } finally {
-      setLoading(false);
-    }
-  };
+    };
 
   const deleteUser = async (id: string) => {
     if (currentUser?.role !== "admin") {
