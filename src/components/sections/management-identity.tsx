@@ -8,7 +8,10 @@ import { Users2, Shield, Zap, Sparkles } from 'lucide-react';
  */
 const ManagementIdentity = () => {
   return (
-    <section className="py-16 md:py-32 bg-gradient-to-b from-[#0F172A] via-[#0F172A] to-background relative overflow-hidden -mt-[1px]">
+    <section className="py-16 md:py-32 bg-[#0F172A] relative overflow-hidden -mt-[1px]">
+      {/* Bottom gradient fade for smooth transition to next section */}
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent pointer-events-none z-[1]" />
+
       {/* Dynamic Background Elements */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-0 left-1/4 w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-[#2DD4BF]/10 rounded-full blur-[80px] md:blur-[120px] animate-pulse" />
