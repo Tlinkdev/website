@@ -192,12 +192,63 @@ export function AdminDashboard() {
 
     const createUser = async (e: React.FormEvent) => {
       e.preventDefault();
-      toast.error("La création d'utilisateurs est désactivée pour des raisons de sécurité. Veuillez contacter l'administrateur système.");
+      if (!newUsername || !newPassword) {
+        toast.error("Veuillez remplir tous les champs");
+        return;
+      }
+
+      setLoading(true);
+      try {
+        const email = `${newUsername.trim()}@t-link.fr`;
+        const { data, error } = await supabase.rpc('admin_create_user', {
+          user_email: email,
+          user_password: newPassword,
+          user_role: 'user'
+        });
+
+        if (error) throw error;
+        
+        if (data.success) {
+          toast.success("Utilisateur créé avec succès");
+          setNewUsername("");
+          setNewPassword("");
+          fetchData();
+        } else {
+          toast.error(`Erreur: ${data.error}`);
+        }
+      } catch (err: any) {
+        toast.error(`Erreur lors de la création: ${err.message}`);
+      } finally {
+        setLoading(false);
+      }
     };
   
     const updateUserPassword = async (e: React.FormEvent) => {
       e.preventDefault();
-      toast.error("La modification de mot de passe est désactivée pour des raisons de sécurité.");
+      if (!editingUser || !editPassword) return;
+
+      setLoading(true);
+      try {
+        const { data, error } = await supabase.rpc('admin_update_user_password', {
+          user_id: editingUser.id,
+          new_password: editPassword
+        });
+
+        if (error) throw error;
+
+        if (data.success) {
+          toast.success("Mot de passe mis à jour");
+          setEditingUser(null);
+          setEditPassword("");
+          fetchData();
+        } else {
+          toast.error(`Erreur: ${data.error}`);
+        }
+      } catch (err: any) {
+        toast.error(`Erreur lors de la mise à jour: ${err.message}`);
+      } finally {
+        setLoading(false);
+      }
     };
 
   const deleteUser = async (id: string) => {
@@ -205,11 +256,29 @@ export function AdminDashboard() {
       toast.error("Action non autorisée");
       return;
     }
-    const { error } = await supabase.from("users_management").delete().eq("id", id);
-    if (error) toast.error("Erreur lors de la suppression");
-    else {
-      toast.success("Utilisateur supprimé");
-      fetchData();
+
+    if (!window.confirm("Voulez-vous vraiment supprimer cet utilisateur ?")) {
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const { data, error } = await supabase.rpc('admin_delete_user', {
+        user_id: id
+      });
+
+      if (error) throw error;
+
+      if (data.success) {
+        toast.success("Utilisateur supprimé");
+        fetchData();
+      } else {
+        toast.error(`Erreur: ${data.error}`);
+      }
+    } catch (err: any) {
+      toast.error(`Erreur lors de la suppression: ${err.message}`);
+    } finally {
+      setLoading(false);
     }
   };
 
