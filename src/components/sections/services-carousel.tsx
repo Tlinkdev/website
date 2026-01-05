@@ -190,7 +190,7 @@ const ServicesCarousel = () => {
   }, [isOverlayOpen]);
 
     return (
-      <section className="relative py-32 bg-[#020617] overflow-hidden">
+      <section className="relative py-32 bg-[#020617] overflow-hidden -mt-[1px]">
         {/* Background Grid Pattern */}
         <div className="absolute inset-0 opacity-10" 
              style={{ backgroundImage: 'radial-gradient(#2563EB 0.5px, transparent 0.5px)', backgroundSize: '24px 24px' }}>
@@ -200,9 +200,6 @@ const ServicesCarousel = () => {
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#2563EB]/20 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2 animate-pulse" />
         <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#2DD4BF]/10 blur-[100px] rounded-full translate-y-1/2 -translate-x-1/2" />
         
-        {/* Top Transition Gradient */}
-        <div className="absolute top-0 left-0 right-0 h-40 bg-gradient-to-b from-white to-transparent opacity-10" />
-
         <div className="container mx-auto px-4 relative z-10">
           {/* Header Section */}
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-24 gap-12">
