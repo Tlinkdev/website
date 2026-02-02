@@ -10,11 +10,11 @@ interface SlideData {
 
 const slides: SlideData[] = [
     {
-      url: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/image-1766483360541.png?width=1200&quality=80&format=webp",
+      url: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/b1e7e534-7b32-4e3d-af17-4697e8bd551c/image-1770027703402.png",
       alt: "Formation Technicien Installation Telecom Slide 1",
     },
     {
-      url: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/image-1766483417624.png?width=1200&quality=80&format=webp",
+      url: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/b1e7e534-7b32-4e3d-af17-4697e8bd551c/image-1770027724323.png",
       alt: "Formation Technicien Installation Telecom Slide 2",
     },
 ];
