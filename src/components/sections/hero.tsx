@@ -53,18 +53,18 @@ const Hero = () => {
             </div>
 
             <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-12 pt-10 border-t border-white/10">
-              <div className="text-center md:text-left">
-                <div className="text-3xl md:text-[44px] font-display font-bold text-white mb-1 drop-shadow-md">15+</div>
-                <div className="text-white/70 text-[14px] font-medium uppercase tracking-wider">Années d'expertise</div>
-              </div>
-              <div className="text-center md:text-left">
-                <div className="text-3xl md:text-[44px] font-display font-bold text-white mb-1 drop-shadow-md">500+</div>
-                <div className="text-white/70 text-[14px] font-medium uppercase tracking-wider">Entreprises connectées</div>
-              </div>
-              <div className="text-center md:text-left">
-                <div className="text-3xl md:text-[44px] font-display font-bold text-white mb-1 drop-shadow-md">99.9%</div>
-                <div className="text-white/70 text-[14px] font-medium uppercase tracking-wider">Disponibilité réseau</div>
-              </div>
+                <div className="text-center md:text-left">
+                  <div className="text-3xl md:text-[44px] font-display font-bold text-white mb-1 drop-shadow-md">15+</div>
+                  <div className="text-sky-400 text-[14px] font-medium uppercase tracking-wider">Années d'expertise</div>
+                </div>
+                <div className="text-center md:text-left">
+                  <div className="text-3xl md:text-[44px] font-display font-bold text-white mb-1 drop-shadow-md">500+</div>
+                  <div className="text-sky-400 text-[14px] font-medium uppercase tracking-wider">Entreprises connectées</div>
+                </div>
+                <div className="text-center md:text-left">
+                  <div className="text-3xl md:text-[44px] font-display font-bold text-white mb-1 drop-shadow-md">99.9%</div>
+                  <div className="text-sky-400 text-[14px] font-medium uppercase tracking-wider">Disponibilité réseau</div>
+                </div>
             </div>
         </div>
       </div>

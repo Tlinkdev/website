@@ -37,9 +37,9 @@ const KeyMetrics = () => {
               <div className="text-3xl md:text-4xl font-bold text-slate-900 mb-2 font-display">
                 {metric.value}
               </div>
-              <div className="text-sm font-medium text-slate-500 uppercase tracking-wider">
-                {metric.label}
-              </div>
+                <div className="text-sm font-medium text-sky-500 uppercase tracking-wider">
+                  {metric.label}
+                </div>
             </div>
           ))}
         </div>
