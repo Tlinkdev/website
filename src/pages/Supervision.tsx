@@ -116,10 +116,10 @@ export default function Supervision() {
 
           {/* Monitoring & Services Grid */}
           <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <h2 className="text-4xl font-display font-bold text-deep-navy mb-10">
-                Suivi des services & Performance
-              </h2>
+              <div>
+                <h2 className="text-4xl font-display font-bold text-deep-navy mb-10 text-transparent bg-clip-text bg-gradient-to-r from-[#2DD4BF] to-[#2563EB]">
+                  Suivi des services & Performance
+                </h2>
               <div className="grid sm:grid-cols-1 gap-6">
                 {monitoringServices.map((service, idx) => (
                   <div key={idx} className="p-8 bg-slate-50 rounded-3xl border border-slate-100 hover:bg-white hover:shadow-xl transition-all duration-300">
@@ -147,23 +147,23 @@ export default function Supervision() {
                 <div className="absolute top-0 right-0 w-64 h-64 bg-primary-blue/20 rounded-full blur-3xl -mr-32 -mt-32" />
                 <div className="relative z-10">
                   <BarChart3 className="h-12 w-12 mb-8 text-accent-cyan" />
-                  <h3 className="text-3xl font-display font-bold mb-8">Espace Client Intuitif</h3>
-                  <div className="space-y-8">
-                    <div className="flex gap-5">
-                      <div className="flex-shrink-0 w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center border border-white/10">
-                        <PieChart className="w-6 h-6 text-accent-cyan" />
+                    <h3 className="text-3xl font-display font-bold mb-8 text-transparent bg-clip-text bg-gradient-to-r from-[#2DD4BF] to-[#2563EB]">Espace Client Intuitif</h3>
+                    <div className="space-y-8">
+                      <div className="flex gap-5">
+                        <div className="flex-shrink-0 w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center border border-white/10">
+                          <PieChart className="w-6 h-6 text-accent-cyan" />
+                        </div>
+                        <div>
+                          <h4 className="font-bold text-xl mb-2 text-transparent bg-clip-text bg-gradient-to-r from-[#2DD4BF] to-[#2563EB]">Facturation & Consommation</h4>
+                          <p className="text-white/60 text-sm leading-relaxed">Gérez vos informations personnelles, suivez votre compte en temps réel et accédez à des factures détaillées.</p>
+                        </div>
                       </div>
-                      <div>
-                        <h4 className="font-bold text-xl mb-2">Facturation & Consommation</h4>
-                        <p className="text-white/60 text-sm leading-relaxed">Gérez vos informations personnelles, suivez votre compte en temps réel et accédez à des factures détaillées.</p>
-                      </div>
-                    </div>
-                    <div className="flex gap-5 pt-8 border-t border-white/10">
-                      <div className="flex-shrink-0 w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center border border-white/10">
-                        <Lock className="w-6 h-6 text-accent-cyan" />
-                      </div>
-                      <div>
-                        <h4 className="font-bold text-xl mb-2">Sécurité & Contrôle</h4>
+                      <div className="flex gap-5 pt-8 border-t border-white/10">
+                        <div className="flex-shrink-0 w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center border border-white/10">
+                          <Lock className="w-6 h-6 text-accent-cyan" />
+                        </div>
+                        <div>
+                          <h4 className="font-bold text-xl mb-2 text-transparent bg-clip-text bg-gradient-to-r from-[#2DD4BF] to-[#2563EB]">Sécurité & Contrôle</h4>
                         <p className="text-white/60 text-sm leading-relaxed">Espaces indépendants garantissant une sécurité totale. Solution automatisée, modulable et personnalisable.</p>
                       </div>
                     </div>
