@@ -361,7 +361,7 @@ export function Mobile() {
                     <CreditCard className="h-10 w-10 text-[#2DD4BF]" />
                   </div>
                   <div>
-                    <h5 className="text-2xl font-black mb-2">Transparence Totale</h5>
+                    <h5 className="text-2xl font-black mb-2 text-transparent bg-clip-text bg-gradient-to-r from-[#2DD4BF] to-[#2563EB]">Transparence Totale</h5>
                     <p className="text-white/50 italic leading-relaxed">Facturation simplifiée et uniformisée. Fini les frais cachés et les hors-forfaits imprévus.</p>
                   </div>
                </div>
