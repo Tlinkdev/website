@@ -144,27 +144,27 @@ export const Solutions = () => {
         
         <div className="container mx-auto px-4 relative z-10">
           <div className="grid md:grid-cols-3 gap-12 text-center">
-            <div className="space-y-4">
-              <div className="inline-flex p-4 rounded-2xl bg-white/5 border border-white/10 mb-2">
-                <Shield className="h-8 w-8 text-accent-cyan" />
+              <div className="space-y-4">
+                <div className="inline-flex p-4 rounded-2xl bg-white/5 border border-white/10 mb-2">
+                  <Shield className="h-8 w-8 text-accent-cyan" />
+                </div>
+                <h4 className="text-4xl font-bold text-accent-cyan">100%</h4>
+                <p className="text-white/90 font-medium">Sécurisé & Robuste</p>
               </div>
-              <h4 className="text-4xl font-bold">100%</h4>
-              <p className="text-white/60 font-medium">Sécurisé & Robuste</p>
-            </div>
-            <div className="space-y-4">
-              <div className="inline-flex p-4 rounded-2xl bg-white/5 border border-white/10 mb-2">
-                <Zap className="h-8 w-8 text-accent-cyan" />
+              <div className="space-y-4">
+                <div className="inline-flex p-4 rounded-2xl bg-white/5 border border-white/10 mb-2">
+                  <Zap className="h-8 w-8 text-accent-cyan" />
+                </div>
+                <h4 className="text-4xl font-bold text-accent-cyan">Performance</h4>
+                <p className="text-white/90 font-medium">Innovation Continue</p>
               </div>
-              <h4 className="text-4xl font-bold">Performance</h4>
-              <p className="text-white/60 font-medium">Innovation Continue</p>
-            </div>
-            <div className="space-y-4">
-              <div className="inline-flex p-4 rounded-2xl bg-white/5 border border-white/10 mb-2">
-                <LayoutDashboard className="h-8 w-8 text-accent-cyan" />
+              <div className="space-y-4">
+                <div className="inline-flex p-4 rounded-2xl bg-white/5 border border-white/10 mb-2">
+                  <LayoutDashboard className="h-8 w-8 text-accent-cyan" />
+                </div>
+                <h4 className="text-4xl font-bold text-accent-cyan">Autonomie</h4>
+                <p className="text-white/90 font-medium">Gestion Intuitive</p>
               </div>
-              <h4 className="text-4xl font-bold">Autonomie</h4>
-              <p className="text-white/60 font-medium">Gestion Intuitive</p>
-            </div>
           </div>
         </div>
       </section>

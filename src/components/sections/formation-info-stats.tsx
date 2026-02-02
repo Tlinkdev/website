@@ -48,7 +48,7 @@ const FormationInfoStats: React.FC = () => {
                   VOTRE <span className="text-blue-600">FORMATION</span> PROFESSIONNELLE
                 </h2>
                 
-                <div className="space-y-6 text-slate-600 leading-relaxed text-lg text-justify">
+                <div className="space-y-6 text-slate-800 leading-relaxed text-lg text-justify">
                   <p>
                     Les formations professionnelles sont une opportunité précieuse pour acquérir de nouvelles compétences et se perfectionner dans un domaine spécifique. 
                     Elles offrent aux individus la possibilité d&apos;élargir leurs connaissances, d&apos;améliorer leur employabilité et d&apos;ouvrir de nouvelles perspectives de carrière. 
