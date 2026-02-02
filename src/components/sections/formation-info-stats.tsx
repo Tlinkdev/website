@@ -1,70 +1,138 @@
 import React from 'react';
-import { GraduationCap, BookOpen, UserCheck, Users2, Clock, Settings, LifeBuoy, Bell } from 'lucide-react';
+import { GraduationCap, Clock, Settings, LifeBuoy, Bell, CheckCircle2, ArrowRight } from 'lucide-react';
 
 const FormationInfoStats: React.FC = () => {
   const stats = [
     {
       value: "1",
-      label: "FORMATEUR",
-      icon: <Clock className="absolute -right-4 -bottom-4 w-32 h-32 opacity-10 text-white transform -rotate-12" />,
+      label: "Formateur Expert",
+      icon: <Users2 className="w-8 h-8 text-blue-600" />,
+      description: "Accompagnement personnalisé"
     },
     {
       value: "2",
-      label: "MODULES DE FORMATION",
-      icon: <Settings className="absolute -right-4 -bottom-4 w-32 h-32 opacity-10 text-white transform rotate-12" />,
+      label: "Modules de Formation",
+      icon: <BookOpen className="w-8 h-8 text-blue-600" />,
+      description: "Programmes complets et à jour"
     },
     {
       value: "15",
-      label: "CLIENTS SATISFAITS",
-      icon: <LifeBuoy className="absolute -right-4 -bottom-4 w-32 h-32 opacity-10 text-white transform -rotate-6" />,
+      label: "Clients Satisfaits",
+      icon: <LifeBuoy className="w-8 h-8 text-blue-600" />,
+      description: "Retours d'expérience positifs"
     },
     {
       value: "8",
-      label: "PARTENAIRES",
-      icon: <Bell className="absolute -right-4 -bottom-4 w-32 h-32 opacity-10 text-white transform rotate-6" />,
+      label: "Partenaires",
+      icon: <Bell className="w-8 h-8 text-blue-600" />,
+      description: "Réseau professionnel étendu"
     },
   ];
 
   return (
-    <section className="flex flex-col">
-      {/* Top Blue Text Section */}
-      <div className="bg-[#1E7DCB] py-12 px-6">
-        <div className="container mx-auto max-w-6xl">
-          <p className="text-white text-sm md:text-base leading-relaxed text-justify">
-            Les formations professionnelles sont une opportunité précieuse pour acquérir de nouvelles compétences et se perfectionner dans un domaine spécifique. Elles offrent aux individus la possibilité d'élargir leurs connaissances, d'améliorer leur employabilité et d'ouvrir de nouvelles perspectives de carrière. Que ce soit par le biais de cours en présentiel, d'ateliers pratiques ou de programmes en ligne, les formations professionnelles fournissent un enseignement spécialisé et adapté aux besoins du marché du travail. Les formations professionnelles couvrent une vaste gamme de domaines, allant de la gestion d'entreprise à la technologie de pointe, en passant par les métiers artisanaux et les compétences techniques. Elles sont dispensées par des formateurs qualifiés et expérimentés qui partagent leur expertise et leur savoir-faire avec les participants. Ces formations offrent également une occasion de réseautage et de partage d'expériences avec d'autres professionnels du même secteur. Que vous soyez déjà en poste et cherchez à renforcer vos compétences, en reconversion professionnelle ou simplement désireux d'explorer de nouvelles opportunités, les formations professionnelles sont un investissement précieux dans votre développement personnel et professionnel. Elles vous permettent de rester compétitif sur le marché du travail en évoluant constamment et en vous adaptant aux exigences changeantes de votre domaine. Explorez les différentes options de formations professionnelles disponibles et découvrez comment elles peuvent vous aider à atteindre vos objectifs et à réaliser votre plein potentiel.
-          </p>
+    <section className="bg-white">
+      {/* Introduction Section */}
+      <div className="relative overflow-hidden py-24 bg-slate-50">
+        <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-[600px] h-[600px] bg-blue-100/50 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 w-[400px] h-[400px] bg-slate-200/50 rounded-full blur-3xl" />
+        
+        <div className="container mx-auto max-w-6xl px-6 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div className="order-2 lg:order-1">
+              <div className="inline-flex items-center space-x-2 px-4 py-1.5 mb-8 text-blue-700 bg-blue-100/60 rounded-full border border-blue-200/50">
+                <GraduationCap className="w-4 h-4" />
+                <span className="text-xs font-black uppercase tracking-widest">Excellence Académique</span>
+              </div>
+              
+              <h2 className="text-4xl md:text-5xl font-black text-slate-900 mb-8 leading-[1.1]">
+                PROPULSEZ VOTRE <span className="text-blue-600">CARRIÈRE</span> VERS L'AVENIR
+              </h2>
+              
+              <div className="space-y-6 text-slate-600 leading-relaxed text-lg text-justify">
+                <p>
+                  Les formations professionnelles sont une opportunité précieuse pour acquérir de nouvelles compétences et se perfectionner dans un domaine spécifique. Elles offrent aux individus la possibilité d'élargir leurs connaissances et d'améliorer leur employabilité.
+                </p>
+                
+                <div className="bg-white p-6 rounded-2xl border-l-4 border-blue-600 shadow-sm shadow-blue-900/5">
+                  <p className="font-medium text-slate-800 italic">
+                    "Un investissement stratégique dans votre capital humain pour rester compétitif sur un marché en constante évolution."
+                  </p>
+                </div>
+                
+                <p>
+                  Que vous soyez en poste, en reconversion ou désireux d'explorer de nouvelles opportunités, nos programmes spécialisés s'adaptent aux exigences changeantes de la technologie moderne.
+                </p>
+              </div>
+
+              <div className="mt-10 flex flex-wrap gap-4">
+                <div className="flex items-center space-x-2 text-slate-900 font-bold">
+                  <CheckCircle2 className="w-5 h-5 text-blue-600" />
+                  <span>Formateurs Certifiés</span>
+                </div>
+                <div className="flex items-center space-x-2 text-slate-900 font-bold">
+                  <CheckCircle2 className="w-5 h-5 text-blue-600" />
+                  <span>Matériel Réel</span>
+                </div>
+              </div>
+            </div>
+            
+            <div className="order-1 lg:order-2">
+              <div className="relative group">
+                <div className="absolute -inset-4 bg-gradient-to-tr from-blue-600 to-blue-400 opacity-20 rounded-[2.5rem] blur-2xl group-hover:opacity-30 transition-opacity duration-500" />
+                <div className="relative rounded-[2rem] overflow-hidden shadow-2xl shadow-blue-900/20 aspect-[4/5] lg:aspect-[3/4]">
+                  <img 
+                    src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80&w=1200" 
+                    alt="Formation Professionnelle T-Link" 
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-60" />
+                </div>
+                
+                {/* Floating Experience Card */}
+                <div className="absolute -bottom-8 -right-8 bg-white p-8 rounded-3xl shadow-2xl border border-slate-100 hidden sm:block animate-bounce-subtle">
+                  <p className="text-4xl font-black text-blue-600 mb-1">5+</p>
+                  <p className="text-xs font-bold text-slate-500 uppercase tracking-widest leading-tight">Années<br/>d'expérience</p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Middle White Title Section */}
-      <div className="bg-white py-12 text-center">
-        <div className="container mx-auto">
-          <h2 className="text-2xl md:text-3xl font-bold text-slate-800 uppercase tracking-wider mb-2">
-            QUELQUES CHIFFRES
-          </h2>
-          <p className="text-sm font-bold text-slate-700 uppercase tracking-widest">
-            T-LINK
-          </p>
-        </div>
-      </div>
+      {/* Stats Section */}
+      <div className="py-24 bg-white">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-4 uppercase tracking-tight">
+              T-LINK EN CHIFFRES
+            </h2>
+            <div className="w-20 h-1.5 bg-blue-600 mx-auto rounded-full" />
+          </div>
 
-      {/* Bottom Stats Section */}
-      <div className="bg-[#0055A4] py-16">
-        <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {stats.map((stat, index) => (
               <div
                 key={index}
-                className="relative overflow-hidden flex flex-col items-center justify-center text-center py-8 px-4 group"
+                className="group relative bg-slate-50 p-10 rounded-[2.5rem] hover:bg-white hover:shadow-2xl hover:shadow-blue-900/10 transition-all duration-500 border border-transparent hover:border-blue-100"
               >
-                {stat.icon}
-                <div className="relative z-10">
-                  <span className="text-6xl md:text-7xl font-bold text-white block mb-2 transition-transform group-hover:scale-110 duration-300">
-                    {stat.value}
-                  </span>
-                  <span className="text-sm md:text-base font-bold text-white uppercase tracking-wider opacity-80 group-hover:opacity-100 transition-opacity">
+                <div className="mb-6 p-4 bg-white rounded-2xl w-fit shadow-sm group-hover:bg-blue-600 transition-colors duration-500">
+                  {React.cloneElement(stat.icon as React.ReactElement, { 
+                    className: "w-8 h-8 text-blue-600 group-hover:text-white transition-colors duration-500" 
+                  })}
+                </div>
+                <div className="space-y-2">
+                  <div className="flex items-baseline space-x-1">
+                    <span className="text-5xl font-black text-slate-900">
+                      {stat.value}
+                    </span>
+                    <span className="text-blue-600 font-black text-xl">+</span>
+                  </div>
+                  <h4 className="text-lg font-bold text-slate-900 uppercase tracking-wide">
                     {stat.label}
-                  </span>
+                  </h4>
+                  <p className="text-slate-500 text-sm font-medium">
+                    {stat.description}
+                  </p>
                 </div>
               </div>
             ))}
@@ -74,5 +142,8 @@ const FormationInfoStats: React.FC = () => {
     </section>
   );
 };
+
+// Missing imports fix
+import { Users2, BookOpen } from 'lucide-react';
 
 export default FormationInfoStats;
