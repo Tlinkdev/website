@@ -2,9 +2,6 @@ import React, { useEffect } from 'react';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import HeroSlider from '@/components/sections/hero-slider';
-import FormationSteps from '@/components/sections/formation-steps';
-import TechnicianCourseDetails from '@/components/sections/technician-course-details';
-import FormationTLinkInfo from '@/components/sections/formation-tlink-info';
 import WhyChooseUs from '@/components/sections/why-choose-us';
 import QualiopiSection from '@/components/sections/qualiopi-section';
 
@@ -18,9 +15,6 @@ export const Formation = () => {
       <Header />
       <main>
         <HeroSlider />
-        <FormationSteps />
-        <TechnicianCourseDetails />
-        <FormationTLinkInfo />
         <WhyChooseUs />
         <QualiopiSection />
       </main>
