@@ -344,7 +344,7 @@ export function Mobile() {
                    <p className={`text-[9px] font-black uppercase tracking-[0.3em] mb-4 ${box.accentColor || 'text-slate-400'}`}>
                     Usage {box.label}
                    </p>
-                   <h4 className="text-2xl font-black mb-6">{box.title}</h4>
+                     <h4 className="text-2xl font-black mb-6 text-transparent bg-clip-text bg-gradient-to-r from-[#2DD4BF] to-[#2563EB]">{box.title}</h4>
                 </div>
                 <p className={`text-sm leading-relaxed italic ${box.textColor === 'text-white' ? 'text-white/60' : 'text-slate-500'}`}>
                   {box.desc}
