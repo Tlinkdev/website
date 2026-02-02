@@ -49,22 +49,31 @@ const FormationInfoStats: React.FC = () => {
         </div>
 
         {/* Bottom Stats Section */}
-        <div className="bg-[#0055A4] py-12 md:py-24">
+        <div className="bg-[#0055A4] py-16 md:py-24">
           <div className="container mx-auto px-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 md:gap-8">
               {stats.map((stat, index) => (
                 <div
                   key={index}
-                  className="relative overflow-hidden flex flex-col items-center justify-center text-center py-10 px-4 group"
+                  className="relative flex flex-col items-center justify-center text-center group"
                 >
-                  {stat.icon}
-                  <div className="relative z-10">
-                    <span className="text-6xl sm:text-7xl lg:text-8xl font-bold text-white block mb-2 transition-transform group-hover:scale-110 duration-300">
-                      {stat.value}
-                    </span>
-                    <span className="text-sm md:text-base font-bold text-white uppercase tracking-wider opacity-90 group-hover:opacity-100 transition-opacity">
-                      {stat.label}
-                    </span>
+                  <div className="relative w-48 h-48 md:w-56 md:h-56 lg:w-64 lg:h-64 rounded-full border-4 border-white/10 bg-white/5 backdrop-blur-sm flex flex-col items-center justify-center overflow-hidden transition-all duration-500 hover:border-white/30 hover:bg-white/10 hover:shadow-[0_0_30px_rgba(255,255,255,0.1)]">
+                    {/* Background Icon */}
+                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                      {React.cloneElement(stat.icon as React.ReactElement, {
+                        className: "w-32 h-32 md:w-40 md:h-40 opacity-[0.03] text-white transition-transform duration-700 group-hover:scale-125 group-hover:rotate-12"
+                      })}
+                    </div>
+                    
+                    <div className="relative z-10 p-6">
+                      <span className="text-5xl md:text-6xl lg:text-7xl font-black text-white block leading-none transition-transform duration-500 group-hover:scale-110">
+                        {stat.value}
+                      </span>
+                      <div className="w-12 h-1 bg-white/30 mx-auto my-3 rounded-full group-hover:w-20 group-hover:bg-white/50 transition-all duration-500" />
+                      <span className="text-xs md:text-sm font-bold text-white uppercase tracking-widest opacity-80 group-hover:opacity-100 transition-opacity">
+                        {stat.label}
+                      </span>
+                    </div>
                   </div>
                 </div>
               ))}
