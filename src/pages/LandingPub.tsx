@@ -131,14 +131,14 @@ export function LandingPub() {
               <span className="text-white/90 text-sm font-semibold">Opérateur Télécom B2B agréé ARCEP</span>
             </div>
 
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white mb-6 leading-tight">
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white mb-6 leading-tight drop-shadow-2xl">
               VoIP, Fibre & Cloud
               <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#2DD4BF] to-[#60A5FA]">
                 pour les Entreprises
               </span>
             </h1>
 
-            <p className="text-xl md:text-2xl text-white/80 mb-10 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-xl md:text-2xl text-white/80 mb-10 max-w-2xl mx-auto leading-relaxed drop-shadow-lg">
               Votre partenaire télécom expert pour une infrastructure réseau performante, sécurisée et évolutive.
             </p>
 
@@ -364,10 +364,10 @@ export function LandingPub() {
       <section className="py-24 bg-slate-50">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] rounded-3xl p-12 md:p-16 shadow-2xl shadow-blue-500/20">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 drop-shadow-lg">
               Prêt à transformer vos télécoms ?
             </h2>
-            <p className="text-xl text-white/80 mb-10 max-w-2xl mx-auto">
+            <p className="text-xl text-white/80 mb-10 max-w-2xl mx-auto drop-shadow-md">
               Contactez-nous pour un audit gratuit de votre infrastructure et découvrez comment optimiser vos coûts télécoms.
             </p>
 
