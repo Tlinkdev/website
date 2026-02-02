@@ -48,19 +48,19 @@ const FormationInfoStats: React.FC = () => {
                   VOTRE <span className="text-blue-600">FORMATION</span> PROFESSIONNELLE
                 </h2>
                 
-                <div className="space-y-6 text-slate-800 leading-relaxed text-lg text-justify">
-                  <p>
-                    Les formations professionnelles sont une opportunité précieuse pour acquérir de nouvelles compétences et se perfectionner dans un domaine spécifique. 
-                    Elles offrent aux individus la possibilité d&apos;élargir leurs connaissances, d&apos;améliorer leur employabilité et d&apos;ouvrir de nouvelles perspectives de carrière. 
-                    Que ce soit par le biais de cours en présentiel, d&apos;ateliers pratiques ou de programmes en ligne, les formations professionnelles fournissent un enseignement spécialisé 
-                    et adapté aux besoins du marché du travail.
-                  </p>
-                  
-                  <div className="bg-white p-6 rounded-2xl border-l-4 border-blue-600 shadow-sm shadow-blue-900/5">
-                    <p className="font-medium text-slate-800 italic">
-                      "Un investissement précieux dans votre développement personnel et professionnel pour rester compétitif sur le marché du travail."
+                  <div className="space-y-6 text-slate-700/90 leading-relaxed text-lg text-justify">
+                    <p>
+                      Les formations professionnelles sont une opportunité précieuse pour acquérir de nouvelles compétences et se perfectionner dans un domaine spécifique. 
+                      Elles offrent aux individus la possibilité d&apos;élargir leurs connaissances, d&apos;améliorer leur employabilité et d&apos;ouvrir de nouvelles perspectives de carrière. 
+                      Que ce soit par le biais de cours en présentiel, d&apos;ateliers pratiques ou de programmes en ligne, les formations professionnelles fournissent un enseignement spécialisé 
+                      et adapté aux besoins du marché du travail.
                     </p>
-                  </div>
+                    
+                    <div className="bg-white p-6 rounded-2xl border-l-4 border-blue-600 shadow-sm shadow-blue-900/5">
+                      <p className="font-semibold text-blue-900/80 italic">
+                        "Un investissement précieux dans votre développement personnel et professionnel pour rester compétitif sur le marché du travail."
+                      </p>
+                    </div>
                   
                   <p>
                     Explorez les différentes options de formations professionnelles disponibles et découvrez comment elles peuvent vous aider à atteindre vos objectifs et à réaliser votre plein potentiel avec T-LINK.

@@ -71,7 +71,7 @@ export const Solutions = () => {
               </span>
             </h1>
             
-            <p className="text-xl text-white/70 leading-relaxed mb-12 max-w-2xl">
+            <p className="text-xl text-cyan-50/90 leading-relaxed mb-12 max-w-2xl">
               L'accès à un service de gestion autonome et des solutions techniques à forte valeur ajoutée pour vous accompagner dans votre transformation digitale.
             </p>
 
@@ -144,27 +144,27 @@ export const Solutions = () => {
         
         <div className="container mx-auto px-4 relative z-10">
           <div className="grid md:grid-cols-3 gap-12 text-center">
-              <div className="space-y-4">
-                <div className="inline-flex p-4 rounded-2xl bg-white/5 border border-white/10 mb-2">
-                  <Shield className="h-8 w-8 text-accent-cyan" />
+                <div className="space-y-4">
+                  <div className="inline-flex p-4 rounded-2xl bg-white/5 border border-white/10 mb-2">
+                    <Shield className="h-8 w-8 text-accent-cyan" />
+                  </div>
+                  <h4 className="text-4xl font-bold text-accent-cyan">100%</h4>
+                  <p className="text-blue-100/80 font-medium italic">Sécurisé & Robuste</p>
                 </div>
-                <h4 className="text-4xl font-bold text-accent-cyan">100%</h4>
-                <p className="text-white/90 font-medium">Sécurisé & Robuste</p>
-              </div>
-              <div className="space-y-4">
-                <div className="inline-flex p-4 rounded-2xl bg-white/5 border border-white/10 mb-2">
-                  <Zap className="h-8 w-8 text-accent-cyan" />
+                <div className="space-y-4">
+                  <div className="inline-flex p-4 rounded-2xl bg-white/5 border border-white/10 mb-2">
+                    <Zap className="h-8 w-8 text-accent-cyan" />
+                  </div>
+                  <h4 className="text-4xl font-bold text-accent-cyan">Performance</h4>
+                  <p className="text-blue-100/80 font-medium italic">Innovation Continue</p>
                 </div>
-                <h4 className="text-4xl font-bold text-accent-cyan">Performance</h4>
-                <p className="text-white/90 font-medium">Innovation Continue</p>
-              </div>
-              <div className="space-y-4">
-                <div className="inline-flex p-4 rounded-2xl bg-white/5 border border-white/10 mb-2">
-                  <LayoutDashboard className="h-8 w-8 text-accent-cyan" />
+                <div className="space-y-4">
+                  <div className="inline-flex p-4 rounded-2xl bg-white/5 border border-white/10 mb-2">
+                    <LayoutDashboard className="h-8 w-8 text-accent-cyan" />
+                  </div>
+                  <h4 className="text-4xl font-bold text-accent-cyan">Autonomie</h4>
+                  <p className="text-blue-100/80 font-medium italic">Gestion Intuitive</p>
                 </div>
-                <h4 className="text-4xl font-bold text-accent-cyan">Autonomie</h4>
-                <p className="text-white/90 font-medium">Gestion Intuitive</p>
-              </div>
           </div>
         </div>
       </section>
