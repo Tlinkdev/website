@@ -676,10 +676,10 @@ export function AdminDashboard() {
                                   variant="ghost" 
                                   size="icon" 
                                   className="rounded-xl text-slate-400 hover:text-blue-600 hover:bg-blue-50"
-                                  onClick={() => {
-                                    setEditingUser(user);
-                                    setEditPassword(user.password || "");
-                                  }}
+                                    onClick={() => {
+                                      setEditingUser(user);
+                                      setEditPassword("");
+                                    }}
                                 >
                                   <Plus className="w-4 h-4 rotate-45" /> {/* Using Plus as Edit icon since it's already imported */}
                                 </Button>
