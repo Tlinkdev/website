@@ -52,18 +52,18 @@ const Hero = () => {
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-12 pt-10 border-t border-white/10">
-              <div className="text-center md:text-left">
-                <div className="text-3xl md:text-[44px] font-display font-bold text-white mb-1 drop-shadow-md">15+</div>
-                <div className="text-white/70 text-[14px] font-medium uppercase tracking-wider drop-shadow-sm">Années d'expertise</div>
+            <div className="flex flex-wrap justify-center md:justify-start gap-8 md:gap-12 pt-10 border-t border-white/10">
+              <div className="flex flex-col items-center justify-center w-32 h-32 md:w-40 md:h-40 rounded-full bg-white/10 backdrop-blur-md border border-white/20 shadow-xl transition-all hover:scale-105 hover:bg-white/15">
+                <div className="text-2xl md:text-[32px] font-display font-bold text-white mb-1 drop-shadow-md">15+</div>
+                <div className="text-white/70 text-[10px] md:text-[12px] font-medium uppercase tracking-wider text-center px-4 drop-shadow-sm leading-tight">Années d'expertise</div>
               </div>
-              <div className="text-center md:text-left">
-                <div className="text-3xl md:text-[44px] font-display font-bold text-white mb-1 drop-shadow-md">500+</div>
-                <div className="text-white/70 text-[14px] font-medium uppercase tracking-wider drop-shadow-sm">Entreprises connectées</div>
+              <div className="flex flex-col items-center justify-center w-32 h-32 md:w-40 md:h-40 rounded-full bg-white/10 backdrop-blur-md border border-white/20 shadow-xl transition-all hover:scale-105 hover:bg-white/15">
+                <div className="text-2xl md:text-[32px] font-display font-bold text-white mb-1 drop-shadow-md">500+</div>
+                <div className="text-white/70 text-[10px] md:text-[12px] font-medium uppercase tracking-wider text-center px-4 drop-shadow-sm leading-tight">Entreprises connectées</div>
               </div>
-              <div className="text-center md:text-left">
-                <div className="text-3xl md:text-[44px] font-display font-bold text-white mb-1 drop-shadow-md">99.9%</div>
-                <div className="text-white/70 text-[14px] font-medium uppercase tracking-wider drop-shadow-sm">Disponibilité réseau</div>
+              <div className="flex flex-col items-center justify-center w-32 h-32 md:w-40 md:h-40 rounded-full bg-white/10 backdrop-blur-md border border-white/20 shadow-xl transition-all hover:scale-105 hover:bg-white/15">
+                <div className="text-2xl md:text-[32px] font-display font-bold text-white mb-1 drop-shadow-md">99.9%</div>
+                <div className="text-white/70 text-[10px] md:text-[12px] font-medium uppercase tracking-wider text-center px-4 drop-shadow-sm leading-tight">Disponibilité réseau</div>
               </div>
             </div>
         </div>
