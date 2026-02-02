@@ -180,7 +180,7 @@ export function PbxStandard() {
                   <Headset className="h-4 w-4" />
                   Terminaux IP
                 </div>
-                <h2 className="text-3xl md:text-5xl font-display font-bold mb-8">
+                <h2 className="text-3xl md:text-5xl font-display font-bold mb-8 text-transparent bg-clip-text bg-gradient-to-r from-[#2DD4BF] to-[#2563EB]">
                   Des équipements élégants et ergonomiques
                 </h2>
                 <div className="space-y-6 text-white/80 text-lg leading-relaxed mb-10">
