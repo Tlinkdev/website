@@ -58,7 +58,7 @@ export const SolutionWifi = () => {
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(37,99,235,0.2),transparent_70%)]" />
           <div className="absolute top-0 left-0 w-full h-full opacity-[0.05]" 
                style={{ backgroundImage: 'radial-gradient(#fff 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
-          <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-white via-white/40 to-transparent" />
+          <div className="absolute bottom-0 left-0 right-0 h-64 bg-gradient-to-t from-white via-white/40 to-transparent" />
         </div>
         
         <div className="container mx-auto px-4 relative z-10">
