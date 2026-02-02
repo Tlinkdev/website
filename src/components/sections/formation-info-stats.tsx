@@ -38,33 +38,36 @@ const FormationInfoStats: React.FC = () => {
         
         <div className="container mx-auto max-w-6xl px-6 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div className="order-2 lg:order-1">
-              <div className="inline-flex items-center space-x-2 px-4 py-1.5 mb-8 text-blue-700 bg-blue-100/60 rounded-full border border-blue-200/50">
-                <GraduationCap className="w-4 h-4" />
-                <span className="text-xs font-black uppercase tracking-widest">Excellence Académique</span>
-              </div>
-              
-              <h2 className="text-4xl md:text-5xl font-black text-slate-900 mb-8 leading-[1.1]">
-                PROPULSEZ VOTRE <span className="text-blue-600">CARRIÈRE</span> VERS L'AVENIR
-              </h2>
-              
-              <div className="space-y-6 text-slate-600 leading-relaxed text-lg text-justify">
-                <p>
-                  Les formations professionnelles sont une opportunité précieuse pour acquérir de nouvelles compétences et se perfectionner dans un domaine spécifique. Elles offrent aux individus la possibilité d'élargir leurs connaissances et d'améliorer leur employabilité.
-                </p>
-                
-                <div className="bg-white p-6 rounded-2xl border-l-4 border-blue-600 shadow-sm shadow-blue-900/5">
-                  <p className="font-medium text-slate-800 italic">
-                    "Un investissement stratégique dans votre capital humain pour rester compétitif sur un marché en constante évolution."
-                  </p>
+              <div className="order-2 lg:order-1">
+                <div className="inline-flex items-center space-x-2 px-4 py-1.5 mb-8 text-blue-700 bg-blue-100/60 rounded-full border border-blue-200/50">
+                  <GraduationCap className="w-4 h-4" />
+                  <span className="text-xs font-black uppercase tracking-widest">Excellence Académique</span>
                 </div>
                 
-                <p>
-                  Que vous soyez en poste, en reconversion ou désireux d'explorer de nouvelles opportunités, nos programmes spécialisés s'adaptent aux exigences changeantes de la technologie moderne.
-                </p>
-              </div>
+                <h2 className="text-4xl md:text-5xl font-black text-slate-900 mb-8 leading-[1.1]">
+                  VOTRE <span className="text-blue-600">FORMATION</span> PROFESSIONNELLE
+                </h2>
+                
+                <div className="space-y-6 text-slate-600 leading-relaxed text-lg text-justify">
+                  <p>
+                    Les formations professionnelles sont une opportunité précieuse pour acquérir de nouvelles compétences et se perfectionner dans un domaine spécifique. 
+                    Elles offrent aux individus la possibilité d&apos;élargir leurs connaissances, d&apos;améliorer leur employabilité et d&apos;ouvrir de nouvelles perspectives de carrière. 
+                    Que ce soit par le biais de cours en présentiel, d&apos;ateliers pratiques ou de programmes en ligne, les formations professionnelles fournissent un enseignement spécialisé 
+                    et adapté aux besoins du marché du travail.
+                  </p>
+                  
+                  <div className="bg-white p-6 rounded-2xl border-l-4 border-blue-600 shadow-sm shadow-blue-900/5">
+                    <p className="font-medium text-slate-800 italic">
+                      "Un investissement précieux dans votre développement personnel et professionnel pour rester compétitif sur le marché du travail."
+                    </p>
+                  </div>
+                  
+                  <p>
+                    Explorez les différentes options de formations professionnelles disponibles et découvrez comment elles peuvent vous aider à atteindre vos objectifs et à réaliser votre plein potentiel avec T-LINK.
+                  </p>
+                </div>
 
-              <div className="mt-10 flex flex-wrap gap-4">
+                <div className="mt-10 flex flex-wrap gap-4">
                 <div className="flex items-center space-x-2 text-slate-900 font-bold">
                   <CheckCircle2 className="w-5 h-5 text-blue-600" />
                   <span>Formateurs Certifiés</span>
