@@ -52,20 +52,20 @@ const Hero = () => {
               </Link>
             </div>
 
-            <div className="flex flex-wrap justify-center md:justify-start gap-8 md:gap-12 pt-10 border-t border-white/10">
-              <div className="flex flex-col items-center justify-center w-32 h-32 md:w-40 md:h-40 rounded-full bg-white/10 backdrop-blur-md border border-white/20 shadow-xl transition-all hover:scale-105 hover:bg-white/15">
-                <div className="text-2xl md:text-[32px] font-display font-bold text-white mb-1 drop-shadow-md">15+</div>
-                <div className="text-white/70 text-[10px] md:text-[12px] font-medium uppercase tracking-wider text-center px-4 drop-shadow-sm leading-tight">Années d'expertise</div>
+              <div className="flex flex-wrap justify-center md:justify-start gap-8 md:gap-12 pt-10 border-t border-white/10">
+                <div className="flex flex-col items-center justify-center w-32 h-32 md:w-40 md:h-40 rounded-full bg-gradient-to-br from-white/20 via-white/10 to-transparent backdrop-blur-md border border-white/20 shadow-[inset_0_2px_10px_rgba(255,255,255,0.2),0_20px_40px_rgba(0,0,0,0.3)] transition-all hover:scale-110 hover:rotate-3">
+                  <div className="text-2xl md:text-[32px] font-display font-bold text-white mb-1 drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">15+</div>
+                  <div className="text-white/80 text-[10px] md:text-[12px] font-bold uppercase tracking-wider text-center px-4 drop-shadow-sm leading-tight">Années d'expertise</div>
+                </div>
+                <div className="flex flex-col items-center justify-center w-32 h-32 md:w-40 md:h-40 rounded-full bg-gradient-to-br from-white/20 via-white/10 to-transparent backdrop-blur-md border border-white/20 shadow-[inset_0_2px_10px_rgba(255,255,255,0.2),0_20px_40px_rgba(0,0,0,0.3)] transition-all hover:scale-110 hover:-rotate-3">
+                  <div className="text-2xl md:text-[32px] font-display font-bold text-white mb-1 drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">500+</div>
+                  <div className="text-white/80 text-[10px] md:text-[12px] font-bold uppercase tracking-wider text-center px-4 drop-shadow-sm leading-tight">Entreprises connectées</div>
+                </div>
+                <div className="flex flex-col items-center justify-center w-32 h-32 md:w-40 md:h-40 rounded-full bg-gradient-to-br from-white/20 via-white/10 to-transparent backdrop-blur-md border border-white/20 shadow-[inset_0_2px_10px_rgba(255,255,255,0.2),0_20px_40px_rgba(0,0,0,0.3)] transition-all hover:scale-110 hover:rotate-3">
+                  <div className="text-2xl md:text-[32px] font-display font-bold text-white mb-1 drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">99.9%</div>
+                  <div className="text-white/80 text-[10px] md:text-[12px] font-bold uppercase tracking-wider text-center px-4 drop-shadow-sm leading-tight">Disponibilité réseau</div>
+                </div>
               </div>
-              <div className="flex flex-col items-center justify-center w-32 h-32 md:w-40 md:h-40 rounded-full bg-white/10 backdrop-blur-md border border-white/20 shadow-xl transition-all hover:scale-105 hover:bg-white/15">
-                <div className="text-2xl md:text-[32px] font-display font-bold text-white mb-1 drop-shadow-md">500+</div>
-                <div className="text-white/70 text-[10px] md:text-[12px] font-medium uppercase tracking-wider text-center px-4 drop-shadow-sm leading-tight">Entreprises connectées</div>
-              </div>
-              <div className="flex flex-col items-center justify-center w-32 h-32 md:w-40 md:h-40 rounded-full bg-white/10 backdrop-blur-md border border-white/20 shadow-xl transition-all hover:scale-105 hover:bg-white/15">
-                <div className="text-2xl md:text-[32px] font-display font-bold text-white mb-1 drop-shadow-md">99.9%</div>
-                <div className="text-white/70 text-[10px] md:text-[12px] font-medium uppercase tracking-wider text-center px-4 drop-shadow-sm leading-tight">Disponibilité réseau</div>
-              </div>
-            </div>
         </div>
       </div>
 
