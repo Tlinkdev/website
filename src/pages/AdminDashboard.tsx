@@ -290,12 +290,14 @@ export function AdminDashboard() {
     return (
       <div className="flex flex-col h-full bg-[#1e293b] text-slate-300">
         <div className="p-6">
-          <div className={cn("flex items-center gap-3 font-bold text-xl text-white", !isOpen && "justify-center")}>
-            <div className="bg-blue-600 p-2 rounded-xl">
-              <ShieldAlert className="w-6 h-6 text-white" />
+<div className={cn("flex items-center gap-3 font-bold text-xl text-white", !isOpen && "justify-center")}>
+              <img 
+                src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/tlink-network-operateur-resized-1767017095608.webp?width=200&height=200&resize=contain" 
+                alt="T-Link Logo" 
+                className="w-10 h-10 object-contain"
+              />
+              {isOpen && <span>T-Link Admin</span>}
             </div>
-            {isOpen && <span>T-Link Admin</span>}
-          </div>
         </div>
 
         <div className="px-4 py-4">
@@ -386,12 +388,14 @@ export function AdminDashboard() {
     <div className="min-h-screen bg-[#f8fafc] flex flex-col md:flex-row font-sans">
       {/* Mobile Header */}
       <header className="md:hidden bg-[#1e293b] text-white p-4 sticky top-0 z-50 flex items-center justify-between shadow-lg">
-        <div className="flex items-center gap-2 font-bold text-lg">
-          <div className="bg-blue-600 p-1.5 rounded-lg">
-            <ShieldAlert className="w-5 h-5" />
+<div className="flex items-center gap-2 font-bold text-lg">
+            <img 
+              src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/tlink-network-operateur-resized-1767017095608.webp?width=200&height=200&resize=contain" 
+              alt="T-Link Logo" 
+              className="w-8 h-8 object-contain"
+            />
+            <span>T-Link Admin</span>
           </div>
-          <span>T-Link Admin</span>
-        </div>
         <Button variant="ghost" size="icon" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="text-white hover:bg-slate-800">
           {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </Button>

@@ -319,12 +319,14 @@ export function AdminTickets() {
     return (
       <div className="flex flex-col h-full bg-[#1e293b] text-slate-300">
         <div className="p-6">
-          <div className={cn("flex items-center gap-3 font-bold text-xl text-white", !isOpen && "justify-center")}>
-            <div className="bg-blue-600 p-2 rounded-xl">
-              <ShieldAlert className="w-6 h-6 text-white" />
+<div className={cn("flex items-center gap-3 font-bold text-xl text-white", !isOpen && "justify-center")}>
+              <img 
+                src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/tlink-network-operateur-resized-1767017095608.webp?width=200&height=200&resize=contain" 
+                alt="T-Link Logo" 
+                className="w-10 h-10 object-contain"
+              />
+              {isOpen && <span>T-Link Admin</span>}
             </div>
-            {isOpen && <span>T-Link Admin</span>}
-          </div>
         </div>
 
         <div className="px-4 py-4">
