@@ -264,7 +264,7 @@ export function AdminDashboard() {
     setLoading(true);
     try {
       const { data, error } = await supabase.rpc('admin_delete_user', {
-        user_id: id
+        p_user_id: id
       });
 
       if (error) throw error;
