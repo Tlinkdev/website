@@ -1,73 +1,104 @@
-# Welcome to your Lovable project
+# TLINK NETWORK OPERATEUR
 
-## Project info
+Site vitrine et portail d'accompagnement de **TLINK Network Operateur**, opérateur télécom spécialisé dans les solutions professionnelles B2B.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+**Site officiel** : https://tlinkoperateur.com
 
-## How can I edit this code?
+## Présentation
 
-There are several ways of editing your application.
+Le site présente les offres et services de TLINK pour les entreprises :
 
-**Use Lovable**
+- Téléphonie VoIP/SIP et téléphonie hébergée
+- Téléphonie unifiée et centres d'appel
+- Accès Internet xDSL et fibre
+- VPN et solutions réseaux
+- Équipements professionnels, PBX et solutions de sécurité
+- Solutions mobiles, Wi-Fi, supervision et études de formation
+- Support, création et suivi de tickets
+- Interface d'administration pour la gestion des demandes
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+## Technologies
 
-Changes made via Lovable will be committed automatically to this repo.
+- React 18
+- TypeScript
+- Vite
+- React Router
+- Tailwind CSS
+- shadcn/ui et Radix UI
+- TanStack Query
+- Supabase
+- Vitest et Testing Library
+- jsPDF
+- react-helmet-async
 
-**Use your preferred IDE**
+## Prérequis
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+- Node.js 18 ou supérieur
+- npm
+- Un projet Supabase configuré
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+## Installation
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+npm install
+```
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+## Configuration
 
-# Step 3: Install the necessary dependencies.
-npm i
+Créer un fichier `.env.local` à la racine du projet et renseigner les variables suivantes :
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```env
+VITE_SUPABASE_URL=https://votre-projet.supabase.co
+VITE_SUPABASE_ANON_KEY=votre-cle-anonyme-supabase
+```
+
+Les clés utilisées côté navigateur doivent être publiées ou anonymes. Ne placez jamais de clé secrète Supabase dans ce fichier.
+
+## Développement
+
+```sh
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Vite démarre ensuite l'application sur l'adresse locale indiquée dans le terminal.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Commandes disponibles
 
-**Use GitHub Codespaces**
+```sh
+npm run dev          # Lance le serveur de développement
+npm run build        # Produit le build de production
+npm run preview      # Prévisualise le build de production
+npm run lint         # Analyse le code avec ESLint
+npm run test         # Lance les tests en mode interactif
+npm run test:run     # Lance tous les tests une fois
+npm run test:report  # Génère public/test-results.json
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Structure principale
 
-## What technologies are used for this project?
+```text
+src/
+  components/    Composants, navigation et sections réutilisables
+  pages/         Pages et routes de l'application
+  assets/        Images et ressources du site
+  lib/           Utilitaires, services email et Supabase
+  app/           Styles globaux applicatifs
+  tests/         Tests unitaires et d'intégration
+supabase/
+  functions/     Fonctions serveur Supabase
+public/          Fichiers publics, sitemap et redirections
+```
 
-This project is built with:
+## Déploiement
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+Construire l'application avant le déploiement :
 
-## How can I deploy this project?
+```sh
+npm run build
+```
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+Le dossier `dist` généré peut être déployé sur un hébergement compatible avec les applications React en SPA. Les règles de redirection configurées dans `public/_redirects` doivent être prises en charge par l'hébergeur afin que les routes React soient accessibles directement.
 
-## Can I connect a custom domain to my Lovable project?
+## Domaine
 
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Le domaine public du projet est : https://tlinkoperateur.com
