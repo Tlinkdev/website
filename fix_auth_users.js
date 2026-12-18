@@ -16,12 +16,12 @@ async function createUsers() {
   
   const users = [
     {
-      email: 'admin@t-link.fr',
+      email: 'admin@tlinkoperateur.com',
       password: 'admin123!',
       user_metadata: { role: 'admin' }
     },
     {
-      email: 'hello@t-link.fr',
+      email: 'hello@tlinkoperateur.com',
       password: 'hello',
       user_metadata: { role: 'user' }
     }

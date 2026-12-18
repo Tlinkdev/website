@@ -227,7 +227,7 @@ export function SuiviTicket() {
 
         // 2. Notify support by email via Resend
         await sendEmail({
-          to: "support@t-link.fr",
+          to: "support@tlinkoperateur.com",
           subject: `[TICKET ${ticket.ticket_number}] Nouveau message client`,
           html: `
             <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 12px;">

@@ -44,13 +44,13 @@ export const Footer = () => {
               </a>
 
               <a 
-                href="mailto:contact@t-link.fr" 
+                href="mailto:contact@tlinkoperateur.com" 
                 className="flex items-center gap-4 group transition-colors hover:text-[#2dd4bf]"
               >
                 <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center border border-white/10 group-hover:bg-[#2563eb]/10 group-hover:border-[#2563eb]/30 transition-all">
                   <Mail className="w-4 h-4 text-[#94a3b8] group-hover:text-[#2563eb]" />
                 </div>
-                <span className="text-sm font-medium">contact@t-link.fr</span>
+                <span className="text-sm font-medium">contact@tlinkoperateur.com</span>
               </a>
 
               <div className="flex items-start gap-4 group">

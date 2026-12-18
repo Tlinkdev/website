@@ -192,7 +192,7 @@ export function Contact() {
                 <div className="pt-8 border-t border-slate-100">
                   <div className="flex items-center gap-4 text-slate-400">
                     <Phone className="w-5 h-5" />
-                    <span className="text-sm font-medium">01 800 900 00</span>
+                    <span className="text-sm font-medium">04 26 78 75 35</span>
                   </div>
                 </div>
               </div>

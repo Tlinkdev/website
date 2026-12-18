@@ -149,7 +149,7 @@ export function Support() {
                     </div>
                     <div>
                       <h4 className="font-bold text-slate-900 mb-1">Par Email</h4>
-                      <p className="text-primary font-bold text-lg mb-2">support@t-link.fr</p>
+                      <p className="text-primary font-bold text-lg mb-2">support@tlinkoperateur.com</p>
                       <p className="text-slate-500 text-sm">Réponse moyenne en moins de 4 heures</p>
                     </div>
                   </div>

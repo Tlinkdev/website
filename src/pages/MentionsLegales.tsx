@@ -175,7 +175,7 @@ export default function MentionsLegales() {
                               </div>
                               <div>
                                 <span className="block text-sm font-semibold text-slate-500 uppercase tracking-wider mb-1">Email</span>
-                                <a href="mailto:contact@t-link.fr" className="text-primary-blue font-medium hover:underline">contact@t-link.fr</a>
+                                <a href="mailto:contact@tlinkoperateur.com" className="text-primary-blue font-medium hover:underline">contact@t-link.fr</a>
                               </div>
                             </div>
                           </div>
@@ -186,7 +186,7 @@ export default function MentionsLegales() {
                               </div>
                               <div>
                                 <span className="block text-sm font-semibold text-slate-500 uppercase tracking-wider mb-1">Responsable de publication</span>
-                                <span className="text-slate-900 font-medium">T-LINK – contact@t-link.fr</span>
+                                <span className="text-slate-900 font-medium">T-LINK – contact@tlinkoperateur.com</span>
                               </div>
                             </div>
                           </div>

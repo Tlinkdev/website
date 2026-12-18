@@ -24,8 +24,8 @@ export const QualiopiSection = () => {
           >
             <div className="absolute -inset-4 bg-blue-600/5 rounded-full blur-2xl group-hover:bg-blue-600/10 transition-colors" />
             <img 
-              alt="certificat qualiopi" 
-              src="https://tlinkoperateur.com/images/qualiopi.png" 
+              alt="Logo Qualiopi, processus certifié"
+              src="/qualiopi.png"
               className="h-40 w-auto object-contain relative transition-transform duration-500 group-hover:scale-110"
             />
           </a>
